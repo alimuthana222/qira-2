@@ -3,7 +3,7 @@
 ## Phase 1 — Foundation (current)
 - [ ] QIRA design system and shared RTL public shell
 - [ ] Homepage, template gallery, original premium artwork, and realistic mobile template previews
-- [ ] Exact package prices, invitation limits, one-event validity, and three-day expiration
+- [ ] Exact package prices, invitation limits, one-event validity, event-start-plus-72-hours expiration, original-expiration-plus-168-hours extension, and event-start-minus-one-hour editing lock
 - [ ] Separate customer, owner, and administrator login interfaces (UI only), with staff entrances absent from public navigation
 - [ ] Detailed SQL schema, relationships, indexes, RLS examples, granular permissions, and secure first-owner bootstrap proposal
 - [ ] Pricing, entitlement, expiration, editing-lock, RTL, responsive, route, build, and browser verification

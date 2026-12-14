@@ -1,0 +1,74 @@
+import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowLeft, Smartphone } from "lucide-react";
+import { PublicShell } from "@/components/layout/PublicShell";
+import { TemplateCard } from "@/components/templates/TemplateCard";
+import { invitationTemplates, templateCategories, type TemplateCategoryId } from "@/data/templates";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/templates")({
+  head: () => ({
+    meta: [
+      { title: "قوالب دعوات الزفاف | قِرى" },
+      { name: "description", content: "عاين قوالب دعوات قِرى الأصلية على الهاتف؛ تصاميم تراثية وكلاسيكية وعصرية متاحة مع جميع الباقات." },
+      { property: "og:title", content: "مجموعة قوالب الدعوات | قِرى" },
+      { property: "og:description", content: "تصاميم عراقية أصلية، من نقوش الأرابيسك إلى الياسمين والنخيل." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: TemplatesPage,
+});
+
+function TemplatesPage() {
+  const [category, setCategory] = useState<TemplateCategoryId>("all");
+  const visibleTemplates = category === "all" ? invitationTemplates : invitationTemplates.filter((template) => template.category === category);
+
+  return (
+    <PublicShell>
+      <main>
+        <section className="border-b border-border bg-secondary/35">
+          <div className="container-qira py-14 text-center sm:py-20">
+            <p className="eyebrow-qira justify-center">مجموعة الدعوات</p>
+            <h1 className="mt-4 text-5xl font-semibold text-forest sm:text-6xl">تصميمٌ يشبه فرحكما</h1>
+            <p className="mx-auto mt-5 max-w-xl text-[0.72rem] leading-8 text-muted-foreground">كل قالب عمل فني أصلي لقِرى، وكل معاينة تعرض الدعوة كما ستظهر على هاتف ضيوفكما.</p>
+            <div className="mt-6 inline-flex items-center gap-2 border border-gold/35 bg-paper px-4 py-2 text-[0.58rem] text-forest-soft">
+              <Smartphone className="h-3.5 w-3.5 text-gold-deep" /> جميع القوالب متاحة مع جميع الباقات
+            </div>
+          </div>
+        </section>
+        <section className="container-qira py-10 sm:py-14">
+          <div className="flex gap-2 overflow-x-auto pb-4" role="group" aria-label="تصفية القوالب حسب النمط">
+            {templateCategories.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={category === item.id}
+                onClick={() => setCategory(item.id)}
+                className={cn("min-h-11 shrink-0 border px-5 text-[0.65rem] transition-colors", category === item.id ? "border-forest bg-forest text-ivory" : "border-border bg-transparent text-muted-foreground hover:border-gold hover:text-forest")}
+              >
+                {item.nameAr}
+              </button>
+            ))}
+          </div>
+          <div className="mt-7 flex items-center justify-between border-b border-border pb-4 text-[0.6rem] text-muted-foreground">
+            <span>{visibleTemplates.length} قوالب</span>
+            <span>معاينة واقعية على الهاتف</span>
+          </div>
+          <div className="mt-10 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleTemplates.map((template) => <TemplateCard key={template.id} template={template} />)}
+          </div>
+        </section>
+        <section className="container-qira pb-20">
+          <div className="flex flex-col items-center justify-between gap-6 border border-gold/30 bg-sand p-8 text-center sm:flex-row sm:text-right">
+            <div>
+              <h2 className="text-3xl font-semibold text-forest">وجدتما القالب المناسب؟</h2>
+              <p className="mt-2 text-[0.65rem] leading-7 text-muted-foreground">قارنا الباقات واختارا مزايا الضيوف التي تحتاجانها.</p>
+            </div>
+            <Link to="/pricing" className="btn-qira shrink-0">عرض الباقات <ArrowLeft className="h-4 w-4" /></Link>
+          </div>
+        </section>
+      </main>
+    </PublicShell>
+  );
+}

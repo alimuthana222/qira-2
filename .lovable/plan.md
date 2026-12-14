@@ -23,6 +23,6 @@ Build only the foundation requested, not the ordering, payment, dashboard, or li
 - Do not create migrations, enable authentication, or implement database security before this proposal is reviewed.
 
 ## Verification
-- Add focused tests for exact package pricing, included invitation limits, package entitlements, three-day event expiration, and the one-hour editing lock rule.
+- Add focused tests for exact package pricing, included invitation limits, package entitlements, expiration at the exact event start timestamp plus 72 hours, extension at the original expiration timestamp plus 168 hours regardless of purchase time, and editing lock at the exact event start timestamp minus one hour.
 - Exercise public navigation, template previews, and all three login routes in the browser; verify correct Arabic RTL and responsive layouts on mobile and desktop.
 - Leave later commercial phases explicitly tracked in the project roadmap.
