@@ -1,0 +1,34 @@
+# QIRA delivery roadmap
+
+## Phase 1 — Foundation (current)
+- [ ] QIRA design system and shared RTL public shell
+- [ ] Homepage, template gallery, template previews, and exact pricing
+- [ ] Separate customer, owner, and administrator login interfaces (UI only)
+- [ ] Supabase schema, authentication, storage, and RLS proposal for review
+- [ ] Route, pricing-rule, build, and browser verification
+
+## Phase 2 — Secure identity and catalog backend (blocked on Phase 1 security review)
+- [ ] Enable and configure Lovable Cloud / Supabase
+- [ ] Apply reviewed schema, grants, RLS, roles, and private receipt storage
+- [ ] Implement customer registration/login and separate staff authentication
+- [ ] Implement secure owner bootstrap and owner-only administrator/permission management
+- [ ] Move templates, categories, packages, and payment settings to managed backend data
+
+## Phase 3 — Orders and manual payments
+- [ ] Customer dashboard and package/template order creation
+- [ ] Immutable package/feature/pricing snapshots and add-ons
+- [ ] SuperQi and Zain Cash instructions, private receipt upload, and review workflow
+- [ ] Approval-gated activation, rejection, cancellation, and audit logging
+
+## Phase 4 — Events, invitations, and guests
+- [ ] Event creation/editing and secure server-side editing deadlines
+- [ ] Package-aware publishing and sharing
+- [ ] Premium/Royal guest groups, unique links, RSVP, companions, and QR codes
+- [ ] Gallery, maps, additional invitation blocks, and one seven-day extension
+
+## Phase 5 — Operations and live invitations
+- [ ] Owner/admin dashboards with backend-enforced granular permissions
+- [ ] Payment, customer, event, template, support, and custom-design management
+- [ ] Public invitations, secure QR check-in, duplicate detection, and staff attribution
+- [ ] Royal analytics and Excel/PDF exports
+- [ ] Expiration automation, production hardening, and end-to-end acceptance tests
