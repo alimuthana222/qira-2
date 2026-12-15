@@ -23,7 +23,7 @@ export function PublicFooter() {
         </div>
         <div>
           <h2 className="text-xs font-semibold text-gold">تواصل معنا</h2>
-          <p className="mt-5 text-[0.68rem] leading-7 text-ivory/60">خدمة العملاء ودعم المناسبات<br />السبت — الخميس، ١٠ صباحاً — ٨ مساءً</p>
+          <p className="mt-5 text-[0.68rem] leading-7 text-ivory/60">ستُعلن قنوات خدمة العملاء ودعم المناسبات<br />عند إطلاق خدمة الطلبات.</p>
           <div className="mt-5 flex gap-3">
             <span className="flex h-10 w-10 items-center justify-center border border-ivory/20 text-gold-light" aria-label="واتساب — يتوفر مع إطلاق الحسابات"><MessageCircle className="h-4 w-4" /></span>
             <span className="flex h-10 w-10 items-center justify-center border border-ivory/20 text-gold-light" aria-label="إنستغرام — قريباً"><Instagram className="h-4 w-4" /></span>

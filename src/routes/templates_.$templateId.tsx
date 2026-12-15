@@ -6,7 +6,7 @@ import { TemplateCard } from "@/components/templates/TemplateCard";
 import { getTemplate, invitationTemplates } from "@/data/templates";
 import { formatIqd, packages } from "@/data/packages";
 
-export const Route = createFileRoute("/templates/$templateId")({
+export const Route = createFileRoute("/templates_/$templateId")({
   loader: ({ params }) => {
     const template = getTemplate(params.templateId);
     if (!template) throw notFound();

@@ -130,7 +130,6 @@ export function InvitationArtwork({ template, className }: InvitationArtworkProp
 
       <div className="artwork-content">
         <p className="artwork-kicker">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-        <Star x={0} y={0} scale={0} />
         <p className="artwork-meta mb-4">يتشرّف آل العروسين بدعوتكم<br />لمشاركتهما فرحة الزفاف</p>
         <div className="artwork-names">
           <span>{template.names[0]}</span>

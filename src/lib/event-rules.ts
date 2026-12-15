@@ -35,3 +35,12 @@ export function getEventTimeline(
       : originalExpiresAt,
   };
 }
+
+// Display/test helpers only. Phase 2 must enforce these decisions in PostgreSQL.
+export function isEditingLocked(eventStartsAt: Date, now: Date): boolean {
+  return now.getTime() >= getEventTimeline(eventStartsAt).editingLocksAt.getTime();
+}
+
+export function isInvitationExpired(eventStartsAt: Date, now: Date, extended = false): boolean {
+  return now.getTime() >= getEventTimeline(eventStartsAt, extended).expiresAt.getTime();
+}

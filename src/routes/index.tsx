@@ -64,7 +64,7 @@ function HomePage() {
         </section>
 
         <section className="overflow-hidden border-y border-gold/25 bg-secondary/55 py-4" aria-label="مزايا قِرى">
-          <div className="marquee-line flex w-max items-center gap-10 whitespace-nowrap font-display text-xl text-forest sm:text-2xl">
+          <div className="flex w-max items-center gap-10 whitespace-nowrap font-display text-xl text-forest sm:text-2xl">
             {["دعوة تُروى", "تفاصيل تُحبّ", "ضيوف يُكرمون", "فرحة تُشارك", "دعوة تُروى", "تفاصيل تُحبّ", "ضيوف يُكرمون", "فرحة تُشارك"].map((text, index) => (
               <span key={`${text}-${index}`} className="flex items-center gap-10"><span>{text}</span><Sparkles className="h-4 w-4 text-gold" /></span>
             ))}

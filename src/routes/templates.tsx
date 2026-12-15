@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { z } from "zod";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Smartphone } from "lucide-react";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { TemplateCard } from "@/components/templates/TemplateCard";
-import { invitationTemplates, templateCategories, type TemplateCategoryId } from "@/data/templates";
+import { invitationTemplates, templateCategories } from "@/data/templates";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/templates")({
+  validateSearch: z.object({ category: z.string().optional() }),
   head: () => ({
     meta: [
       { title: "قوالب دعوات الزفاف | قِرى" },
@@ -21,7 +22,9 @@ export const Route = createFileRoute("/templates")({
 });
 
 function TemplatesPage() {
-  const [category, setCategory] = useState<TemplateCategoryId>("all");
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const category = templateCategories.some((item) => item.id === search.category) ? search.category : "all";
   const visibleTemplates = category === "all" ? invitationTemplates : invitationTemplates.filter((template) => template.category === category);
 
   return (
@@ -44,7 +47,7 @@ function TemplatesPage() {
                 key={item.id}
                 type="button"
                 aria-pressed={category === item.id}
-                onClick={() => setCategory(item.id)}
+                onClick={() => navigate({ search: { category: item.id === "all" ? undefined : item.id }, resetScroll: false })}
                 className={cn("min-h-11 shrink-0 border px-5 text-[0.65rem] transition-colors", category === item.id ? "border-forest bg-forest text-ivory" : "border-border bg-transparent text-muted-foreground hover:border-gold hover:text-forest")}
               >
                 {item.nameAr}

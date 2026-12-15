@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## QIRA architecture
+- Keep the supported TanStack Start / React / Vite stack; do not replace the router, because SSR and hosting depend on it.
+- Place shared brand, public layout, template art, pricing, and account UI in their corresponding `src/components` modules to keep the three experiences independently extensible.
+- Keep Phase 1 catalog and package definitions in `src/data` as published design content, not simulated orders, customers, or transactions; replace catalog reads with managed Cloud data in Phase 2.
+- Keep staff entrances out of public navigation and keep Phase 1 account forms inactive until reviewed backend authorization exists.
+- Use independent `templates_.$templateId` routing so previews do not render inside the gallery page.
+- Keep timestamp helpers client-safe for display and tests; PostgreSQL must independently enforce editing, expiration, and extension decisions in Phase 2.
+- Keep schema proposals under `docs` only; do not apply them as migrations before explicit security review.

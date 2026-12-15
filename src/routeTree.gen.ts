@@ -13,7 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as TemplatesRouteImport } from './routes/templates'
-import { Route as TemplatesTemplateIdRouteImport } from './routes/templates.$templateId'
+import { Route as TemplatesTemplateIdRouteImport } from './routes/templates_.$templateId'
 import { Route as ControlAdminLoginRouteImport } from './routes/control.admin.login'
 import { Route as ControlOwnerLoginRouteImport } from './routes/control.owner.login'
 
@@ -38,9 +38,9 @@ const TemplatesRoute = TemplatesRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const TemplatesTemplateIdRoute = TemplatesTemplateIdRouteImport.update({
-  id: '/$templateId',
-  path: '/$templateId',
-  getParentRoute: () => TemplatesRoute,
+  id: '/templates_/$templateId',
+  path: '/templates/$templateId',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ControlAdminLoginRoute = ControlAdminLoginRouteImport.update({
   id: '/control/admin/login',
@@ -57,7 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/pricing': typeof PricingRoute
-  '/templates': typeof TemplatesRouteWithChildren
+  '/templates': typeof TemplatesRoute
   '/templates/$templateId': typeof TemplatesTemplateIdRoute
   '/control/admin/login': typeof ControlAdminLoginRoute
   '/control/owner/login': typeof ControlOwnerLoginRoute
@@ -66,7 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/pricing': typeof PricingRoute
-  '/templates': typeof TemplatesRouteWithChildren
+  '/templates': typeof TemplatesRoute
   '/templates/$templateId': typeof TemplatesTemplateIdRoute
   '/control/admin/login': typeof ControlAdminLoginRoute
   '/control/owner/login': typeof ControlOwnerLoginRoute
@@ -76,8 +76,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/pricing': typeof PricingRoute
-  '/templates': typeof TemplatesRouteWithChildren
-  '/templates/$templateId': typeof TemplatesTemplateIdRoute
+  '/templates': typeof TemplatesRoute
+  '/templates_/$templateId': typeof TemplatesTemplateIdRoute
   '/control/admin/login': typeof ControlAdminLoginRoute
   '/control/owner/login': typeof ControlOwnerLoginRoute
 }
@@ -106,7 +106,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/pricing'
     | '/templates'
-    | '/templates/$templateId'
+    | '/templates_/$templateId'
     | '/control/admin/login'
     | '/control/owner/login'
   fileRoutesById: FileRoutesById
@@ -115,7 +115,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   PricingRoute: typeof PricingRoute
-  TemplatesRoute: typeof TemplatesRouteWithChildren
+  TemplatesRoute: typeof TemplatesRoute
+  TemplatesTemplateIdRoute: typeof TemplatesTemplateIdRoute
   ControlAdminLoginRoute: typeof ControlAdminLoginRoute
   ControlOwnerLoginRoute: typeof ControlOwnerLoginRoute
 }
@@ -150,12 +151,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TemplatesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/templates/$templateId': {
-      id: '/templates/$templateId'
-      path: '/$templateId'
+    '/templates_/$templateId': {
+      id: '/templates_/$templateId'
+      path: '/templates/$templateId'
       fullPath: '/templates/$templateId'
       preLoaderRoute: typeof TemplatesTemplateIdRouteImport
-      parentRoute: typeof TemplatesRoute
+      parentRoute: typeof rootRouteImport
     }
     '/control/admin/login': {
       id: '/control/admin/login'
@@ -174,23 +175,12 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface TemplatesRouteChildren {
-  TemplatesTemplateIdRoute: typeof TemplatesTemplateIdRoute
-}
-
-const TemplatesRouteChildren: TemplatesRouteChildren = {
-  TemplatesTemplateIdRoute: TemplatesTemplateIdRoute,
-}
-
-const TemplatesRouteWithChildren = TemplatesRoute._addFileChildren(
-  TemplatesRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   PricingRoute: PricingRoute,
-  TemplatesRoute: TemplatesRouteWithChildren,
+  TemplatesRoute: TemplatesRoute,
+  TemplatesTemplateIdRoute: TemplatesTemplateIdRoute,
   ControlAdminLoginRoute: ControlAdminLoginRoute,
   ControlOwnerLoginRoute: ControlOwnerLoginRoute,
 }
