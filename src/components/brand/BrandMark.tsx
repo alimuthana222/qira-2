@@ -10,10 +10,11 @@ interface BrandMarkProps {
 
 /*
  * QIRA lockup, drawn as fixed SVG outlines extracted from Amiri
- * (Bold for قرى, Regular for QIRA) with HarfBuzz shaping + fontTools.
+ * (Bold for قِرى, Regular for QIRA) with HarfBuzz shaping + fontTools.
  * The qaf's own two dots are the gold contour — nothing is overlaid,
  * so the mark cannot drift or duplicate across browsers or fonts.
- * The kasra is omitted deliberately: a clean wordmark at small sizes.
+ * The kasra is part of the outline too, optically tightened under the
+ * qaf: it carries the meaning (hospitality), so it is never dropped.
  */
 const WORDMARK_PATH =
   "M 24.52 18.00 Q 22.48 16.92 18.96 18.76 Q 16.12 20.24 15.52 22.40 Q 15.44 22.72 15.56 23.04 Q 16.28 " +
@@ -37,6 +38,10 @@ const QAF_DOTS_PATH =
   "5.40 L 49.64 8.44 Q 49.32 8.88 48.92 8.52 Q 48.76 8.36 48.22 8.02 Q 47.68 7.68 46.80 7.16 L 45.48 9.32 Q " +
   "45.20 9.72 44.76 9.40 Q 44.56 9.24 43.82 8.80 Q 43.08 8.36 41.84 7.60 Q 41.40 7.36 41.72 6.92 L 43.64 " +
   "4.04 Q 43.88 3.72 44.32 3.84 Q 45.52 4.24 46.56 5.00 Z";
+const KASRA_PATH =
+  "M 48.72 34.45 Q 49.13 34.18 49.54 34.28 Q 49.88 34.38 49.67 35.10 L 49.37 36.18 Q 49.20 36.69 48.52 " +
+  "37.14 L 41.89 40.98 Q 41.65 41.11 41.44 41.11 Q 41.00 41.08 40.93 40.43 L 40.93 39.86 Q 41.00 39.31 " +
+  "41.65 38.87 Z";
 const QIRA_PATH =
   "M 6.00 44.63 Q 7.24 44.63 8.33 45.09 Q 9.42 45.54 10.26 46.39 Q 11.10 47.23 11.58 48.38 Q 12.07 49.53 " +
   "12.07 50.92 Q 12.07 52.34 11.50 53.56 Q 10.93 54.78 9.95 55.65 Q 8.97 56.52 7.73 56.92 Q 8.40 57.25 8.85 " +
@@ -145,6 +150,7 @@ export function BrandMark({
     >
       <path d={WORDMARK_PATH} fill="currentColor" />
       <path d={QAF_DOTS_PATH} className="fill-gold" />
+      <path d={KASRA_PATH} className="fill-gold" />
       <path d={QIRA_PATH} className={inverse ? "fill-gold-light" : "fill-gold-deep"} />
       <rect
         x="60.5"
