@@ -1,0 +1,1 @@
+import{o as e}from"./link-BzNVWkzO.js";import{n as t}from"./AuthInterfaces-CsCtTRB3.js";var n=e(),r=()=>(0,n.jsx)(t,{kind:`owner`});export{r as component};
