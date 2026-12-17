@@ -60,3 +60,36 @@ describe("QIRA exact event timestamps", () => {
     expect(getEventTimeline(transitionStart).expiresAt.getTime() - transitionStart.getTime()).toBe(72 * 3600000);
   });
 });
+
+describe("QIRA sample template dates", () => {
+  it("keeps every displayed weekday consistent with its calendar date", async () => {
+    const { invitationTemplates } = await import("@/data/templates");
+    const months: Record<string, number> = {
+      "كانون الثاني": 0,
+      شباط: 1,
+      آذار: 2,
+      نيسان: 3,
+      أيار: 4,
+      حزيران: 5,
+      تموز: 6,
+      آب: 7,
+      أيلول: 8,
+      "تشرين الأول": 9,
+      "تشرين الثاني": 10,
+      "كانون الأول": 11,
+    };
+    const weekdays = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+    const toWesternDigits = (value: string) =>
+      value.replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
+
+    for (const template of invitationTemplates) {
+      const match = template.dateAr.match(/^(.+?)، ([٠-٩]+) (.+?) ([٠-٩]+)$/);
+      expect(match, template.id).not.toBeNull();
+      const [, weekday = "", day = "", month = "", year = ""] = match!;
+      const date = new Date(
+        Date.UTC(Number(toWesternDigits(year)), months[month] ?? 0, Number(toWesternDigits(day))),
+      );
+      expect(weekdays[date.getUTCDay()], template.id).toBe(weekday);
+    }
+  });
+});

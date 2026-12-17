@@ -51,7 +51,11 @@
 
 :root {
   --radius: 0.1875rem;
-  /* Approved calm palette */
+  /*
+   * Official approved QIRA palette — final. Forest Green #2F4A3E,
+   * Warm Gold #B9A67E, Ivory #F7F3EA. Supporting tints below derive
+   * from these brand colors; do not revert to any older palette.
+   */
   --ivory: #f7f3ea;
   --paper: #fbf8f1;
   --forest: #2f4a3e;

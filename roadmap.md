@@ -2,7 +2,7 @@
 
 ## Phase 1 — Foundation (current)
 - [x] QIRA design system and shared RTL public shell
-- [x] Homepage, template gallery, original premium artwork, and realistic mobile template previews
+- [x] Homepage, template gallery, original premium artwork, and portrait invitation-paper template previews
 - [x] Exact package prices, invitation limits, one-event validity, event-start-plus-72-hours expiration, original-expiration-plus-168-hours extension, and event-start-minus-one-hour editing lock
 - [x] Separate customer, owner, and administrator login interfaces (UI only), with staff entrances absent from public navigation
 - [x] Detailed SQL schema, relationships, indexes, RLS examples, granular permissions, and secure first-owner bootstrap proposal
@@ -10,7 +10,7 @@
 
 ## Security proposal revision — required before Phase 2
 - [ ] Revise all ten security items with SQL constraints, RPC contracts, RLS/grants, and adversarial integration test specifications
-- [ ] Resolve the companion admission business rule with the owner
+- [x] Finalize the RSVP and QR check-in policy: confirmed RSVP required; declined or unanswered guests are refused even with a valid QR; companions are capped at the lower of the confirmed count and configured allowance; QR check-in is single-use per guest and repeated scans report already checked in
 - [ ] Present the revised proposal for explicit approval; do not enable services or execute SQL
 
 ## Phase 2 — Secure identity and catalog backend (BLOCKED pending explicit revised-proposal approval)

@@ -1,7 +1,7 @@
 # QIRA Phase 1 — Foundation and security review
 
 ## What Phase 1 contains
-Arabic RTL homepage, gallery with six original vector designs and realistic phone previews, individual template pages, exact pricing and comparison, and separate inactive customer/owner/admin entrances. No database, live payment processing, customer sessions, or commercial dashboard has been enabled.
+Arabic RTL homepage, gallery with six original vector designs and portrait invitation-paper previews, individual template pages, exact pricing and comparison, and separate inactive customer/owner/admin entrances. No database, live payment processing, customer sessions, or commercial dashboard has been enabled.
 
 ## Proposed architecture
 The complete typed table proposal is in `docs/proposed-schema.sql`. It is a review document, not an applied migration.
@@ -61,7 +61,7 @@ Use the native Storage API to create private receipt and event-media buckets in 
 ## Public invitations and QR
 Generate independent 32-byte cryptographically random URL and QR tokens server-side. Store SHA-256 hashes, not raw bearer tokens; raw tokens are shown only through controlled issuance/sharing. No sequential IDs in public URLs. Public handlers hash/verify the supplied token, active paid event, expiry, package, and revocation; return only that invitation/guest's safe fields, not other guests or private phones.
 
-RSVP validates companion counts and upserts one response. QR check-in additionally requires authenticated authorized staff, locks the guest, uses the unique check-in key, and records auth.uid() plus server time. Duplicate scans return an explicit already-checked-in result. No unrestricted anonymous table policies or unauthenticated privileged mutation endpoints.
+RSVP validates companion counts and upserts one response. Final approved policy: a guest must have a confirmed RSVP to be eligible for check-in; guests who declined or did not respond must be refused check-in even with a valid QR code; the allowed companion count must never exceed the lower of the confirmed companion count and the configured companion allowance; QR check-in is single-use per guest; and repeated scans must clearly indicate that the guest has already checked in. QR check-in additionally requires authenticated authorized staff, locks the guest, uses the unique check-in key, and records auth.uid() plus server time. No unrestricted anonymous table policies or unauthenticated privileged mutation endpoints.
 
 ## Remaining approval gates
 Phase 2 remains blocked on review of this proposal and confirmation of the real owner's identity/profile fields. The next phase must complete RPCs, triggers, storage policies, table/column grants, audit redaction, and adversarial integration tests for cross-customer access, revoked admins, payment transitions, capacity, lock boundaries, expiry, and duplicate scans.

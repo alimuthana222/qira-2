@@ -39,7 +39,7 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     description:
       "تصميم مستوحى من ضوء الشناشيل في بيوت بغداد القديمة: خطوط ذهبية رفيعة على جانب الدعوة، ومساحة واسعة تبقى فيها أسماؤكما في القلب.",
     names: ["ليان", "عمر"],
-    dateAr: "الجمعة، ٢٠ كانون الأول ٢٠٢٦",
+    dateAr: "الأحد، ٢٠ كانون الأول ٢٠٢٦",
     venueAr: "بغداد · قصر الأصالة",
     number: "01",
   },
@@ -53,7 +53,7 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     description:
       "ياسمين أبيض يدخل من طرف الدعوة ويترك بقية الصفحة للفراغ والأسماء. مناسب لمن يحب الهدوء والتفاصيل القريبة من الطبيعة.",
     names: ["زينب", "علي"],
-    dateAr: "الخميس، ١٢ آذار ٢٠٢٧",
+    dateAr: "الجمعة، ١٢ آذار ٢٠٢٧",
     venueAr: "أربيل · حدائق الياسمين",
     number: "02",
   },

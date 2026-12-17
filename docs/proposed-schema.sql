@@ -456,11 +456,14 @@ revoke select on public.guest_links, public.guest_qr_codes from public, anon, au
 -- Nonnegative column CHECKs + trusted RPC validation + BEFORE triggers enforce them.
 -- RSVP: lock order -> event -> guest -> RSVP; require count <= guests.companions_allowed,
 -- declined count=0; after check-in, reject RSVP changes that contradict recorded attendance.
--- Check-in: same locks; compare requested count to configured allowance and final chosen
--- confirmed-RSVP policy. Staff/time are server-derived. Unique guest_id ensures one check-in.
+-- Check-in (FINAL approved policy): same locks; require a confirmed RSVP. Declined or
+-- unanswered guests are refused even with a valid QR. Cap companions at
+-- min(confirmed companion count, configured allowance). Staff/time are server-derived.
+-- Unique guest_id ensures QR check-in is single-use per guest; repeated scans must
+-- clearly indicate that the guest has already checked in.
 -- Lowering companions_allowed before the editing deadline is rejected if below the existing
 -- confirmed count or recorded companion attendance. No silent clamping of stored responses.
--- IMPORTANT: admission of unanswered guests awaits the owner's decision; no default is deployed.
+-- This RSVP/QR admission policy is approved and final, not pending owner confirmation.
 
 -- QR rotation RPC: lock order -> event -> guest -> QR; verify live staff permission or customer
 -- ownership as specified by the approved access matrix; require Premium/Royal and unexpired,

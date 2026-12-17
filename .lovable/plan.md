@@ -6,7 +6,7 @@ Build only the foundation requested, not the ordering, payment, dashboard, or li
 ## Public experience
 - Create an Arabic-first, fully RTL design system using QIRA’s forest green, warm gold, and ivory palette, with elegant Arabic typography and responsive layouts.
 - Build the homepage with a distinctive editorial wedding aesthetic, clear package entry points, and a premium purchasing narrative.
-- Build a filterable invitation template gallery and individual template preview pages using original, premium, non-stock-looking invitation artwork consistent with QIRA’s identity, each shown in a realistic mobile preview.
+- Build a filterable invitation template gallery and individual template preview pages using original, premium, non-stock-looking invitation artwork consistent with QIRA’s identity, each shown as a portrait invitation-paper preview (not a realistic phone frame).
 - Build the pricing page with these exact values: Starter 15,000 IQD; Premium 25,000 IQD including 300 invitations; Royal 40,000 IQD including 500 invitations; each additional 100 invitations 5,000 IQD; one seven-day validity extension 5,000 IQD; custom invitation design 15,000 IQD.
 - State clearly that every package covers one event only and standard expiration is exactly 72 hours after the event start timestamp.
 - Add shared navigation, footer, mobile layouts, and unique metadata for every public route.

@@ -28,11 +28,11 @@ Do not use mock data as a substitute for real backend functionality in productio
 
 The visual identity must feel elegant, luxurious, warm, and inspired by authentic Arabic heritage.
 
-Brand colors:
+Official brand colors (approved and final):
 
-- Deep Forest Green: #18382C
-- Warm Gold: #C09A58
-- Ivory: #F5EFE4
+- Forest Green: #2F4A3E
+- Warm Gold: #B9A67E
+- Ivory: #F7F3EA
 
 Design requirements:
 
@@ -304,7 +304,7 @@ For Premium and Royal: - Every guest receives a unique invitation link.
 
 - Validate QR check-ins on the backend.
 
-- Prevent duplicate check-ins or clearly identify already checked-in guests.
+- Final RSVP and QR check-in policy (approved): a guest must have a confirmed RSVP to be eligible for check-in. Guests who declined or did not respond must be refused check-in, even if they present a valid QR code. The allowed companion count must never exceed the lower of the confirmed companion count and the configured companion allowance. QR check-in is single-use per guest, and repeated scans must clearly indicate that the guest has already checked in.
 
 - Record check-in time and the responsible staff/admin account.
 

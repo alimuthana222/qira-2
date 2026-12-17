@@ -10,8 +10,9 @@ interface PhoneInvitationProps {
 }
 
 /**
- * The invitation as a designed sheet of paper.
- * (Component name kept from the earlier phone-mockup version.)
+ * Portrait invitation-paper preview: the invitation artwork as a designed
+ * sheet of paper. This is not a realistic phone frame or phone mockup.
+ * (Component name kept from the earlier phone-mockup version to avoid churn.)
  */
 export function PhoneInvitation({
   template,
