@@ -9,10 +9,45 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages is a separate static build (`bun run build:pages`): it prerenders
+// every public route under the /qira-2/ project subpath and skips Nitro, since
+// Pages has no server runtime. The default build (Lovable/SSR) is unchanged.
+const isGitHubPagesBuild = process.env.GITHUB_PAGES === "true";
+
 export default defineConfig({
+  ...(isGitHubPagesBuild
+    ? {
+        vite: { base: "/qira-2/" },
+        nitro: false as const,
+      }
+    : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(isGitHubPagesBuild
+      ? {
+          prerender: {
+            enabled: true,
+            crawlLinks: true,
+            autoSubfolderIndex: true,
+            failOnError: true,
+            // Staff entrances stay out of the public static site.
+            filter: ({ path }: { path: string }) => !path.startsWith("/control"),
+          },
+          pages: [
+            { path: "/" },
+            { path: "/templates" },
+            { path: "/templates/baghdad-night" },
+            { path: "/templates/jasmine-court" },
+            { path: "/templates/arabesque-legacy" },
+            { path: "/templates/palm-and-gold" },
+            { path: "/templates/mirrors-arch" },
+            { path: "/templates/golden-noor" },
+            { path: "/pricing" },
+            { path: "/auth" },
+          ],
+        }
+      : {}),
   },
 });

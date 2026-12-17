@@ -112,7 +112,7 @@ function HomePage() {
         {/* Craft — real window light, words kept plain. */}
         <section className="relative overflow-hidden bg-forest text-ivory">
           <img
-            src="/images/window-light.svg"
+            src={`${import.meta.env.BASE_URL}images/window-light.svg`}
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover opacity-40 [filter:saturate(0.55)]"

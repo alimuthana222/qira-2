@@ -136,7 +136,7 @@ export function InvitationArtwork({
         <>
           {/* One real jasmine photograph entering from the corner; the rest is empty paper. */}
           <img
-            src="/images/jasmine-mosul.svg"
+            src={`${import.meta.env.BASE_URL}images/jasmine-mosul.svg`}
             alt=""
             aria-hidden="true"
             className="absolute -end-[18%] -top-[6%] h-[52%] w-[88%] object-cover opacity-90 [filter:saturate(0.55)_brightness(1.06)] [mask-image:radial-gradient(ellipse_72%_72%_at_72%_28%,black_38%,transparent_74%)]"
