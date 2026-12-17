@@ -54,7 +54,7 @@ function TemplatePreviewPage() {
               <p className="mt-5 text-[0.75rem] leading-9 text-muted-foreground">{template.description}</p>
               <div className="mt-8 border-y border-border py-6">
                 <p className="text-[0.6rem] text-muted-foreground">متاح مع جميع الباقات، ابتداءً من</p>
-                <p className="mt-2 font-latin text-4xl font-semibold text-forest" dir="ltr">{formatIqd(starter.priceIqd)}</p>
+                <p className="mt-2 font-latin text-4xl font-bold text-forest" dir="ltr">{formatIqd(starter.priceIqd)}</p>
               </div>
               <ul className="mt-7 grid gap-3 sm:grid-cols-2">
                 {["تخصيص أسماء العروسين", "تعديل الموعد والموقع", "مشاركة عبر واتساب", "متوافق مع شاشات الهاتف"].map((feature) => (

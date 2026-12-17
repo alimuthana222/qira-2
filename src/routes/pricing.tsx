@@ -37,7 +37,7 @@ const comparisonRows = [
 function ComparisonValue({ value }: { value: boolean | string }) {
   if (value === true) return <Check className="mx-auto h-4 w-4 text-gold-deep" aria-label="مشمولة" />;
   if (value === false) return <Minus className="mx-auto h-4 w-4 text-muted-foreground/50" aria-label="غير مشمولة" />;
-  return <span className="font-latin text-lg font-semibold text-forest">{value}</span>;
+  return <span className="font-latin text-lg font-bold text-forest">{value}</span>;
 }
 
 function PricingPage() {
@@ -69,7 +69,7 @@ function PricingPage() {
                 <article key={addon.title} className="bg-forest p-7">
                   <addon.icon className="h-6 w-6 text-gold" strokeWidth={1.3} />
                   <h3 className="mt-6 text-2xl text-gold-light">{addon.title}</h3>
-                  <p className="mt-3 font-latin text-3xl font-semibold" dir="ltr">{formatIqd(addon.price)}</p>
+                  <p className="mt-3 font-latin text-3xl font-bold" dir="ltr">{formatIqd(addon.price)}</p>
                   <p className="mt-4 text-[0.62rem] leading-7 text-ivory/55">{addon.text}</p>
                 </article>
               ))}

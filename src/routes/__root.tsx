@@ -70,10 +70,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "قِرى | QIRA — دعوات زفاف رقمية" },
-      { name: "description", content: "دعوتك.. بكرم من أصالتنا. دعوات زفاف رقمية عراقية أنيقة." },
+      {
+        name: "description",
+        content: "دعوة زفاف رقمية تصل ضيوفكما برابط واحد، وتُفتح على الهاتف بهدوء ووضوح.",
+      },
       { name: "author", content: "QIRA" },
       { property: "og:title", content: "قِرى | QIRA" },
-      { property: "og:description", content: "دعوات زفاف رقمية عراقية أنيقة، بكرم من أصالتنا." },
+      {
+        property: "og:description",
+        content: "دعوة زفاف رقمية بروح الضيافة العراقية، تصل ضيوفكما برابط واحد.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "ar_IQ" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -85,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap",
       },
     ],
   }),
