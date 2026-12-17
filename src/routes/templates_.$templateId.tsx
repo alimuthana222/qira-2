@@ -22,6 +22,12 @@ export const Route = createFileRoute("/templates_/$templateId")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  notFoundComponent: () => (
+    <PublicShell><main className="container-qira py-24 text-center"><h1 className="text-4xl text-forest">هذا القالب غير موجود</h1><Link to="/templates" className="btn-qira mt-8">العودة إلى القوالب</Link></main></PublicShell>
+  ),
+  errorComponent: () => (
+    <PublicShell><main className="container-qira py-24 text-center"><h1 className="text-4xl text-forest">لم نتمكن من عرض القالب</h1><Link to="/templates" className="btn-qira mt-8">العودة إلى القوالب</Link></main></PublicShell>
+  ),
   component: TemplatePreviewPage,
 });
 
