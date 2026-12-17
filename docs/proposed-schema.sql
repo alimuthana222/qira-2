@@ -48,6 +48,7 @@ create table public.admin_permissions (
 create table public.activity_logs (
   id uuid primary key default gen_random_uuid(), actor_user_id uuid references auth.users(id),
   action text not null, entity_type text not null, entity_id uuid,
+  payment_id uuid,
   metadata jsonb not null default '{}'::jsonb, created_at timestamptz not null default now()
 );
 create index logs_actor_time on public.activity_logs(actor_user_id, created_at desc);
@@ -96,7 +97,10 @@ create table public.orders (
   included_invitations_snapshot integer not null check (included_invitations_snapshot >= 0),
   features_snapshot jsonb not null check (jsonb_typeof(features_snapshot) = 'object'),
   created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
-  unique (id, customer_id)
+  unique (id, customer_id), unique (id, template_id),
+  check ((package_code_snapshot='starter' and included_invitations_snapshot=0)
+      or (package_code_snapshot='premium' and included_invitations_snapshot=300)
+      or (package_code_snapshot='royal' and included_invitations_snapshot=500))
 );
 create index orders_customer_time on public.orders(customer_id, created_at desc);
 create index orders_status_time on public.orders(status, created_at desc);
@@ -108,6 +112,7 @@ create table public.events (
   editing_locks_at timestamptz not null, original_expires_at timestamptz not null,
   expires_at timestamptz not null, editing_closed_at timestamptz,
   created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
+  unique (id, order_id),
   foreign key (order_id, customer_id) references public.orders(id, customer_id),
   check (editing_locks_at = starts_at - interval '1 hour'),
   check (original_expires_at = starts_at + interval '72 hours'),
@@ -121,8 +126,10 @@ create table public.order_addons (
   kind public.addon_kind not null, quantity integer not null default 1 check (quantity > 0),
   unit_price_iqd_snapshot bigint not null check (unit_price_iqd_snapshot > 0),
   units_snapshot integer not null check (units_snapshot > 0), approved_at timestamptz,
-  created_at timestamptz not null default now(), unique(id, order_id),
-  check (kind <> 'validity_extension' or quantity = 1)
+  created_at timestamptz not null default now(), unique(id, order_id), unique(id, kind),
+  check (kind <> 'validity_extension' or quantity = 1),
+  check (kind <> 'extra_invitations' or units_snapshot = 100),
+  check (kind <> 'validity_extension' or units_snapshot = 168)
 );
 create unique index one_extension_per_order on public.order_addons(order_id) where kind = 'validity_extension';
 create index addons_order on public.order_addons(order_id);
@@ -145,9 +152,14 @@ create unique index one_approved_base_payment on public.payments(order_id) where
 create unique index one_approved_addon_payment on public.payments(addon_id) where addon_id is not null and status='approved';
 
 create table public.invitations (
-  id uuid primary key default gen_random_uuid(), event_id uuid not null unique references public.events(id),
+  id uuid primary key default gen_random_uuid(), event_id uuid not null unique,
+  order_id uuid not null,
   template_id uuid not null references public.templates(id), content jsonb not null default '{}'::jsonb,
-  public_token_hash bytea not null unique, published_at timestamptz, created_at timestamptz not null default now(), updated_at timestamptz not null default now()
+  public_token_hash bytea not null unique check (octet_length(public_token_hash)=32),
+  revoked_at timestamptz, token_generation integer not null default 1 check (token_generation > 0),
+  published_at timestamptz, created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
+  foreign key (event_id,order_id) references public.events(id,order_id),
+  foreign key (order_id,template_id) references public.orders(id,template_id) deferrable initially deferred
 );
 create table public.guest_groups (
   id uuid primary key default gen_random_uuid(), event_id uuid not null references public.events(id),
@@ -163,11 +175,12 @@ create index guests_event on public.guests(event_id);
 create index guests_group on public.guests(group_id);
 create table public.guest_links (
   guest_id uuid primary key references public.guests(id) on delete cascade,
-  token_hash bytea not null unique, revoked_at timestamptz, created_at timestamptz not null default now()
+  token_hash bytea not null unique check (octet_length(token_hash)=32), revoked_at timestamptz, created_at timestamptz not null default now()
 );
 create table public.guest_qr_codes (
   guest_id uuid primary key references public.guests(id) on delete cascade,
-  token_hash bytea not null unique, revoked_at timestamptz, created_at timestamptz not null default now()
+  token_hash bytea not null unique check (octet_length(token_hash)=32), revoked_at timestamptz,
+  generation integer not null default 1 check (generation>0), reissued_at timestamptz, created_at timestamptz not null default now()
 );
 create table public.rsvp_responses (
   guest_id uuid primary key references public.guests(id) on delete cascade,
@@ -187,11 +200,16 @@ create table public.event_media (
 );
 create index event_media_event on public.event_media(event_id,sort_order);
 create table public.custom_design_requests (
-  id uuid primary key default gen_random_uuid(), addon_id uuid not null unique references public.order_addons(id),
+  id uuid primary key default gen_random_uuid(), addon_id uuid not null unique,
+  addon_kind public.addon_kind not null default 'custom_design' check (addon_kind='custom_design'),
   brief text not null, status text not null check(status in ('requested','in_progress','ready','delivered','cancelled')),
   assigned_to uuid references public.admin_accounts(user_id), delivered_template_id uuid references public.templates(id),
-  created_at timestamptz not null default now(), updated_at timestamptz not null default now()
+  created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
+  foreign key (addon_id,addon_kind) references public.order_addons(id,kind)
 );
+alter table public.activity_logs add foreign key (payment_id) references public.payments(id) on delete restrict;
+create unique index one_approval_audit_per_payment on public.activity_logs(payment_id)
+  where action='payment.approved';
 
 -- Granular authorization. SECURITY DEFINER functions must be owned by a restricted trusted
 -- migration role; fixed search_path, schema-qualified names, and no dynamic SQL.
@@ -305,4 +323,150 @@ begin
   return new;
 end;
 $$;
--- CREATE TRIGGER statements intentionally deferred until full mutation RPC review.
+-- Revision below specifies trigger coverage and grants for review only; nothing is applied.
+
+-- REVISION 2: reviewed design examples, NOT deployed routines or a runnable migration bundle.
+-- All customer-editable child mutations acquire the same parent event lock.
+create function public.assert_event_editable(target_event uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare e public.events%rowtype;
+begin
+  select * into e from public.events where id=target_event for update;
+  if not found then raise exception 'Event not found'; end if;
+  if e.editing_closed_at is not null or clock_timestamp() >= e.editing_locks_at then
+    raise exception 'Editing is permanently closed';
+  end if;
+end;
+$$;
+-- Internal-only: the external mutation RPC separately checks owner/customer/permission.
+revoke all on function public.assert_event_editable(uuid) from public, anon, authenticated;
+
+create function public.guard_event_child_edit() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if TG_OP='UPDATE' and new.event_id <> old.event_id then
+    raise exception 'Moving data between events is forbidden';
+  end if;
+  if TG_OP='DELETE' then
+    perform public.assert_event_editable(old.event_id);
+    return old;
+  end if;
+  perform public.assert_event_editable(new.event_id);
+  return new;
+end;
+$$;
+revoke all on function public.guard_event_child_edit() from public, anon, authenticated;
+create trigger groups_edit_lock before insert or update or delete on public.guest_groups
+  for each row execute function public.guard_event_child_edit();
+create trigger media_edit_lock before insert or update or delete on public.event_media
+  for each row execute function public.guard_event_child_edit();
+create trigger guests_insert_delete_lock before insert or delete on public.guests
+  for each row execute function public.guard_event_child_edit();
+create trigger guests_details_lock before update of event_id,group_id,display_name,phone,companions_allowed on public.guests
+  for each row execute function public.guard_event_child_edit();
+create trigger invitation_insert_delete_lock before insert or delete on public.invitations
+  for each row execute function public.guard_event_child_edit();
+create trigger invitation_content_lock before update of event_id,order_id,template_id,content on public.invitations
+  for each row execute function public.guard_event_child_edit();
+-- Lifecycle-only operations (token revocation/rotation and payment activation) are separate
+-- internal RPCs, never generic UPDATE interfaces; they cannot change content/ownership.
+-- An events DELETE guard must call assert_event_editable(OLD.id), independent of UPDATE checks.
+-- Attach enforce_event_timeline before INSERT/UPDATE, plus the DELETE guard in final migrations.
+
+create function public.guard_guest_capacity() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare o public.orders%rowtype; target_event uuid; used_slots bigint; capacity bigint;
+begin
+  target_event := new.event_id;
+  -- Parent row serializes inserts, imports, deletes, issuance and add-on approvals.
+  perform 1 from public.events where id=target_event for update;
+  select orders.* into o from public.orders orders join public.events e on e.order_id=orders.id
+    where e.id=target_event;
+  if not found or o.package_code_snapshot not in ('premium','royal') then
+    raise exception 'Individual guests are not available in Starter';
+  end if;
+  select o.included_invitations_snapshot + coalesce(sum(a.quantity::bigint * 100),0)
+    into capacity from public.order_addons a where a.order_id=o.id
+      and a.kind='extra_invitations' and a.approved_at is not null;
+  select count(*) into used_slots from public.guests where event_id=target_event;
+  if used_slots >= capacity then raise exception 'Invitation capacity exceeded'; end if;
+  return new;
+end;
+$$;
+revoke all on function public.guard_guest_capacity() from public, anon, authenticated;
+create trigger guests_capacity before insert on public.guests
+  for each row execute function public.guard_guest_capacity();
+-- Final RPC lock order: staff account (when applicable), order, event, add-on/payment, guest.
+-- RPC locks order+event BEFORE any child write; triggers are defense-in-depth, not a way
+-- to authorize direct DML. READ COMMITTED recomputes count after lock acquisition;
+-- REPEATABLE READ/SERIALIZABLE callers retry serialization failures, never stale counts.
+-- Bulk import is one transaction: validate all rows then ensure count+batch <= capacity.
+-- guest_links and guest_qr_codes issuance RPCs also verify paid status, package, capacity,
+-- ownership, and expiry. Extra add-ons on Starter are rejected before payment submission.
+
+create function public.deny_audit_mutation() returns trigger
+language plpgsql set search_path = '' as $$
+begin raise exception 'Audit records are append-only'; end;
+$$;
+create trigger audit_no_update_delete before update or delete on public.activity_logs
+  for each row execute function public.deny_audit_mutation();
+create trigger audit_no_truncate before truncate on public.activity_logs
+  for each statement execute function public.deny_audit_mutation();
+revoke all on function public.deny_audit_mutation() from public, anon, authenticated;
+revoke insert, update, delete, truncate on public.activity_logs from public, anon, authenticated;
+-- Only the NOLOGIN trusted RPC owner receives INSERT; no callable arbitrary append-log RPC.
+-- Sensitive RPCs derive actor=auth.uid(), timestamp=clock_timestamp(), action/entity from
+-- trusted code, redact metadata, and append within their own transaction.
+
+-- Direct client mutation grants are explicitly absent for every protected domain.
+revoke insert, update, delete, truncate on
+  public.user_roles, public.admin_accounts, public.admin_permissions, public.permissions,
+  public.orders, public.order_addons, public.payments, public.events, public.invitations,
+  public.guests, public.guest_groups, public.guest_links, public.guest_qr_codes,
+  public.rsvp_responses, public.checkins, public.event_media, public.custom_design_requests,
+  public.packages, public.package_features, public.templates, public.template_categories,
+  public.payment_settings, public.platform_settings
+from public, anon, authenticated;
+revoke select on public.guest_links, public.guest_qr_codes from public, anon, authenticated;
+-- PostgreSQL defaults EXECUTE on newly created functions to PUBLIC. Final migration must
+-- revoke EXECUTE on every internal function immediately, set restrictive default privileges
+-- for its creator role, and grant only reviewed external RPC signatures to authenticated.
+-- Public invitation/RSVP handlers use server-only minimal token functions, not broad anon DML.
+
+-- Atomic approval RPC contract (single PostgreSQL invocation / transaction):
+-- approve_payment(payment_uuid) accepts NO price, actor, paid flag or expiry from the caller.
+-- 1. Validate auth.uid(); lock active staff row FOR SHARE and verify payments.approve from
+--    live user_roles/admin_permissions. Owner suspension/revocation takes conflicting locks.
+-- 2. Read payment.order_id; acquire order FOR UPDATE, event FOR UPDATE (if present), then
+--    add-on and payment FOR UPDATE; revalidate associations and live permission.
+-- 3. If already approved, return stored outcome without modifying anything or logging again.
+--    Otherwise require pending_review, receipt, exact immutable expected amount, and an
+--    uncancelled order; extra capacity/extension approval additionally requires base order paid.
+-- 4. For base: set order paid. For add-on: set approved_at once. For extension: refresh
+--    expires_at = original_expires_at + interval '168 hours', NOT approval time + 168 hours.
+--    Activation means eligibility to publish, NOT automatic unrequested publication.
+-- 5. Set payment approved/reviewer/time, append one payment.approved audit with payment_id,
+--    and return outcome. Any exception rolls back ALL rows; no HTTP call between mutations.
+-- 6. Reject/retry uses the same locks; competing approve/reject cannot both succeed.
+-- No transaction control or external storage work occurs inside this RPC. Upload the receipt
+-- before approval; an unavailable receipt check aborts before mutation. UI notification is
+-- post-commit, and failure to deliver it never reverses approved payment.
+
+-- Companion cross-table limits cannot be CHECK constraints with subqueries.
+-- Nonnegative column CHECKs + trusted RPC validation + BEFORE triggers enforce them.
+-- RSVP: lock order -> event -> guest -> RSVP; require count <= guests.companions_allowed,
+-- declined count=0; after check-in, reject RSVP changes that contradict recorded attendance.
+-- Check-in: same locks; compare requested count to configured allowance and final chosen
+-- confirmed-RSVP policy. Staff/time are server-derived. Unique guest_id ensures one check-in.
+-- Lowering companions_allowed before the editing deadline is rejected if below the existing
+-- confirmed count or recorded companion attendance. No silent clamping of stored responses.
+-- IMPORTANT: admission of unanswered guests awaits the owner's decision; no default is deployed.
+
+-- QR rotation RPC: lock order -> event -> guest -> QR; verify live staff permission or customer
+-- ownership as specified by the approved access matrix; require Premium/Royal and unexpired,
+-- paid event. Revoke old token, replace ONLY QR hash with a fresh independent 32-byte token,
+-- increment generation, clear revoked_at, set reissued_at, audit in one transaction.
+-- Never update guest_links, rsvp_responses, or checkins. Expected generation prevents two
+-- concurrent rotations silently issuing tokens that immediately invalidate one another.
+-- Public invitation rotation similarly replaces hash and increments token_generation;
+-- old public hash must never be reused or reactivated. Revoke-only sets revoked_at.

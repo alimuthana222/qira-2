@@ -8,7 +8,12 @@
 - [x] Detailed SQL schema, relationships, indexes, RLS examples, granular permissions, and secure first-owner bootstrap proposal
 - [x] Pricing, entitlement, expiration, editing-lock, RTL, responsive, route, build, and browser verification
 
-## Phase 2 — Secure identity and catalog backend (blocked on Phase 1 security review)
+## Security proposal revision — required before Phase 2
+- [ ] Revise all ten security items with SQL constraints, RPC contracts, RLS/grants, and adversarial integration test specifications
+- [ ] Resolve the companion admission business rule with the owner
+- [ ] Present the revised proposal for explicit approval; do not enable services or execute SQL
+
+## Phase 2 — Secure identity and catalog backend (BLOCKED pending explicit revised-proposal approval)
 - [ ] Enable and configure Lovable Cloud / Supabase
 - [ ] Apply reviewed schema, grants, RLS, roles, and private receipt storage
 - [ ] Implement customer registration/login and separate staff authentication
