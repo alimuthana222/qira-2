@@ -41,9 +41,9 @@ function HomePage() {
           <div className="container-qira relative grid items-center gap-10 pb-16 pt-10 sm:pt-14 lg:min-h-[calc(100svh-4.75rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-16">
             <div className="reveal">
               <h1 className="font-display text-[4.25rem] font-normal leading-[1.18] text-forest sm:text-7xl lg:text-[5.6rem]">
-                دعوة رقمية
+                دعوة تليق
                 <br />
-                بروح بغداد
+                بحكايتكما
               </h1>
               <p className="mt-6 max-w-md text-lg leading-[2.05] lg:mt-6 text-muted-foreground">
                 تصميم تحريري هادئ، يفتح كشناشيل على ضوء العصر، ويصل ضيوفكما برابط واحد.
