@@ -122,17 +122,47 @@ function rosePts(n: number): Pt[] {
 }
 
 function ringPts(n: number): Pt[] {
+  // two facing lovebirds built from parts: teardrop body, round head,
+  // pointed beak, fanned tail, wing arc, eye
   const pts: Pt[] = [];
-  const cx = 0.5, cy = 0.5;
   for (let i = 0; i < n; i++) {
     const t = i / n;
-    if (t < 0.56) {
-      const a = (t / 0.56) * Math.PI * 2;
-      pts.push([cx + Math.cos(a) * 0.44, cy + Math.sin(a) * 0.44]);
+    const side = t < 0.5 ? 0 : 1;
+    const lt = (t - side * 0.5) * 2;
+    let p: Pt;
+    if (lt < 0.46) {
+      // body: teardrop, narrow at top, full at base
+      const a = (lt / 0.46) * Math.PI * 2;
+      const r = 0.3 * (1 - 0.42 * Math.cos(a));
+      p = [0.42 + Math.sin(a) * r, 0.52 - Math.cos(a) * 0.34];
+    } else if (lt < 0.64) {
+      // head circle
+      const a = ((lt - 0.46) / 0.18) * Math.PI * 2;
+      p = [0.62 + Math.cos(a) * 0.17, 0.2 + Math.sin(a) * 0.17];
+    } else if (lt < 0.72) {
+      // beak: small triangle pointing to centre
+      const u = (lt - 0.64) / 0.08;
+      const seg = Math.floor(u * 3) % 3;
+      const v = (u * 3) % 1;
+      const tri: Pt[] = [[0.76, 0.14], [0.98, 0.22], [0.76, 0.3]];
+      const A = tri[seg]!, B = tri[(seg + 1) % 3]!;
+      p = [A[0] + (B[0] - A[0]) * v, A[1] + (B[1] - A[1]) * v];
+    } else if (lt < 0.86) {
+      // tail fan: three lines sweeping down-left
+      const u = (lt - 0.72) / 0.14;
+      const line = Math.floor(u * 3) % 3;
+      const v = (u * 3) % 1;
+      p = [0.3 - v * 0.3, 0.78 + v * 0.16 + line * 0.05 - v * line * 0.04];
+    } else if (lt < 0.97) {
+      // wing arc inside body
+      const a = Math.PI * (0.15 + ((lt - 0.86) / 0.11) * 1.25);
+      p = [0.4 + Math.cos(a) * 0.17, 0.56 + Math.sin(a) * 0.24];
     } else {
-      const a = ((t - 0.56) / 0.44) * Math.PI * 2;
-      pts.push([cx + Math.cos(a) * 0.3, cy + Math.sin(a) * 0.3]);
+      p = [0.68, 0.18]; // eye
     }
+    const bx = 0.02 + p[0] * 0.46;
+    const by = 0.14 + p[1] * 0.66;
+    pts.push(side === 0 ? [bx, by] : [1 - bx, by]);
   }
   return pts;
 }
@@ -264,7 +294,7 @@ export function SealJourney() {
         pt.x += (tx - pt.x) * follow;
         pt.y += (ty - pt.y) * follow;
         const x = W / 2 + (pt.x - 0.5) * S;
-        const lift = clamp01((pos - 2.45) / 0.55) * H * 0.11;
+        const lift = clamp01((pos - 2.45) / 0.55) * H * 0.06;
         const y = H * 0.29 - lift + (pt.y - 0.5) * S;
         const sprite = sprites[pt.hue < 0.62 ? 0 : pt.hue < 0.88 ? 1 : 2]!;
         const col = pt.hue < 0.62 ? "243,234,230" : pt.hue < 0.88 ? "201,163,171" : "216,185,138";
