@@ -106,7 +106,8 @@ function rosePts(n: number): Pt[] {
     if (t < 0.82) {
       const petal = Math.floor(t / 0.164), f = (t - petal * 0.164) / 0.164, a = f * Math.PI * 2;
       const ang = -Math.PI / 2 + (petal * Math.PI * 2) / 5;
-      const lx = Math.cos(a) * 0.2, ly = Math.sin(a) * 0.105;
+      const ring = Math.floor(f * 2) % 2 === 0 ? 1 : 0.62;
+      const lx = Math.cos(a) * 0.2 * ring, ly = Math.sin(a) * 0.105 * ring;
       const px = 0.235 * Math.cos(ang), py = 0.235 * Math.sin(ang);
       pts.push([
         cx + px + lx * Math.cos(ang) - ly * Math.sin(ang),
@@ -125,11 +126,11 @@ function ringPts(n: number): Pt[] {
   const cx = 0.5, cy = 0.5;
   for (let i = 0; i < n; i++) {
     const t = i / n;
-    if (t < 0.78) {
-      const a = (t / 0.78) * Math.PI * 2;
+    if (t < 0.56) {
+      const a = (t / 0.56) * Math.PI * 2;
       pts.push([cx + Math.cos(a) * 0.44, cy + Math.sin(a) * 0.44]);
     } else {
-      const a = ((t - 0.78) / 0.22) * Math.PI * 2;
+      const a = ((t - 0.56) / 0.44) * Math.PI * 2;
       pts.push([cx + Math.cos(a) * 0.3, cy + Math.sin(a) * 0.3]);
     }
   }
@@ -163,12 +164,12 @@ export function SealJourney() {
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const N = reduced ? 0 : window.innerWidth < 520 ? 340 : 620;
+    const N = reduced ? 0 : window.innerWidth < 520 ? 560 : 760;
     const shapes = [sealPts(N), latticePts(N), rosePts(N), ringPts(N)];
     const parts = Array.from({ length: N }, () => ({
       x: Math.random(),
       y: Math.random(),
-      s: 0.7 + Math.random() * 1.9,
+      s: 0.9 + Math.random() * 2.1,
       ph: Math.random() * Math.PI * 2,
       sp: 0.4 + Math.random() * 0.9,
       hue: Math.random(),
@@ -204,7 +205,7 @@ export function SealJourney() {
       const rect = section.getBoundingClientRect();
       const travel = Math.max(1, rect.height - window.innerHeight);
       const target = clamp01(-rect.top / travel);
-      cur += (target - cur) * 0.055;
+      cur += (target - cur) * 0.075;
       const p = cur;
       const pos = p * 3;
       const idx = Math.min(2, Math.floor(pos));
@@ -238,17 +239,17 @@ export function SealJourney() {
       if (!N) return;
       const A = shapes[idx]!, B = shapes[idx + 1]!;
       const burst = Math.sin(f * Math.PI);
-      const S = Math.min(W * 1.05, H * 0.66);
+      const S = Math.min(W * 0.92, H * 0.52);
       const count = Math.floor(N * quality);
       for (let i = 0; i < count; i++) {
         const pt = parts[i]!;
-        const wob = 0.006 + burst * 0.05;
+        const wob = 0.005 + burst * 0.032;
         const tx = lerp(A[i]![0], B[i]![0], f) + Math.sin(time * pt.sp + pt.ph) * wob;
         const ty = lerp(A[i]![1], B[i]![1], f) + Math.cos(time * pt.sp * 0.8 + pt.ph * 1.3) * wob;
-        pt.x += (tx - pt.x) * 0.075;
-        pt.y += (ty - pt.y) * 0.075;
+        pt.x += (tx - pt.x) * 0.1;
+        pt.y += (ty - pt.y) * 0.1;
         const x = W / 2 + (pt.x - 0.5) * S;
-        const y = H * 0.4 + (pt.y - 0.5) * S;
+        const y = H * 0.33 + (pt.y - 0.5) * S;
         const col = pt.hue < 0.62 ? "243,234,230" : pt.hue < 0.88 ? "201,163,171" : "216,185,138";
         ctx.beginPath();
         ctx.arc(x, y, pt.s * (1 + burst * 0.7), 0, Math.PI * 2);
