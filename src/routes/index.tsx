@@ -65,7 +65,7 @@ function HomePage() {
             <div className="reveal reveal-delay relative">
               <figure className="relative overflow-hidden rounded-[2rem] border border-border shadow-soft">
                 <img
-                  src={`${import.meta.env.BASE_URL}images/identity/invitation-still-life.svg?v=2`}
+                  src={`${import.meta.env.BASE_URL}images/identity/invitation-still-life.svg?v=3`}
                   alt="تفاصيل دعوة زفاف وورد بغداد تحت ظل شناشيل"
                   className="aspect-[4/5] w-full object-cover sm:aspect-[5/5]"
                 />
@@ -117,7 +117,7 @@ function HomePage() {
         {/* Craft — real window light, words kept plain. */}
         <section className="relative overflow-hidden bg-forest text-ivory">
           <img
-            src={`${import.meta.env.BASE_URL}images/identity/baghdad-shanashil.svg?v=2`}
+            src={`${import.meta.env.BASE_URL}images/identity/baghdad-shanashil.svg?v=3`}
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover opacity-40 [filter:saturate(0.55)]"
@@ -179,7 +179,7 @@ function HomePage() {
             </div>
             <figure className="overflow-hidden rounded-[2rem] border border-border shadow-soft">
               <img
-                src={`${import.meta.env.BASE_URL}images/identity/shanashil-shadow.svg?v=2`}
+                src={`${import.meta.env.BASE_URL}images/identity/shanashil-shadow.svg?v=3`}
                 alt="شناشيل بغدادية يمر عبرها ضوء العصر"
                 className="aspect-[4/5] w-full object-cover"
               />
