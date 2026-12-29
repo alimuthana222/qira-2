@@ -3,6 +3,7 @@ import { PublicShell } from "@/components/layout/PublicShell";
 import { PhoneInvitation } from "@/components/templates/PhoneInvitation";
 import { TemplateCard } from "@/components/templates/TemplateCard";
 import { PackageCard } from "@/components/pricing/PackageCard";
+import { OpeningExperience } from "@/components/home/OpeningExperience";
 import { ArrowThin } from "@/components/brand/icons";
 import { invitationTemplates } from "@/data/templates";
 import { packages } from "@/data/packages";
@@ -177,13 +178,7 @@ function HomePage() {
                 ))}
               </div>
             </div>
-            <figure className="overflow-hidden rounded-[2rem] border border-border shadow-soft">
-              <img
-                src={`${import.meta.env.BASE_URL}images/identity/shanashil-shadow.svg?v=3`}
-                alt="شناشيل بغدادية يمر عبرها ضوء العصر"
-                className="aspect-[4/5] w-full object-cover"
-              />
-            </figure>
+            <OpeningExperience />
           </div>
         </section>
 
