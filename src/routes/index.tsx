@@ -4,6 +4,7 @@ import { PhoneInvitation } from "@/components/templates/PhoneInvitation";
 import { TemplateCard } from "@/components/templates/TemplateCard";
 import { PackageCard } from "@/components/pricing/PackageCard";
 import { OpeningExperience } from "@/components/home/OpeningExperience";
+import { TrustSection } from "@/components/home/TrustSection";
 import { ArrowThin } from "@/components/brand/icons";
 import { invitationTemplates } from "@/data/templates";
 import { packages } from "@/data/packages";
@@ -210,6 +211,8 @@ function HomePage() {
             </Link>
           </p>
         </section>
+
+        <TrustSection />
 
         {/* Closing — one line, one door. */}
         <section className="relative overflow-hidden border-t border-border">

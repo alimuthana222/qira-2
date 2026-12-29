@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Smartphone } from "lucide-react";
+import { ArrowThin, PhoneLine } from "@/components/brand/icons";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { TemplateCard } from "@/components/templates/TemplateCard";
 import { invitationTemplates, templateCategories } from "@/data/templates";
@@ -34,9 +34,9 @@ function TemplatesPage() {
           <div className="container-qira py-14 text-center sm:py-20">
             <p className="eyebrow-qira justify-center">مجموعة الدعوات</p>
             <h1 className="mt-4 text-5xl font-semibold text-forest sm:text-6xl">تصميمٌ يشبه فرحكما</h1>
-            <p className="mx-auto mt-5 max-w-xl text-[0.72rem] leading-8 text-muted-foreground">كل قالب عمل فني أصلي لقِرى، وكل معاينة تعرض الدعوة كما ستظهر على هاتف ضيوفكما.</p>
-            <div className="mt-6 inline-flex items-center gap-2 border border-gold/35 bg-paper px-4 py-2 text-[0.58rem] text-forest-soft">
-              <Smartphone className="h-3.5 w-3.5 text-gold-deep" /> جميع القوالب متاحة مع جميع الباقات
+            <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-muted-foreground">كل قالب عمل فني أصلي لقِرى، وكل معاينة تعرض الدعوة كما ستظهر على هاتف ضيوفكما.</p>
+            <div className="mt-6 inline-flex items-center gap-2 border border-gold/35 bg-paper px-4 py-2 text-sm text-forest-soft">
+              <PhoneLine className="h-3.5 w-3.5 text-gold-deep" /> جميع القوالب متاحة مع جميع الباقات
             </div>
           </div>
         </section>
@@ -48,13 +48,13 @@ function TemplatesPage() {
                 type="button"
                 aria-pressed={category === item.id}
                 onClick={() => navigate({ search: { category: item.id === "all" ? undefined : item.id }, resetScroll: false })}
-                className={cn("min-h-11 shrink-0 border px-5 text-[0.65rem] transition-colors", category === item.id ? "border-forest bg-forest text-ivory" : "border-border bg-transparent text-muted-foreground hover:border-gold hover:text-forest")}
+                className={cn("min-h-11 shrink-0 border px-5 text-base transition-colors", category === item.id ? "border-forest bg-forest text-ivory" : "border-border bg-transparent text-muted-foreground hover:border-gold hover:text-forest")}
               >
                 {item.nameAr}
               </button>
             ))}
           </div>
-          <div className="mt-7 flex items-center justify-between border-b border-border pb-4 text-[0.6rem] text-muted-foreground">
+          <div className="mt-7 flex items-center justify-between border-b border-border pb-4 text-sm text-muted-foreground">
             <span>{visibleTemplates.length} قوالب</span>
             <span>معاينة واقعية على الهاتف</span>
           </div>
@@ -66,9 +66,9 @@ function TemplatesPage() {
           <div className="flex flex-col items-center justify-between gap-6 border border-gold/30 bg-sand p-8 text-center sm:flex-row sm:text-right">
             <div>
               <h2 className="text-3xl font-semibold text-forest">وجدتما القالب المناسب؟</h2>
-              <p className="mt-2 text-[0.65rem] leading-7 text-muted-foreground">قارنا الباقات واختارا مزايا الضيوف التي تحتاجانها.</p>
+              <p className="mt-2 text-base leading-7 text-muted-foreground">قارنا الباقات واختارا مزايا الضيوف التي تحتاجانها.</p>
             </div>
-            <Link to="/pricing" className="btn-qira shrink-0">عرض الباقات <ArrowLeft className="h-4 w-4" /></Link>
+            <Link to="/pricing" className="btn-qira shrink-0">عرض الباقات <ArrowThin className="h-4 w-4" /></Link>
           </div>
         </section>
       </main>
