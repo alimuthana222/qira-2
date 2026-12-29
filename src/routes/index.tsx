@@ -96,7 +96,7 @@ function HomePage() {
             </div>
             <div className="max-w-sm">
               <p className="text-base leading-8 text-muted-foreground">
-                ثلاثة تصاميم رقمية، لكل منها مزاجها الخاص. تفتح على هاتف الضيف كما صُممت، دون أن
+                ستة تصاميم رقمية، لكل منها مزاجها الخاص. تفتح على هاتف الضيف كما صُممت، دون أن
                 تفقد هدوءها.
               </p>
               <Link to="/templates" className="link-qira mt-5">

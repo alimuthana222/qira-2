@@ -146,7 +146,7 @@ export function StaffLoginInterface({ kind }: StaffLoginProps) {
             <input id="staff-password" type="password" autoComplete="current-password" className="field-qira border-gold/25 bg-forest-deep text-left text-ivory" placeholder="••••••••" dir="ltr" />
           </div>
           <div className="border border-gold/20 bg-forest-deep/60 p-4 text-sm leading-6 text-ivory/60" id="auth-phase-note" role="note">
-            الدخول غير مفعّل في مرحلة الأساس. ستُطبّق المصادقة والصلاحيات على الخادم وقاعدة البيانات بعد مراجعة البنية الأمنية.
+            تسجيل الدخول غير متاح حاليًا على هذا الرابط التجريبي.
           </div>
           <UnavailableButton label="الدخول — بانتظار اعتماد الحماية" />
         </form>

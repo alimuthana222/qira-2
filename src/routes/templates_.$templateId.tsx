@@ -68,7 +68,7 @@ function TemplatePreviewPage() {
                 <Link to="/auth" className="btn-qira flex-1">المتابعة مع هذا القالب <ArrowThin className="h-4 w-4" /></Link>
                 <Link to="/pricing" className="btn-qira btn-qira-outline flex-1">مقارنة الباقات</Link>
               </div>
-              <p className="mt-4 text-sm leading-6 text-muted-foreground">الطلب والنشر يتطلبان حساباً واعتماد الدفع. لم تُفعّل هذه الخطوات في مرحلة الأساس.</p>
+              <p className="mt-4 text-sm leading-6 text-muted-foreground">الطلب والنشر غير متاحين حاليًا على هذا الرابط التجريبي.</p>
             </div>
           </div>
         </section>

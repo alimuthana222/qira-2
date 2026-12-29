@@ -54,7 +54,7 @@ function PricingPage() {
 
         <section className="container-qira py-16 sm:py-20">
           <div className="grid gap-6 lg:grid-cols-3">{packages.map((pkg) => <PackageCard key={pkg.id} pkg={pkg} />)}</div>
-          <p className="mt-6 text-center text-sm leading-6 text-muted-foreground">إنشاء الحساب والطلب والدفع غير مفعّلة في مرحلة الأساس؛ لن يُطلب منك أي تحويل الآن.</p>
+          <p className="mt-6 text-center text-sm leading-6 text-muted-foreground">إنشاء الحساب والطلب غير متاحين حاليًا على هذا الرابط التجريبي؛ لن يُطلب منك أي تحويل الآن.</p>
         </section>
 
         <section className="bg-forest py-16 text-ivory sm:py-20">
