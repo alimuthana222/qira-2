@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PublicShell } from "@/components/layout/PublicShell";
-import { PhoneInvitation } from "@/components/templates/PhoneInvitation";
 import { TemplateCard } from "@/components/templates/TemplateCard";
 import { PackageCard } from "@/components/pricing/PackageCard";
 import { OpeningExperience } from "@/components/home/OpeningExperience";
+import { SealJourney } from "@/components/home/SealJourney";
 import { TrustSection } from "@/components/home/TrustSection";
 import { ArrowThin } from "@/components/brand/icons";
 import { invitationTemplates } from "@/data/templates";
@@ -37,51 +37,7 @@ function HomePage() {
   return (
     <PublicShell>
       <main>
-        {/* Hero — one invitation, one sentence, light through shanashil. */}
-        <section className="relative overflow-hidden">
-          <div className="shanashil-light" aria-hidden="true" />
-          <div className="container-qira relative grid items-center gap-10 pb-16 pt-10 sm:pt-14 lg:min-h-[calc(100svh-4.75rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-16">
-            <div className="reveal">
-              <h1 className="font-display text-[4.25rem] font-normal leading-[1.18] text-forest sm:text-7xl lg:text-[5.6rem]">
-                دعوة تليق
-                <br />
-                بحكايتكما
-              </h1>
-              <p className="mt-6 max-w-md text-lg leading-[2.05] lg:mt-6 text-muted-foreground">
-                تصميم تحريري هادئ، يفتح كشناشيل على ضوء العصر، ويصل ضيوفكما برابط واحد.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-4 lg:mt-9">
-                <Link to="/templates" className="btn-qira">
-                  ابدأ دعوتك
-                  <ArrowThin />
-                </Link>
-                <Link
-                  to="/templates/$templateId"
-                  params={{ templateId: heroTemplate.id }}
-                  className="link-qira"
-                >
-                  شاهد دعوة حية
-                </Link>
-              </div>
-            </div>
-            <div className="reveal reveal-delay relative">
-              <figure className="relative overflow-hidden rounded-[2rem] border border-border shadow-soft">
-                <img
-                  src={`${import.meta.env.BASE_URL}images/identity/invitation-still-life.svg?v=3`}
-                  alt="تفاصيل دعوة زفاف وورد بغداد تحت ظل شناشيل"
-                  className="aspect-[4/5] w-full object-cover sm:aspect-[5/5]"
-                />
-                <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-full bg-forest/90 px-5 py-3 text-ivory backdrop-blur">
-                  <span className="font-display text-xl font-bold">{heroTemplate.nameAr}</span>
-                  <span className="text-sm text-gold-light">فتح بالختم وضوء متحرك</span>
-                </figcaption>
-              </figure>
-              <div className="pointer-events-none absolute -bottom-10 -start-2 hidden w-40 rotate-[-4deg] lg:block">
-                <PhoneInvitation template={heroTemplate} openingCue />
-              </div>
-            </div>
-          </div>
-        </section>
+        <SealJourney />
 
         {/* Collection — staggered sheets, each with its own composition. */}
         <section className="container-qira py-20 sm:py-28">

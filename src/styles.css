@@ -539,3 +539,157 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* SealJourney — homepage opening ritual */
+.seal-journey {
+  position: relative;
+  height: 460svh;
+  background: #2a1b22;
+  color: #f3eae6;
+}
+.seal-journey-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.seal-journey-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.seal-journey-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.seal-journey-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(42 27 34 / 0.55),
+    rgb(42 27 34 / 0.25) 40%,
+    rgb(42 27 34 / 0.88)
+  );
+}
+.seal-journey-tint {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.seal-journey-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.seal-journey-grain {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.05;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: seal-journey-grain 7s steps(9) infinite;
+}
+@keyframes seal-journey-grain {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -2%); }
+}
+.seal-journey-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 52%, rgb(18 9 14 / 0.55) 100%);
+}
+.seal-journey-chapter {
+  position: absolute;
+  right: 1.5rem;
+  left: 1.5rem;
+  bottom: 9svh;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.seal-journey-no {
+  font-size: 0.78rem;
+  letter-spacing: 0.45em;
+  color: #c9a3ab;
+  font-weight: 600;
+}
+.seal-journey-title {
+  font-family: Amiri, serif;
+  font-weight: 700;
+  font-size: clamp(2.8rem, 12vw, 5.2rem);
+  line-height: 1.25;
+  margin-top: 0.7rem;
+  text-shadow: 0 12px 44px rgb(0 0 0 / 0.55);
+}
+.seal-journey-title em {
+  font-style: italic;
+  color: #c9a3ab;
+}
+.seal-journey-body {
+  margin: 0.9rem auto 0;
+  max-width: 24rem;
+  line-height: 2;
+  font-weight: 300;
+  color: #ecdde1;
+}
+.seal-journey-ctas {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.8rem;
+}
+.seal-journey-cta {
+  display: inline-block;
+  background: #f3eae6;
+  color: #2a1b22;
+  padding: 1rem 2.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 24px 50px rgb(0 0 0 / 0.45);
+  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.seal-journey-cta:hover {
+  transform: translateY(-3px);
+}
+.seal-journey-cta-ghost {
+  background: transparent;
+  color: #f3eae6;
+  border: 1px solid rgb(243 234 230 / 0.65);
+  box-shadow: none;
+}
+.seal-journey-hint {
+  position: absolute;
+  bottom: 2.4rem;
+  right: 0;
+  left: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  color: #d8c2ca;
+  transition: opacity 0.5s ease;
+}
+.seal-journey-progress {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(to left, #c9a3ab, #d8b98a);
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal-journey-grain { animation: none; }
+  .seal-journey-cta { transition: none; }
+}
