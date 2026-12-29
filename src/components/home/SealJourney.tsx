@@ -164,7 +164,7 @@ export function SealJourney() {
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const N = reduced ? 0 : window.innerWidth < 520 ? 560 : 760;
+    const N = reduced ? 0 : window.innerWidth < 520 ? 720 : 900;
     const shapes = [sealPts(N), latticePts(N), rosePts(N), ringPts(N)];
     const parts = Array.from({ length: N }, () => ({
       x: Math.random(),
@@ -175,9 +175,22 @@ export function SealJourney() {
       hue: Math.random(),
     }));
 
+    const sprites = ["243,234,230", "201,163,171", "216,185,138"].map((col) => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 32;
+      const g = c.getContext("2d")!;
+      const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      grad.addColorStop(0, `rgba(${col},1)`);
+      grad.addColorStop(0.35, `rgba(${col},.85)`);
+      grad.addColorStop(1, `rgba(${col},0)`);
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 32, 32);
+      return c;
+    });
+
     let W = 0, H = 0;
     const size = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
       W = canvas.clientWidth;
       H = canvas.clientHeight;
       canvas.width = W * dpr;
@@ -196,8 +209,8 @@ export function SealJourney() {
       const dt = Math.min(50, now - lastT);
       lastT = now;
       time += dt / 1000;
-      if (dt > 26 && ++slowFrames > 90 && quality > 0.45) {
-        quality -= 0.25;
+      if (dt > 30 && ++slowFrames > 240 && quality > 0.8) {
+        quality -= 0.1;
         slowFrames = 0;
       }
       if (document.hidden) return;
@@ -205,7 +218,7 @@ export function SealJourney() {
       const rect = section.getBoundingClientRect();
       const travel = Math.max(1, rect.height - window.innerHeight);
       const target = clamp01(-rect.top / travel);
-      cur += (target - cur) * 0.075;
+      cur += (target - cur) * (1 - Math.pow(0.0015, dt / 1000));
       const p = cur;
       const pos = p * 3;
       const idx = Math.min(2, Math.floor(pos));
@@ -241,24 +254,22 @@ export function SealJourney() {
       const burst = Math.sin(f * Math.PI);
       const S = Math.min(W * 0.92, H * 0.52);
       const count = Math.floor(N * quality);
+      const follow = 1 - Math.pow(0.0001, dt / 1000);
       for (let i = 0; i < count; i++) {
         const pt = parts[i]!;
         const wob = 0.005 + burst * 0.032;
         const tx = lerp(A[i]![0], B[i]![0], f) + Math.sin(time * pt.sp + pt.ph) * wob;
         const ty = lerp(A[i]![1], B[i]![1], f) + Math.cos(time * pt.sp * 0.8 + pt.ph * 1.3) * wob;
-        pt.x += (tx - pt.x) * 0.1;
-        pt.y += (ty - pt.y) * 0.1;
+        pt.x += (tx - pt.x) * follow;
+        pt.y += (ty - pt.y) * follow;
         const x = W / 2 + (pt.x - 0.5) * S;
         const y = H * 0.33 + (pt.y - 0.5) * S;
-        const col = pt.hue < 0.62 ? "243,234,230" : pt.hue < 0.88 ? "201,163,171" : "216,185,138";
-        ctx.beginPath();
-        ctx.arc(x, y, pt.s * (1 + burst * 0.7), 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${col},${0.55 + 0.45 * Math.sin(time * 2 + pt.ph) ** 2})`;
-        ctx.shadowColor = `rgba(${col},.9)`;
-        ctx.shadowBlur = 12;
-        ctx.fill();
+        const sprite = sprites[pt.hue < 0.62 ? 0 : pt.hue < 0.88 ? 1 : 2]!;
+        const r = pt.s * (1 + burst * 0.7) * 3.1;
+        ctx.globalAlpha = 0.55 + 0.45 * Math.sin(time * 2 + pt.ph) ** 2;
+        ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
       }
-      ctx.shadowBlur = 0;
+      ctx.globalAlpha = 1;
     };
     raf = requestAnimationFrame(frame);
 
