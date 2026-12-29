@@ -38,6 +38,11 @@ type RsvpState = "idle" | "attending" | "declined" | "sent";
 
 export function OpeningExperience() {
   const [open, setOpen] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const beginOpen = () => {
+    setOpen(true);
+    window.setTimeout(() => setRevealed(true), 650);
+  };
   const [rsvp, setRsvp] = useState<RsvpState>("idle");
   const [companions, setCompanions] = useState(0);
   const { days, hours, minutes, seconds } = useCountdown();
@@ -52,14 +57,18 @@ export function OpeningExperience() {
   }, [rsvp, companions]);
 
   const doorBase =
-    "absolute inset-y-0 w-1/2 overflow-hidden transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+    "absolute inset-y-0 z-10 w-1/2 overflow-hidden [backface-visibility:hidden] transition-transform duration-[1900ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 
   return (
     <div className="overflow-hidden rounded-[2rem] border border-border bg-paper shadow-soft">
       {/* The door */}
-      <div dir="ltr" className="relative aspect-[4/5] sm:aspect-[5/5]">
+      <div dir="ltr" className="relative aspect-[4/5] [perspective:1400px] sm:aspect-[5/5]">
         {/* Invitation behind the doors */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-ivory px-8 text-center">
+        <div
+          className={`absolute inset-0 flex flex-col items-center justify-center bg-ivory px-8 text-center transition-all duration-[1600ms] ease-out motion-reduce:transition-none ${
+            revealed ? "scale-100 opacity-100 blur-0" : "scale-[0.94] opacity-70 blur-[3px]"
+          }`}
+        >
           <p className="text-sm tracking-[0.35em] text-gold">دعوة زفاف</p>
           <p className="mt-5 font-display text-5xl font-bold leading-snug text-forest sm:text-6xl">
             مريم <span className="text-gold">&amp;</span> حسن
@@ -93,7 +102,7 @@ export function OpeningExperience() {
         {/* Shanashil doors */}
         <div
           aria-hidden="true"
-          className={`${doorBase} right-0 ${open ? "translate-x-full" : "translate-x-0"}`}
+          className={`${doorBase} right-0 origin-right shadow-[-18px_0_36px_rgb(42_27_34/0.35)] ${open ? "[transform:rotateY(102deg)]" : "[transform:rotateY(0deg)]"}`}
         >
           <img
             src={`${import.meta.env.BASE_URL}images/identity/shanashil-shadow.svg?v=3`}
@@ -105,7 +114,7 @@ export function OpeningExperience() {
         </div>
         <div
           aria-hidden="true"
-          className={`${doorBase} left-0 ${open ? "-translate-x-full" : "translate-x-0"}`}
+          className={`${doorBase} left-0 origin-left shadow-[18px_0_36px_rgb(42_27_34/0.35)] ${open ? "[transform:rotateY(-102deg)]" : "[transform:rotateY(0deg)]"}`}
         >
           <img
             src={`${import.meta.env.BASE_URL}images/identity/shanashil-shadow.svg?v=3`}
@@ -116,15 +125,42 @@ export function OpeningExperience() {
           <div className="shanashil-lattice absolute inset-0 opacity-50" />
         </div>
 
+        {/* Light through the parting doors */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-y-0 left-1/2 z-[5] -translate-x-1/2 bg-gradient-to-b from-transparent via-[#f7e3c8]/90 to-transparent blur-md transition-all duration-[1700ms] ease-out motion-reduce:transition-none ${
+            open ? "w-40 opacity-0" : "w-1 opacity-80"
+          }`}
+        />
+        {open &&
+          [12, 26, 41, 55, 68, 80, 90].map((left, i) => (
+            <span
+              key={left}
+              aria-hidden="true"
+              className="qira-dust pointer-events-none absolute bottom-[18%] z-[6] h-1.5 w-1.5 rounded-full bg-[#e8c9a0]"
+              style={{ left: `${left}%`, animationDelay: `${i * 0.55}s` }}
+            />
+          ))}
+        {rsvp === "sent" &&
+          [8, 18, 30, 44, 57, 69, 81, 92].map((left, i) => (
+            <span
+              key={left}
+              aria-hidden="true"
+              className="qira-petal pointer-events-none absolute top-0 z-20 h-3.5 w-2.5 rounded-[60%_0_60%_0] bg-gold/80"
+              style={{ left: `${left}%`, animationDelay: `${i * 0.28}s` }}
+            />
+          ))}
+
         {/* Seal button */}
         {!open && (
           <button
             type="button"
-            onClick={() => setOpen(true)}
-            className="group absolute inset-0 flex flex-col items-center justify-center gap-5 text-ivory"
+            onClick={beginOpen}
+            className="group absolute inset-0 z-20 flex flex-col items-center justify-center gap-5 text-ivory"
             aria-label="اضغط الختم لفتح الدعوة"
           >
-            <span className="flex h-24 w-24 items-center justify-center rounded-full border border-ivory/50 bg-forest/55 backdrop-blur-sm transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none">
+            <span className="relative flex h-24 w-24 items-center justify-center rounded-full border border-ivory/50 bg-forest/55 backdrop-blur-sm transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none">
+              <span aria-hidden="true" className="qira-seal-ring absolute inset-0 rounded-full border border-ivory/70" />
               <SealMark className="h-12 w-12 text-ivory" />
             </span>
             <span className="font-display text-2xl font-bold">اضغط الختم</span>

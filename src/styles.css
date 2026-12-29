@@ -512,3 +512,25 @@
       transparent 27.5px 54px
     );
 }
+
+/* Opening ritual — light, dust and rose petals. */
+@keyframes qira-dust {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translate3d(14px, -120px, 0); opacity: 0; }
+}
+@keyframes qira-petal {
+  0% { transform: translate3d(0, -6%, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translate3d(-46px, 460px, 0) rotate(320deg); opacity: 0; }
+}
+@keyframes qira-seal-ring {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+.qira-dust { animation: qira-dust 5.5s ease-in infinite; }
+.qira-petal { animation: qira-petal 3.6s ease-in forwards; }
+.qira-seal-ring { animation: qira-seal-ring 2.2s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .qira-dust, .qira-petal, .qira-seal-ring { animation: none; }
+}
