@@ -232,7 +232,6 @@ export function SealJourney() {
         if (!bg) return;
         const d = Math.abs(pos - i);
         bg.style.opacity = String(clamp01(1 - d));
-        bg.style.transform = `scale(${1.14 - 0.1 * clamp01(1 - d)}) translateY(${(pos - i) * -26}px)`;
       });
       chapterRefs.current.forEach((ch, i) => {
         if (!ch) return;
