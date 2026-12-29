@@ -691,3 +691,5 @@ body {
   .seal-journey-grain { animation: none; }
   .seal-journey-cta { transition: none; }
 }
+
+.seal-journey-finale { bottom: 4svh; }
