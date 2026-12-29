@@ -219,7 +219,7 @@ export function SealJourney() {
       const rect = section.getBoundingClientRect();
       const travel = Math.max(1, rect.height - window.innerHeight);
       const target = clamp01(-rect.top / travel);
-      cur += (target - cur) * (1 - Math.pow(0.0015, dt / 1000));
+      cur += (target - cur) * (1 - Math.pow(0.0004, dt / 1000));
       const p = cur;
       const pos = p * 3;
       const idx = Math.min(2, Math.floor(pos));
@@ -256,7 +256,8 @@ export function SealJourney() {
       const S = Math.min(W * 0.92, H * 0.52);
       const count = Math.floor(N * quality);
       const follow = 1 - Math.pow(0.0001, dt / 1000);
-      for (let i = 0; i < count; i++) {
+      for (let k = 0; k < count; k++) {
+        const i = Math.floor((k / count) * N);
         const pt = parts[i]!;
         const wob = 0.005 + burst * 0.032;
         const tx = lerp(A[i]![0], B[i]![0], f) + Math.sin(time * pt.sp + pt.ph) * wob;
