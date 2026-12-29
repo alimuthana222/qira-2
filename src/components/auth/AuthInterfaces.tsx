@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowBackLine, EyeLineLine, EyeLineOffLineLine, InfoLineLine, LockLine, ShieldLine } from "@/components/brand/icons";
+import { ArrowBackLine, EyeLine, EyeOffLine, InfoLine, LockLine, ShieldLine } from "@/components/brand/icons";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +33,7 @@ function PasswordField() {
         className="absolute left-1 top-1 flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-forest"
         aria-label={visible ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
       >
-        {visible ? <EyeLineOffLine className="h-4 w-4" /> : <EyeLine className="h-4 w-4" />}
+        {visible ? <EyeOffLine className="h-4 w-4" /> : <EyeLine className="h-4 w-4" />}
       </button>
     </div>
   );

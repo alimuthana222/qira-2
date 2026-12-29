@@ -534,3 +534,8 @@
 @media (prefers-reduced-motion: reduce) {
   .qira-dust, .qira-petal, .qira-seal-ring { animation: none; }
 }
+
+html,
+body {
+  overflow-x: clip;
+}

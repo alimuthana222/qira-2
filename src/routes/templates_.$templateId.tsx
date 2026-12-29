@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowBackLine, ArrowThin, CheckLineLine, PhoneLine } from "@/components/brand/icons";
+import { ArrowBackLine, ArrowThin, CheckLine, PhoneLine } from "@/components/brand/icons";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PhoneInvitation } from "@/components/templates/PhoneInvitation";
 import { TemplateCard } from "@/components/templates/TemplateCard";

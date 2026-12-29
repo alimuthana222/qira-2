@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowThin, CalendarLine, CheckLineLine, ClockLine, ImagesLineLine, MinusLineLine, PlusLineLine, UsersLine } from "@/components/brand/icons";
+import { ArrowThin, CalendarLine, CheckLine, ClockLine, ImagesLine, MinusLine, PlusLine, UsersLine } from "@/components/brand/icons";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { PackageCard } from "@/components/pricing/PackageCard";
 import { ADDITIONAL_INVITATIONS_BLOCK_PRICE_IQD, ADDITIONAL_INVITATIONS_BLOCK_SIZE, CUSTOM_DESIGN_PRICE_IQD, VALIDITY_EXTENSION_PRICE_IQD, formatIqd, packages } from "@/data/packages";
@@ -35,15 +35,15 @@ const comparisonRows = [
 ] as const;
 
 function ComparisonValue({ value }: { value: boolean | string }) {
-  if (value === true) return <CheckLine className="mx-auto h-4 w-4 text-gold-deep" aria-label="مشمولة" />;
-  if (value === false) return <MinusLine className="mx-auto h-4 w-4 text-muted-foreground/50" aria-label="غير مشمولة" />;
+  if (value === true) return <><CheckLine className="mx-auto h-4 w-4 text-gold-deep" /><span className="sr-only">مشمولة</span></>;
+  if (value === false) return <><MinusLine className="mx-auto h-4 w-4 text-muted-foreground/50" /><span className="sr-only">غير مشمولة</span></>;
   return <span className="font-latin text-lg font-bold text-forest">{value}</span>;
 }
 
 function PricingPage() {
   return (
     <PublicShell>
-      <main>
+      <main className="overflow-x-clip">
         <section className="qira-pattern border-b border-border bg-secondary/35">
           <div className="container-qira py-16 text-center sm:py-20">
             <p className="eyebrow-qira justify-center">أسعار واضحة، كرم بلا حدود</p>
@@ -79,8 +79,8 @@ function PricingPage() {
 
         <section className="container-qira py-16 sm:py-24">
           <div className="mx-auto max-w-2xl text-center"><p className="eyebrow-qira justify-center">قارنا بعناية</p><h2 className="mt-4 text-4xl font-semibold text-forest sm:text-5xl">ما الذي تشمله باقتك؟</h2></div>
-          <div className="mt-10 overflow-x-auto border border-border bg-paper">
-            <table className="w-full min-w-[42rem] border-collapse text-center">
+          <div dir="ltr" className="mt-10 max-w-full overflow-x-auto border border-border bg-paper">
+            <table dir="rtl" className="w-full min-w-[38rem] border-collapse text-center">
               <thead>
                 <tr className="border-b border-border bg-secondary/45">
                   <th scope="col" className="p-5 text-right text-base font-medium text-muted-foreground">الميزة</th>
