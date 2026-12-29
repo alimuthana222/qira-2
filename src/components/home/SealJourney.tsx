@@ -252,7 +252,7 @@ export function SealJourney() {
       if (!N) return;
       const A = shapes[idx]!, B = shapes[idx + 1]!;
       const burst = Math.sin(f * Math.PI);
-      const S = Math.min(W * 0.92, H * 0.52);
+      const S = Math.min(W * 0.86, H * 0.44);
       const count = Math.floor(N * quality);
       const follow = 1 - Math.pow(0.0001, dt / 1000);
       for (let k = 0; k < count; k++) {
@@ -264,7 +264,7 @@ export function SealJourney() {
         pt.x += (tx - pt.x) * follow;
         pt.y += (ty - pt.y) * follow;
         const x = W / 2 + (pt.x - 0.5) * S;
-        const y = H * 0.33 + (pt.y - 0.5) * S;
+        const y = H * 0.29 + (pt.y - 0.5) * S;
         const sprite = sprites[pt.hue < 0.62 ? 0 : pt.hue < 0.88 ? 1 : 2]!;
         const col = pt.hue < 0.62 ? "243,234,230" : pt.hue < 0.88 ? "201,163,171" : "216,185,138";
         const core = pt.s * (1 + burst * 0.55);
