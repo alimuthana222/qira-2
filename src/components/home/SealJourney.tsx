@@ -126,12 +126,12 @@ function ringPts(n: number): Pt[] {
   const pts: Pt[] = [];
   for (let i = 0; i < n; i++) {
     const t = i / n;
-    if (t > 0.97) { pts.push([0.5, 0.44]); continue; }
+    if (t > 0.97) { pts.push([0.5, 0.4]); continue; }
     const strand = t < 0.62 ? 1 : 0.78;
     const a = ((t < 0.62 ? t / 0.62 : (t - 0.62) / 0.35)) * Math.PI * 2;
     const x = 16 * Math.sin(a) ** 3;
     const y = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a);
-    pts.push([0.5 + (x / 34) * strand, 0.5 - (y / 34) * strand]);
+    pts.push([0.5 + (x / 42) * strand, 0.44 - (y / 42) * strand]);
   }
   return pts;
 }
