@@ -31,13 +31,13 @@ export const templateCategories: readonly TemplateCategory[] = [
 export const invitationTemplates: readonly InvitationTemplate[] = [
   {
     id: "baghdad-night",
-    nameAr: "ليلة في بغداد",
+    nameAr: "ظل الشناشيل",
     category: "heritage",
     categoryAr: "تراثية",
     artwork: "baghdad",
-    shortDescription: "خطوط شناشيل رفيعة على أخضر هادئ، وفراغ يليق بالأسماء.",
+    shortDescription: "فتح بالختم وضوء شناشيل متحرك على حبر عنابي هادئ.",
     description:
-      "تصميم مستوحى من ضوء الشناشيل في بيوت بغداد القديمة: خطوط ذهبية رفيعة على جانب الدعوة، ومساحة واسعة تبقى فيها أسماؤكما في القلب.",
+      "تصميم مستوحى من ضوء الشناشيل في بيوت بغداد القديمة: ختم اللوجو يفتح الدعوة، وخطوط ورد بغداد الرفيعة تترك أسماؤكما في القلب.",
     names: ["ليان", "عمر"],
     dateAr: "الأحد، ٢٠ كانون الأول ٢٠٢٦",
     venueAr: "بغداد · قصر الأصالة",
@@ -45,13 +45,13 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
   },
   {
     id: "jasmine-court",
-    nameAr: "ديوان الياسمين",
+    nameAr: "رخام الموصل",
     category: "classic",
     categoryAr: "كلاسيكية",
     artwork: "jasmine",
-    shortDescription: "ياسمين أبيض وفراغ عاجي واسع، بهدوء يشبه الصباح.",
+    shortDescription: "حرير ولؤلؤ وقصدير وورد، بهدوء يشبه الصباح.",
     description:
-      "ياسمين أبيض يدخل من طرف الدعوة ويترك بقية الصفحة للفراغ والأسماء. مناسب لمن يحب الهدوء والتفاصيل القريبة من الطبيعة.",
+      "تفاصيل دعوة وورد بغداد على رخام فاتح، وفراغ واسع يبقي الأسماء واضحة. مناسب لمن يحب الهدوء والفخامة الصامتة.",
     names: ["زينب", "علي"],
     dateAr: "الجمعة، ١٢ آذار ٢٠٢٧",
     venueAr: "أربيل · حدائق الياسمين",
@@ -59,13 +59,13 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
   },
   {
     id: "arabesque-legacy",
-    nameAr: "أرابيسك",
+    nameAr: "طابوق بغداد",
     category: "royal",
     categoryAr: "ملكية",
     artwork: "arabesque",
-    shortDescription: "ميدالية خطية صغيرة على رملي دافئ، دون زخرفة زائدة.",
+    shortDescription: "عمارة بغدادية وطين وردي، دون زخرفة زائدة.",
     description:
-      "ميدالية هندسية واحدة مرسومة بخط رفيع فوق الأسماء، على ورق رملي دافئ. حضور فخم بلا مبالغة، وقراءة واضحة على شاشات الهاتف.",
+      "شبكة طابوق بغداد كإيقاع هادئ حول الأسماء، مع شناشيل وضوء عصر. حضور فخم بلا مبالغة، وقراءة واضحة على شاشات الهاتف.",
     names: ["مريم", "حسن"],
     dateAr: "السبت، ٨ أيار ٢٠٢٧",
     venueAr: "البصرة · دار المرجان",
@@ -73,13 +73,13 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
   },
   {
     id: "palm-and-gold",
-    nameAr: "نخيل وذهب",
+    nameAr: "ورد بغداد",
     category: "heritage",
     categoryAr: "تراثية",
     artwork: "palm",
-    shortDescription: "سعف نخيل مرسوم بخطوط خفيفة ولمسات ترابية.",
+    shortDescription: "ورد مغبر وخطوط شناشيل خفيفة ولمسات قصدير.",
     description:
-      "تحية بصرية للنخلة العراقية، بأوراق منحنية وتكوين غير متماثل يمنح القالب شخصية فنية. ألوانه مستمدة من السعف والرمل والذهب، بدفء يناسب الدعوات العائلية.",
+      "تحية بصرية لورد بغداد، بتكوين غير متماثل يمنح القالب شخصية فنية. ألوانه مستمدة من الورد المغبر واللؤلؤ والقصدير، بدفء يناسب الدعوات العائلية.",
     names: ["نور", "مصطفى"],
     dateAr: "الجمعة، ٢٥ حزيران ٢٠٢٧",
     venueAr: "كربلاء · بيت النخيل",
@@ -87,7 +87,7 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
   },
   {
     id: "mirrors-arch",
-    nameAr: "مرايا",
+    nameAr: "مرايا الشناشيل",
     category: "modern",
     categoryAr: "عصرية",
     artwork: "mirror",
@@ -101,13 +101,13 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
   },
   {
     id: "golden-noor",
-    nameAr: "نور",
+    nameAr: "نور العصر",
     category: "modern",
     categoryAr: "عصرية",
     artwork: "noor",
-    shortDescription: "شعاعات ذهبية رفيعة وتكوين احتفالي معاصر.",
+    shortDescription: "ضوء عصر رفيع وتكوين احتفالي معاصر.",
     description:
-      "تكوين إشعاعي يلتقي عند أسماء العروسين، مستوحى من النور المتسلل عبر المشربيات. عصري وجريء، ويحافظ على أصالة التفاصيل والراحة البصرية.",
+      "تكوين ضوئي يلتقي عند أسماء العروسين، مستوحى من نور العصر المتسلل عبر الشناشيل. عصري وهادئ، ويحافظ على أصالة التفاصيل والراحة البصرية.",
     names: ["رنا", "أحمد"],
     dateAr: "الجمعة، ١٥ تشرين الأول ٢٠٢٧",
     venueAr: "الموصل · ديوان نور",

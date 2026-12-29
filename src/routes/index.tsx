@@ -41,16 +41,16 @@ function HomePage() {
           <div className="container-qira relative grid items-center gap-10 pb-16 pt-10 sm:pt-14 lg:min-h-[calc(100svh-4.75rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:py-16">
             <div className="reveal">
               <h1 className="font-display text-[4.25rem] font-normal leading-[1.18] text-forest sm:text-7xl lg:text-[5.6rem]">
-                دعوة تليق
+                دعوة رقمية
                 <br />
-                بحكايتكما
+                بروح بغداد
               </h1>
               <p className="mt-6 max-w-md text-lg leading-[2.05] lg:mt-6 text-muted-foreground">
-                دعوة زفاف رقمية تصل ضيوفكما برابط واحد، وتُفتح على الهاتف بهدوء ووضوح.
+                تصميم تحريري هادئ، يفتح كشناشيل على ضوء العصر، ويصل ضيوفكما برابط واحد.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-9 gap-y-4 lg:mt-9">
                 <Link to="/templates" className="btn-qira">
-                  اكتشف الدعوات
+                  ابدأ دعوتك
                   <ArrowThin />
                 </Link>
                 <Link
@@ -63,15 +63,20 @@ function HomePage() {
               </div>
             </div>
             <div className="reveal reveal-delay relative">
-              <PhoneInvitation
-                template={heroTemplate}
-                floating
-                openingCue
-                className="max-w-[15rem] rotate-[-0.6deg] sm:max-w-[22rem] lg:max-w-[24rem]"
-              />
-              <p className="mt-5 text-center text-[0.9375rem] text-muted-foreground lg:mt-7 lg:text-start lg:ps-[18%]">
-                {heroTemplate.nameAr} — أحد تصاميم المجموعة
-              </p>
+              <figure className="relative overflow-hidden rounded-[2rem] border border-border shadow-soft">
+                <img
+                  src={`${import.meta.env.BASE_URL}images/identity/invitation-still-life.svg`}
+                  alt="تفاصيل دعوة زفاف وورد بغداد تحت ظل شناشيل"
+                  className="aspect-[4/5] w-full object-cover sm:aspect-[5/5]"
+                />
+                <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-full bg-forest/90 px-5 py-3 text-ivory backdrop-blur">
+                  <span className="font-display text-xl font-bold">{heroTemplate.nameAr}</span>
+                  <span className="text-sm text-gold-light">فتح بالختم وضوء متحرك</span>
+                </figcaption>
+              </figure>
+              <div className="pointer-events-none absolute -bottom-10 -start-2 hidden w-40 rotate-[-4deg] lg:block">
+                <PhoneInvitation template={heroTemplate} openingCue />
+              </div>
             </div>
           </div>
         </section>
@@ -112,7 +117,7 @@ function HomePage() {
         {/* Craft — real window light, words kept plain. */}
         <section className="relative overflow-hidden bg-forest text-ivory">
           <img
-            src={`${import.meta.env.BASE_URL}images/window-light.svg`}
+            src={`${import.meta.env.BASE_URL}images/identity/baghdad-shanashil.svg`}
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover opacity-40 [filter:saturate(0.55)]"
@@ -141,6 +146,44 @@ function HomePage() {
                 واحد. وحين يؤكد الضيف حضوره، يصلكما جوابه دون متابعة متعبة.
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* System — invitation, RSVP and guest care as one suite. */}
+        <section className="container-qira py-20 sm:py-28">
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
+            <div>
+              <p className="eyebrow-qira">منظومة قِرى</p>
+              <h2 className="mt-5 font-display text-5xl font-bold leading-tight text-forest sm:text-6xl">
+                مو بطاقة فقط،
+                <br />
+                منظومة دعوة كاملة
+              </h2>
+              <p className="mt-6 max-w-xl text-lg leading-9 text-muted-foreground">
+                دعوة تفتح بالختم، عدّاد للموعد، تأكيد حضور ومرافقون، خريطة وتقويم، وروابط خاصة
+                تساعدكما على متابعة الضيوف بهدوء.
+              </p>
+              <div className="mt-10 grid gap-5 sm:grid-cols-2">
+                {[
+                  ["فتح بالختم", "باب شناشيل يفتح بالضوء"],
+                  ["تأكيد الحضور", "مرافقون ووجبات ورسائل"],
+                  ["خريطة وتقويم", "لمسة واحدة للضيف"],
+                  ["إدارة الضيوف", "روابط خاصة ورمز دخول"],
+                ].map(([title, text]) => (
+                  <div key={title} className="rounded-3xl border border-border bg-paper p-6">
+                    <h3 className="font-display text-2xl font-bold text-forest">{title}</h3>
+                    <p className="mt-2 text-base leading-7 text-muted-foreground">{text}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <figure className="overflow-hidden rounded-[2rem] border border-border shadow-soft">
+              <img
+                src={`${import.meta.env.BASE_URL}images/identity/shanashil-shadow.svg`}
+                alt="شناشيل بغدادية يمر عبرها ضوء العصر"
+                className="aspect-[4/5] w-full object-cover"
+              />
+            </figure>
           </div>
         </section>
 

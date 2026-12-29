@@ -45,27 +45,29 @@
   --font-display: "Amiri", "Noto Naskh Arabic", serif;
   /* Latin (QIRA, &, numerals) uses Amiri: two families total, no third font. */
   --font-latin: "Amiri", serif;
-  --shadow-soft: 0 30px 80px -42px rgb(47 74 62 / 0.38);
-  --shadow-sheet: 0 34px 70px -34px rgb(47 74 62 / 0.42), 0 10px 28px -18px rgb(47 74 62 / 0.3);
+  --shadow-soft: 0 30px 80px -42px rgb(42 27 34 / 0.38);
+  --shadow-sheet: 0 34px 70px -34px rgb(42 27 34 / 0.42), 0 10px 28px -18px rgb(140 74 91 / 0.3);
 }
 
 :root {
-  --radius: 0.1875rem;
+  --radius: 1rem;
   /*
-   * Official approved QIRA palette — final. Forest Green #2F4A3E,
-   * Warm Gold #B9A67E, Ivory #F7F3EA. Supporting tints below derive
-   * from these brand colors; do not revert to any older palette.
+   * Approved QIRA identity (2026-12-29): deep plum ink #2A1B22,
+   * Baghdad rose #8C4A5B, dusty rose #C9A3AB, pearl #F3EAE6,
+   * pewter #A79FA3. Legacy token names are retained so every surface
+   * inherits the new identity without changing component APIs.
+   * Photography is modest still-life/architecture only; no exposure.
    */
-  --ivory: #f7f3ea;
-  --paper: #fbf8f1;
-  --forest: #2f4a3e;
-  --forest-deep: #263e34;
-  --forest-soft: #4a6759;
-  --sage: #a8b5a0;
-  --sand: #d9cbb2;
-  --gold: #b9a67e;
-  --gold-deep: #7d6a4c;
-  --gold-light: #d8c9a8;
+  --ivory: #f3eae6;
+  --paper: #fbf6f3;
+  --forest: #2a1b22;
+  --forest-deep: #21141b;
+  --forest-soft: #6b5560;
+  --sage: #a79fa3;
+  --sand: #e7d6d8;
+  --gold: #8c4a5b;
+  --gold-deep: #743c4c;
+  --gold-light: #c9a3ab;
   --background: var(--ivory);
   --foreground: var(--forest-deep);
   --card: var(--paper);
@@ -74,16 +76,16 @@
   --popover-foreground: var(--forest-deep);
   --primary: var(--forest);
   --primary-foreground: var(--ivory);
-  --secondary: #ece4d4;
+  --secondary: #eadbdc;
   --secondary-foreground: var(--forest);
-  --muted: #ece4d4;
-  --muted-foreground: #4c6054;
+  --muted: #eadbdc;
+  --muted-foreground: #6b5560;
   --accent: var(--sand);
   --accent-foreground: var(--forest-deep);
-  --destructive: #9c4a3c;
+  --destructive: #8c4a5b;
   --destructive-foreground: var(--paper);
-  --border: #ddd2bd;
-  --input: #cfc2a9;
+  --border: #dcc7cb;
+  --input: #c9a3ab;
   --ring: var(--gold-deep);
 }
 
@@ -100,11 +102,11 @@
   --secondary: var(--forest-soft);
   --secondary-foreground: var(--ivory);
   --muted: var(--forest-soft);
-  --muted-foreground: #d8d2c2;
+  --muted-foreground: #e2d2d6;
   --accent: var(--forest-soft);
   --accent-foreground: var(--ivory);
-  --border: rgb(216 201 168 / 0.24);
-  --input: rgb(216 201 168 / 0.34);
+  --border: rgb(201 163 171 / 0.24);
+  --input: rgb(201 163 171 / 0.34);
 }
 
 @layer base {
@@ -188,7 +190,7 @@
   justify-content: center;
   gap: 0.625rem;
   border: 1px solid var(--forest);
-  border-radius: var(--radius);
+  border-radius: 999px;
   background: var(--forest);
   padding: 0.75rem 1.875rem;
   color: var(--ivory);
@@ -218,13 +220,13 @@
 }
 
 @utility btn-qira-outline {
-  border-color: rgb(47 74 62 / 0.42);
+  border-color: rgb(42 27 34 / 0.42);
   background: transparent;
   color: var(--forest);
 
   &:hover {
     border-color: var(--forest);
-    background: rgb(47 74 62 / 0.05);
+    background: rgb(140 74 91 / 0.06);
     color: var(--forest-deep);
   }
 }
@@ -251,7 +253,7 @@
 
 @utility surface-qira {
   border: 1px solid var(--border);
-  background: rgb(251 248 241 / 0.88);
+  background: rgb(251 246 243 / 0.9);
   box-shadow: var(--shadow-soft);
 }
 
@@ -273,7 +275,7 @@
 
   &:focus {
     border-color: var(--gold-deep);
-    box-shadow: 0 0 0 3px rgb(185 166 126 / 0.22);
+    box-shadow: 0 0 0 3px rgb(140 74 91 / 0.22);
   }
 }
 
@@ -291,9 +293,9 @@
   background: repeating-linear-gradient(
     101deg,
     transparent 0 34px,
-    rgb(168 181 160 / 0.13) 34px 37px,
+    rgb(167 159 163 / 0.16) 34px 37px,
     transparent 37px 71px,
-    rgb(185 166 126 / 0.1) 71px 73px,
+    rgb(140 74 91 / 0.1) 71px 73px,
     transparent 73px 118px
   );
   -webkit-mask-image: linear-gradient(to left, black 0%, transparent 82%);
@@ -304,9 +306,9 @@
 .shanashil-lines {
   background-image: repeating-linear-gradient(
     to left,
-    rgb(185 166 126 / 0.55) 0 1px,
+    rgb(140 74 91 / 0.55) 0 1px,
     transparent 1px 9px,
-    rgb(185 166 126 / 0.28) 9px 10px,
+    rgb(201 163 171 / 0.38) 9px 10px,
     transparent 10px 23px
   );
 }
@@ -324,7 +326,7 @@
   background: repeating-linear-gradient(
     101deg,
     transparent 0 44px,
-    rgb(168 181 160 / 0.09) 44px 47px,
+    rgb(167 159 163 / 0.12) 44px 47px,
     transparent 47px 96px
   );
   -webkit-mask-image: linear-gradient(to left, black, transparent 78%);
@@ -388,14 +390,14 @@
 }
 
 .artwork-arabesque {
-  --art-bg: #e7dbc4;
+  --art-bg: #ead6d2;
   --art-ink: var(--forest-deep);
   --art-accent: var(--gold-deep);
   --art-soft: var(--sand);
 }
 
 .artwork-palm {
-  --art-bg: #dfe3d3;
+  --art-bg: #e8dde0;
   --art-ink: var(--forest-deep);
   --art-accent: var(--gold-deep);
   --art-soft: var(--paper);

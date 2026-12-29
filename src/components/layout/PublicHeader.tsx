@@ -35,6 +35,9 @@ export function PublicHeader() {
           >
             حساب العميل
           </Link>
+          <Link to="/templates" className="btn-qira !min-h-11 !px-6 !py-2">
+            ابدأ دعوتك
+          </Link>
         </nav>
         <button
           type="button"

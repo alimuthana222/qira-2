@@ -9,9 +9,9 @@ export function PublicFooter() {
         <div>
           <BrandMark inverse />
           <p className="mt-7 max-w-md font-display text-3xl font-bold leading-snug text-gold-light">
-            دعوة تصل كما تُرسل،
+            دعوة رقمية
             <br />
-            وتُفتح كما تُستقبل.
+            بروح بغداد.
           </p>
           <p className="mt-5 max-w-md text-base leading-8 text-ivory/75">
             دعوات زفاف رقمية بروح الضيافة العراقية، من أول معاينة حتى لحظة وصولها إلى ضيوفكما.
