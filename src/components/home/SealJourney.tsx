@@ -122,23 +122,46 @@ function rosePts(n: number): Pt[] {
 }
 
 function ringPts(n: number): Pt[] {
-  // two filled crescents embracing, tapering to points at top and
-  // bottom centre, seal dot glowing between them
+  // an open shanashil door: arched frame, two lattice leaves swung
+  // outward in perspective, light pouring through the middle
   const pts: Pt[] = [];
+  const line = (a: Pt, b: Pt, u: number): Pt =>
+    [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
   for (let i = 0; i < n; i++) {
     const t = i / n;
-    if (t > 0.965) { pts.push([0.5, 0.5]); continue; }
-    const side = t < 0.4825 ? 0 : 1;
-    const lt = (t - side * 0.4825) / 0.4825;
-    const a = Math.PI * (1.36 - lt * 0.72);
-    const outer: Pt = [0.34 + Math.cos(a) * 0.3, 0.5 + Math.sin(a) * 0.42];
-    const inner: Pt = [0.47 + Math.cos(a) * 0.27, 0.5 + Math.sin(a) * 0.42];
-    const hash = (i % 7) / 6;
-    const p: Pt = [
-      outer[0] + (inner[0] - outer[0]) * hash,
-      outer[1] + (inner[1] - outer[1]) * hash,
-    ];
-    pts.push(side === 0 ? p : [1 - p[0], p[1]]);
+    let p: Pt;
+    if (t < 0.3) {
+      // arched frame: two posts + semicircular arch
+      const u = t / 0.3;
+      if (u < 0.3) p = line([0.31, 0.95], [0.31, 0.36], u / 0.3);
+      else if (u < 0.7) {
+        const a = Math.PI * (1 - (u - 0.3) / 0.4);
+        p = [0.5 + Math.cos(a) * 0.19, 0.36 - Math.sin(a) * 0.24];
+      } else p = line([0.69, 0.36], [0.69, 0.95], (u - 0.7) / 0.3);
+    } else if (t < 0.78) {
+      // lattice leaves, hinged at the posts and opened toward viewer
+      const side = t < 0.54 ? 0 : 1;
+      const u = ((t - 0.3 - side * 0.24) / 0.24);
+      const col = Math.floor(u * 5) % 5;
+      const row = (u * 5) % 1;
+      const fx = col / 4;
+      // leaf quad: hinge edge tall, free edge shorter and swung out
+      const top = line([0.31, 0.38], [0.04, 0.52], fx);
+      const bot = line([0.31, 0.95], [0.04, 0.86], fx);
+      p = line(top, bot, row);
+      if (side === 1) p = [1 - p[0], p[1]];
+    } else if (t < 0.94) {
+      // light through the doorway: widening column of glow
+      const u = (t - 0.78) / 0.16;
+      const y = 0.14 + u * 0.8;
+      const spread = 0.02 + u * 0.13;
+      const hash = ((i * 2654435761) % 1000) / 1000 - 0.5;
+      p = [0.5 + hash * 2 * spread, y];
+    } else {
+      // threshold
+      p = line([0.14, 0.97], [0.86, 0.97], (t - 0.94) / 0.06);
+    }
+    pts.push([p[0], 0.04 + p[1] * 0.82]);
   }
   return pts;
 }
