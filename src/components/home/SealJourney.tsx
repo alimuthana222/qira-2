@@ -177,20 +177,21 @@ export function SealJourney() {
 
     const sprites = ["243,234,230", "201,163,171", "216,185,138"].map((col) => {
       const c = document.createElement("canvas");
-      c.width = c.height = 32;
+      c.width = c.height = 64;
       const g = c.getContext("2d")!;
-      const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
       grad.addColorStop(0, `rgba(${col},1)`);
-      grad.addColorStop(0.35, `rgba(${col},.85)`);
+      grad.addColorStop(0.42, `rgba(${col},1)`);
+      grad.addColorStop(0.58, `rgba(${col},.45)`);
       grad.addColorStop(1, `rgba(${col},0)`);
       g.fillStyle = grad;
-      g.fillRect(0, 0, 32, 32);
+      g.fillRect(0, 0, 64, 64);
       return c;
     });
 
     let W = 0, H = 0;
     const size = () => {
-      const dpr = Math.min(1.5, window.devicePixelRatio || 1);
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
       W = canvas.clientWidth;
       H = canvas.clientHeight;
       canvas.width = W * dpr;
@@ -265,7 +266,7 @@ export function SealJourney() {
         const x = W / 2 + (pt.x - 0.5) * S;
         const y = H * 0.33 + (pt.y - 0.5) * S;
         const sprite = sprites[pt.hue < 0.62 ? 0 : pt.hue < 0.88 ? 1 : 2]!;
-        const r = pt.s * (1 + burst * 0.7) * 3.1;
+        const r = pt.s * (1 + burst * 0.7) * 2.6;
         ctx.globalAlpha = 0.55 + 0.45 * Math.sin(time * 2 + pt.ph) ** 2;
         ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
       }
