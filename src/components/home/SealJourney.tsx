@@ -264,7 +264,8 @@ export function SealJourney() {
         pt.x += (tx - pt.x) * follow;
         pt.y += (ty - pt.y) * follow;
         const x = W / 2 + (pt.x - 0.5) * S;
-        const y = H * 0.29 + (pt.y - 0.5) * S;
+        const lift = clamp01((pos - 2.45) / 0.55) * H * 0.07;
+        const y = H * 0.29 - lift + (pt.y - 0.5) * S;
         const sprite = sprites[pt.hue < 0.62 ? 0 : pt.hue < 0.88 ? 1 : 2]!;
         const col = pt.hue < 0.62 ? "243,234,230" : pt.hue < 0.88 ? "201,163,171" : "216,185,138";
         const core = pt.s * (1 + burst * 0.55);
