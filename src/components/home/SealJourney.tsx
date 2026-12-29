@@ -266,9 +266,17 @@ export function SealJourney() {
         const x = W / 2 + (pt.x - 0.5) * S;
         const y = H * 0.33 + (pt.y - 0.5) * S;
         const sprite = sprites[pt.hue < 0.62 ? 0 : pt.hue < 0.88 ? 1 : 2]!;
-        const r = pt.s * (1 + burst * 0.7) * 2.6;
-        ctx.globalAlpha = 0.55 + 0.45 * Math.sin(time * 2 + pt.ph) ** 2;
+        const col = pt.hue < 0.62 ? "243,234,230" : pt.hue < 0.88 ? "201,163,171" : "216,185,138";
+        const core = pt.s * (1 + burst * 0.55);
+        const r = core * 2.3;
+        ctx.globalAlpha = 0.32 + 0.3 * Math.sin(time * 2 + pt.ph) ** 2;
         ctx.drawImage(sprite, x - r, y - r, r * 2, r * 2);
+        ctx.globalAlpha = 0.75 + 0.25 * Math.sin(time * 2 + pt.ph) ** 2;
+        // crisp vector core on top of the soft glow: no pixelation at any size
+        ctx.beginPath();
+        ctx.arc(x, y, core, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${col},.98)`;
+        ctx.fill();
       }
       ctx.globalAlpha = 1;
     };
