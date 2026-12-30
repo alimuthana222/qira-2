@@ -251,7 +251,21 @@ export function SealJourney() {
       if (!N) return;
       const A = shapes[idx]!, B = shapes[idx + 1]!;
       const burst = Math.sin(f * Math.PI);
-      const S = Math.min(W * 0.86, H * 0.44);
+      const baseS = Math.min(W * 0.86, H * 0.44);
+      // Finale: fit the whole heart inside the band between the header and
+      // the finale text, measured live, so its lobes are never clipped by
+      // the header and its tail never touches the text on any viewport.
+      const finaleT = smooth(clamp01((pos - 2.45) / 0.55));
+      const finaleEl = chapterRefs.current[3];
+      const textTop = finaleEl
+        ? finaleEl.getBoundingClientRect().top - (pos - 3) * 46
+        : H * 0.62;
+      const bandTop = 92;
+      const bandBottom = Math.max(bandTop + 120, textTop - 24);
+      const fitS = Math.min(baseS, ((bandBottom - bandTop) / 0.629) * 0.95);
+      const fitCenterY = (bandTop + bandBottom) / 2 + 0.0247 * fitS;
+      const S = lerp(baseS, fitS, finaleT);
+      const centerY = lerp(H * 0.29, fitCenterY, finaleT);
       const count = Math.floor(N * quality);
       const follow = 1 - Math.pow(0.0001, dt / 1000);
       for (let k = 0; k < count; k++) {
@@ -263,8 +277,7 @@ export function SealJourney() {
         pt.x += (tx - pt.x) * follow;
         pt.y += (ty - pt.y) * follow;
         const x = W / 2 + (pt.x - 0.5) * S;
-        const lift = clamp01((pos - 2.45) / 0.55) * H * 0.13;
-        const y = H * 0.29 - lift + (pt.y - 0.5) * S;
+        const y = centerY + (pt.y - 0.5) * S;
         const sprite = sprites[pt.hue < 0.62 ? 0 : pt.hue < 0.88 ? 1 : 2]!;
         const col = pt.hue < 0.62 ? "243,234,230" : pt.hue < 0.88 ? "201,163,171" : "216,185,138";
         const core = pt.s * (1 + burst * 0.55);
