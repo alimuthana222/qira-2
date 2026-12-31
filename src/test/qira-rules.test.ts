@@ -95,3 +95,13 @@ describe("QIRA sample template dates", () => {
     }
   });
 });
+
+describe("QIRA template honesty", () => {
+  it("has exactly one finished signature template, «الوثيقة», listed first; the rest are previews", async () => {
+    const { invitationTemplates } = await import("@/data/templates");
+    const signature = invitationTemplates.filter((t) => t.status === "signature");
+    expect(signature.map((t) => t.id)).toEqual(["the-document"]);
+    expect(invitationTemplates[0]?.id).toBe("the-document");
+    expect(invitationTemplates.slice(1).every((t) => t.status === "preview")).toBe(true);
+  });
+});

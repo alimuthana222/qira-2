@@ -43,7 +43,7 @@ function HomePage() {
         <section className="container-qira py-20 sm:py-28">
           <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="eyebrow-qira">مجموعة قِرى</p>
+              <p className="eyebrow-qira">قالبنا الأول</p>
               <h2 className="mt-5 font-display text-5xl font-bold leading-tight text-forest sm:text-6xl">
                 لكل حكاية
                 <br />
@@ -52,11 +52,11 @@ function HomePage() {
             </div>
             <div className="max-w-sm">
               <p className="text-base leading-8 text-muted-foreground">
-                سبعة تصاميم رقمية، لكل منها مزاجها الخاص. تفتح على هاتف الضيف كما صُممت، دون أن
-                تفقد هدوءها.
+                «الوثيقة» قالب قِرى الأول، دعوة تُحرَّر عقدًا ويوقّعها ضيفكما. وبجانبها معاينات
+                أولية لتصاميم قيد التطوير.
               </p>
               <Link to="/templates" className="link-qira mt-5">
-                عرض المجموعة كاملة
+                عرض القالب والمعاينات
                 <ArrowThin className="h-5 w-5" />
               </Link>
             </div>
@@ -151,8 +151,8 @@ function HomePage() {
               </h2>
             </div>
             <p className="max-w-sm text-base leading-8 text-muted-foreground">
-              كل باقة لمناسبة واحدة، وجميع تصاميم المجموعة متاحة مهما كانت الباقة، وتأكيد الحضور
-              والمرافقون معها كلها. روابط الضيوف الخاصة وإدارة الضيوف تبدأ من باقة مميزة.
+              كل باقة لمناسبة واحدة، وتأكيد الحضور والمرافقون معها كلها. قالبنا الأول «الوثيقة»
+              وروابط الضيوف الخاصة وإدارة الضيوف تبدأ من باقة مميزة.
             </p>
           </div>
           <div className="mt-16 grid gap-x-12 gap-y-14 lg:grid-cols-3">

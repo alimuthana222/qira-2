@@ -105,7 +105,7 @@ export function CustomerAuthInterface() {
         <div className="relative z-10 max-w-lg">
           <p className="font-display text-6xl leading-[1.45]">«الدعوة أول الفرح،<br />وديّته تبدأ من قِرى.»</p>
           <div className="gold-rule mt-10 w-40" />
-          <p className="mt-6 text-sm leading-8 text-ivory/65">قوالب أصلية، تفاصيل شخصية، وإدارة مدروسة لضيوفك وفق الباقة التي تختارها.</p>
+          <p className="mt-6 text-sm leading-8 text-ivory/65">قالبنا الأول «الوثيقة»، تفاصيل شخصية، وإدارة مدروسة لضيوفك وفق الباقة التي تختارها.</p>
         </div>
         <p className="relative z-10 font-display text-2xl text-gold-light">دعوتك.. بكرم من أصالتنا</p>
       </section>

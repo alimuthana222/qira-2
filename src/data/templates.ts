@@ -26,6 +26,12 @@ export interface InvitationTemplate {
   venueAr: string;
   number: string;
   /**
+   * «الوثيقة» is QIRA's first/only finished signature template.
+   * The other six are early previews still in development, not
+   * finished templates — copy must say so wherever they appear.
+   */
+  status: "signature" | "preview";
+  /**
    * Packages this template is offered with. Omitted = all packages.
    * «الوثيقة» signs the guest by name from their private link, so it is
    * Premium/Royal only; Starter is one shared link (guest writes their
@@ -35,7 +41,7 @@ export interface InvitationTemplate {
 }
 
 export const templateCategories: readonly TemplateCategory[] = [
-  { id: "all", nameAr: "جميع القوالب" },
+  { id: "all", nameAr: "الكل" },
   { id: "heritage", nameAr: "تراثية" },
   { id: "classic", nameAr: "كلاسيكية" },
   { id: "modern", nameAr: "عصرية" },
@@ -43,6 +49,22 @@ export const templateCategories: readonly TemplateCategory[] = [
 ];
 
 export const invitationTemplates: readonly InvitationTemplate[] = [
+  {
+    id: "the-document",
+    nameAr: "الوثيقة",
+    category: "classic",
+    categoryAr: "كلاسيكية",
+    artwork: "document",
+    shortDescription: "دعوة تُحرَّر عقدًا بالحبر، وآخر بنودها توقيع ضيفك.",
+    description:
+      "قالب قِرى الأول: الدعوة وثيقة قران فاخرة على ورق قطني، تُكتب بنودها بالحبر بندًا بندًا، ويوقّع العروسان، وينضغط ختم قِرى، وآخر بند لضيفك يوقّعه بإصبعه شاهدًا على الحكاية. اسم كل ضيف مكتوب في وثيقته من رابطه الخاص، لذا يتوفر مع باقتي مميزة وملكية.",
+    names: ["ليان", "عمر"],
+    dateAr: "الأحد، ١٨ نيسان ٢٠٢٧",
+    venueAr: "بغداد · قصر الأصالة",
+    number: "01",
+    status: "signature",
+    availableIn: ["premium", "royal"],
+  },
   {
     id: "baghdad-night",
     nameAr: "ظل الشناشيل",
@@ -55,7 +77,8 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     names: ["ليان", "عمر"],
     dateAr: "الأحد، ٢٠ كانون الأول ٢٠٢٦",
     venueAr: "بغداد · قصر الأصالة",
-    number: "01",
+    number: "02",
+    status: "preview",
   },
   {
     id: "jasmine-court",
@@ -69,7 +92,8 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     names: ["زينب", "علي"],
     dateAr: "الجمعة، ١٢ آذار ٢٠٢٧",
     venueAr: "أربيل · حدائق الياسمين",
-    number: "02",
+    number: "03",
+    status: "preview",
   },
   {
     id: "arabesque-legacy",
@@ -83,7 +107,8 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     names: ["مريم", "حسن"],
     dateAr: "السبت، ٨ أيار ٢٠٢٧",
     venueAr: "البصرة · دار المرجان",
-    number: "03",
+    number: "04",
+    status: "preview",
   },
   {
     id: "palm-and-gold",
@@ -97,7 +122,8 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     names: ["نور", "مصطفى"],
     dateAr: "الجمعة، ٢٥ حزيران ٢٠٢٧",
     venueAr: "كربلاء · بيت النخيل",
-    number: "04",
+    number: "05",
+    status: "preview",
   },
   {
     id: "mirrors-arch",
@@ -111,7 +137,8 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     names: ["سارة", "يوسف"],
     dateAr: "الخميس، ٢ أيلول ٢٠٢٧",
     venueAr: "النجف · قاعة مرايا",
-    number: "05",
+    number: "06",
+    status: "preview",
   },
   {
     id: "golden-noor",
@@ -125,22 +152,8 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     names: ["رنا", "أحمد"],
     dateAr: "الجمعة، ١٥ تشرين الأول ٢٠٢٧",
     venueAr: "الموصل · ديوان نور",
-    number: "06",
-  },
-  {
-    id: "the-document",
-    nameAr: "الوثيقة",
-    category: "classic",
-    categoryAr: "كلاسيكية",
-    artwork: "document",
-    shortDescription: "دعوة تُحرَّر عقدًا بالحبر، وآخر بنودها توقيع ضيفك.",
-    description:
-      "قالب قِرى الخاص: الدعوة وثيقة قران فاخرة على ورق قطني، تُكتب بنودها بالحبر بندًا بندًا، ويوقّع العروسان، وينضغط ختم قِرى، وآخر بند لضيفك يوقّعه بإصبعه شاهدًا على الحكاية. اسم كل ضيف مكتوب في وثيقته من رابطه الخاص، لذا يتوفر مع باقتي مميزة وملكية.",
-    names: ["ليان", "عمر"],
-    dateAr: "الأحد، ١٨ نيسان ٢٠٢٧",
-    venueAr: "بغداد · قصر الأصالة",
     number: "07",
-    availableIn: ["premium", "royal"],
+    status: "preview",
   },
 ];
 

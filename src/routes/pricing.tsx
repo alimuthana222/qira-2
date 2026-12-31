@@ -10,7 +10,7 @@ export const Route = createFileRoute("/pricing")({
       { title: "الباقات والأسعار | قِرى" },
       { name: "description", content: "بداية 15,000 IQD، مميزة 25,000 IQD مع 300 دعوة، ملكية 40,000 IQD مع 500 دعوة. أسعار واضحة لمناسبة واحدة." },
       { property: "og:title", content: "باقات وأسعار دعوات الزفاف | قِرى" },
-      { property: "og:description", content: "اختار باقتك ببوضوح؛ جميع القوالب متاحة مع كل باقة وكل باقة لمناسبة واحدة." },
+      { property: "og:description", content: "اختار باقتك ببوضوح؛ كل باقة لمناسبة واحدة، وقالب «الوثيقة» الأول مع مميزة وملكية." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/pricing")({
 });
 
 const comparisonRows = [
-  { label: "اختيار أي قالب", values: [true, true, true] },
+  { label: "قالب «الوثيقة» الأول", values: [false, true, true] },
   { label: "رابط دعوة عام ومشاركة واتساب", values: [true, true, true] },
   { label: "خريطة موقع المناسبة", values: [true, true, true] },
   { label: "دعوات الضيوف المشمولة", values: ["—", "300", "500"] },
@@ -49,7 +49,7 @@ function PricingPage() {
           <div className="container-qira py-16 text-center sm:py-20">
             <p className="eyebrow-qira justify-center">أسعار واضحة، كرم بلا حدود</p>
             <h1 className="mt-4 text-5xl font-semibold text-forest sm:text-6xl">باقة لكل حجم فرح</h1>
-            <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-muted-foreground">جميع القوالب متاحة مع كل باقة. كل باقة صالحة لمناسبة واحدة فقط، وتنتهي صلاحية الدعوة بعد 72 ساعة من وقت بدء المناسبة.</p>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-muted-foreground">كل باقة صالحة لمناسبة واحدة فقط، وتنتهي صلاحية الدعوة بعد 72 ساعة من وقت بدء المناسبة.</p>
           </div>
         </section>
 
@@ -117,7 +117,7 @@ function PricingPage() {
 
         <section className="container-qira py-16 text-center sm:py-20">
           <h2 className="text-4xl font-semibold text-forest">جاهزان لاختيار التصميم؟</h2>
-          <p className="mt-3 text-base text-muted-foreground">عاينا القوالب أولاً، ثم عودا لاختيار الباقة الأنسب.</p>
+          <p className="mt-3 text-base text-muted-foreground">عاينا قالبنا الأول «الوثيقة» والمعاينات القادمة، ثم عودا لاختيار الباقة الأنسب.</p>
           <Link to="/templates" className="btn-qira mt-7">استكشاف القوالب <ArrowThin className="h-4 w-4" /></Link>
         </section>
       </main>
