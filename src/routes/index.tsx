@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PublicShell } from "@/components/layout/PublicShell";
 import { TemplateCard } from "@/components/templates/TemplateCard";
 import { PackageCard } from "@/components/pricing/PackageCard";
-import { OpeningExperience } from "@/components/home/OpeningExperience";
 import { SealJourney } from "@/components/home/SealJourney";
 import { TrustSection } from "@/components/home/TrustSection";
 import { ArrowThin } from "@/components/brand/icons";
@@ -109,7 +108,7 @@ function HomePage() {
 
         {/* System — invitation, RSVP and guest care as one suite. */}
         <section className="container-qira py-20 sm:py-28">
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
+          <div>
             <div>
               <p className="eyebrow-qira">منظومة قِرى</p>
               <h2 className="mt-5 font-display text-5xl font-bold leading-tight text-forest sm:text-6xl">
@@ -118,13 +117,12 @@ function HomePage() {
                 منظومة دعوة كاملة
               </h2>
               <p className="mt-6 max-w-xl text-lg leading-9 text-muted-foreground">
-                دعوة تفتح بالختم، عدّاد للموعد، تأكيد حضور ومرافقون، خريطة وتقويم، وروابط خاصة
+                عدّاد للموعد، تأكيد حضور ومرافقون، خريطة وتقويم، وروابط خاصة
                 تساعدكما على متابعة الضيوف بهدوء.
               </p>
-              <div className="mt-10 grid gap-5 sm:grid-cols-2">
+              <div className="mt-10 grid gap-5 sm:grid-cols-3">
                 {[
-                  ["فتح بالختم", "باب شناشيل يفتح بالضوء"],
-                  ["تأكيد الحضور", "مرافقون ووجبات ورسائل"],
+                  ["تأكيد الحضور", "مرافقون مع كل باقة"],
                   ["خريطة وتقويم", "لمسة واحدة للضيف"],
                   ["إدارة الضيوف", "روابط خاصة ورمز دخول"],
                 ].map(([title, text]) => (
@@ -135,7 +133,6 @@ function HomePage() {
                 ))}
               </div>
             </div>
-            <OpeningExperience />
           </div>
         </section>
 
@@ -151,8 +148,8 @@ function HomePage() {
               </h2>
             </div>
             <p className="max-w-sm text-base leading-8 text-muted-foreground">
-              كل باقة لمناسبة واحدة، وتأكيد الحضور والمرافقون معها كلها. قالبنا الأول «الوثيقة»
-              وروابط الضيوف الخاصة وإدارة الضيوف تبدأ من باقة مميزة.
+              كل باقة لمناسبة واحدة، وكل القوالب متاحة مع كل الباقات، وتأكيد الحضور
+              والمرافقون معها كلها. روابط الضيوف الخاصة وإدارة الضيوف تبدأ من باقة مميزة.
             </p>
           </div>
           <div className="mt-16 grid gap-x-12 gap-y-14 lg:grid-cols-3">

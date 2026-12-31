@@ -16,6 +16,7 @@ import { Route as TemplatesRouteImport } from './routes/templates'
 import { Route as TemplatesTemplateIdRouteImport } from './routes/templates_.$templateId'
 import { Route as ControlAdminLoginRouteImport } from './routes/control.admin.login'
 import { Route as ControlOwnerLoginRouteImport } from './routes/control.owner.login'
+import { Route as TemplatesTemplateIdPreviewRouteImport } from './routes/templates_.$templateId_.preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,12 @@ const ControlOwnerLoginRoute = ControlOwnerLoginRouteImport.update({
   path: '/control/owner/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TemplatesTemplateIdPreviewRoute =
+  TemplatesTemplateIdPreviewRouteImport.update({
+    id: '/templates_/$templateId_/preview',
+    path: '/templates/$templateId/preview',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +68,7 @@ export interface FileRoutesByFullPath {
   '/templates/$templateId': typeof TemplatesTemplateIdRoute
   '/control/admin/login': typeof ControlAdminLoginRoute
   '/control/owner/login': typeof ControlOwnerLoginRoute
+  '/templates/$templateId/preview': typeof TemplatesTemplateIdPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +78,7 @@ export interface FileRoutesByTo {
   '/templates/$templateId': typeof TemplatesTemplateIdRoute
   '/control/admin/login': typeof ControlAdminLoginRoute
   '/control/owner/login': typeof ControlOwnerLoginRoute
+  '/templates/$templateId/preview': typeof TemplatesTemplateIdPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +89,7 @@ export interface FileRoutesById {
   '/templates_/$templateId': typeof TemplatesTemplateIdRoute
   '/control/admin/login': typeof ControlAdminLoginRoute
   '/control/owner/login': typeof ControlOwnerLoginRoute
+  '/templates_/$templateId_/preview': typeof TemplatesTemplateIdPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +101,7 @@ export interface FileRouteTypes {
     | '/templates/$templateId'
     | '/control/admin/login'
     | '/control/owner/login'
+    | '/templates/$templateId/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +111,7 @@ export interface FileRouteTypes {
     | '/templates/$templateId'
     | '/control/admin/login'
     | '/control/owner/login'
+    | '/templates/$templateId/preview'
   id:
     | '__root__'
     | '/'
@@ -109,6 +121,7 @@ export interface FileRouteTypes {
     | '/templates_/$templateId'
     | '/control/admin/login'
     | '/control/owner/login'
+    | '/templates_/$templateId_/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +132,7 @@ export interface RootRouteChildren {
   TemplatesTemplateIdRoute: typeof TemplatesTemplateIdRoute
   ControlAdminLoginRoute: typeof ControlAdminLoginRoute
   ControlOwnerLoginRoute: typeof ControlOwnerLoginRoute
+  TemplatesTemplateIdPreviewRoute: typeof TemplatesTemplateIdPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +186,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ControlOwnerLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/templates_/$templateId_/preview': {
+      id: '/templates_/$templateId_/preview'
+      path: '/templates/$templateId/preview'
+      fullPath: '/templates/$templateId/preview'
+      preLoaderRoute: typeof TemplatesTemplateIdPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +204,7 @@ const rootRouteChildren: RootRouteChildren = {
   TemplatesTemplateIdRoute: TemplatesTemplateIdRoute,
   ControlAdminLoginRoute: ControlAdminLoginRoute,
   ControlOwnerLoginRoute: ControlOwnerLoginRoute,
+  TemplatesTemplateIdPreviewRoute: TemplatesTemplateIdPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

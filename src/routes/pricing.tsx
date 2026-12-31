@@ -10,7 +10,7 @@ export const Route = createFileRoute("/pricing")({
       { title: "الباقات والأسعار | قِرى" },
       { name: "description", content: "بداية 15,000 IQD، مميزة 25,000 IQD مع 300 دعوة، ملكية 40,000 IQD مع 500 دعوة. أسعار واضحة لمناسبة واحدة." },
       { property: "og:title", content: "باقات وأسعار دعوات الزفاف | قِرى" },
-      { property: "og:description", content: "اختار باقتك ببوضوح؛ كل باقة لمناسبة واحدة، وقالب «الوثيقة» الأول مع مميزة وملكية." },
+      { property: "og:description", content: "اختار باقتك ببوضوح؛ كل باقة لمناسبة واحدة، وكل القوالب متاحة مع كل الباقات." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/pricing")({
 });
 
 const comparisonRows = [
-  { label: "قالب «الوثيقة» الأول", values: [false, true, true] },
+  { label: "كل القوالب، ومنها «الوثيقة» الأول", values: [true, true, true] },
   { label: "رابط دعوة عام ومشاركة واتساب", values: [true, true, true] },
   { label: "خريطة موقع المناسبة", values: [true, true, true] },
   { label: "دعوات الضيوف المشمولة", values: ["—", "300", "500"] },

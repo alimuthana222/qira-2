@@ -11,7 +11,7 @@ export const Route = createFileRoute("/templates")({
   head: () => ({
     meta: [
       { title: "قوالب دعوات الزفاف | قِرى" },
-      { name: "description", content: "«الوثيقة» قالب قِرى الأول لباقتي مميزة وملكية، وبجانبها معاينات أولية لتصاميم قيد التطوير." },
+      { name: "description", content: "«الوثيقة» قالب قِرى الأول ومتاح مع كل الباقات، وبجانبها معاينات أولية لتصاميم قيد التطوير." },
       { property: "og:title", content: "قوالب الدعوات | قِرى" },
       { property: "og:description", content: "«الوثيقة» قالب قِرى الأول، ومعاينات أولية لتصاميم قادمة قيد التطوير." },
       { property: "og:type", content: "website" },
@@ -36,7 +36,7 @@ function TemplatesPage() {
             <h1 className="mt-4 text-5xl font-semibold text-forest sm:text-6xl">تصميمٌ يشبه فرحكما</h1>
             <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-muted-foreground">«الوثيقة» قالب قِرى الأول، تجربة كاملة كما يراها ضيفكما. وبقية التصاميم هنا معاينات أولية قيد التطوير، لم تُطلق بعد.</p>
             <div className="mt-6 inline-flex items-center gap-2 border border-gold/35 bg-paper px-4 py-2 text-sm text-forest-soft">
-              <PhoneLine className="h-3.5 w-3.5 text-gold-deep" /> «الوثيقة» مع مميزة وملكية، والمعاينات الأولية قيد التطوير
+              <PhoneLine className="h-3.5 w-3.5 text-gold-deep" /> كل القوالب متاحة مع كل الباقات، والمعاينات الأولية قيد التطوير
             </div>
           </div>
         </section>

@@ -1,7 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowBackLine, ArrowThin, CheckLine, PhoneLine } from "@/components/brand/icons";
 import { PublicShell } from "@/components/layout/PublicShell";
-import { DocumentInvitation } from "@/components/templates/DocumentInvitation";
 import { PhoneInvitation } from "@/components/templates/PhoneInvitation";
 import { TemplateCard } from "@/components/templates/TemplateCard";
 import { getTemplate, invitationTemplates } from "@/data/templates";
@@ -37,9 +36,7 @@ function TemplatePreviewPage() {
   const related = invitationTemplates.filter((item) => item.id !== template.id).slice(0, 3); // document is first in data, so previews surface it first
   const isDocument = template.artwork === "document";
   const isPreview = template.status === "preview";
-  const firstPackage = packages.find(
-    (pkg) => !template.availableIn || template.availableIn.includes(pkg.id),
-  );
+  const firstPackage = packages[0];
   if (!firstPackage) return null;
 
   return (
@@ -65,14 +62,14 @@ function TemplatePreviewPage() {
                   </p>
                 ) : (
                   <>
-                    <p className="text-sm text-muted-foreground">متاح مع باقتي مميزة وملكية، ابتداءً من</p>
+                    <p className="text-sm text-muted-foreground">متاح مع كل الباقات، ابتداءً من باقة بداية</p>
                     <p className="mt-2 font-latin text-4xl font-bold text-forest" dir="ltr">{formatIqd(firstPackage.priceIqd)}</p>
                   </>
                 )}
               </div>
               <ul className="mt-7 grid gap-3 sm:grid-cols-2">
                 {(isDocument
-                ? ["اسم كل ضيف مكتوب في وثيقته", "توقيع الضيف بإصبعه", "رابط خاص لكل مدعو", "متوافق مع شاشات الهاتف"]
+                ? ["متاح مع كل الباقات", "توقيع الضيف بإصبعه", "اسم الضيف مكتوب برابطه الخاص في مميزة وملكية", "متوافق مع شاشات الهاتف"]
                 : ["تخصيص أسماء العروسين", "تعديل الموعد والموقع", "مشاركة عبر واتساب", "متوافق مع شاشات الهاتف"]
               ).map((feature) => (
                   <li key={feature} className="flex items-center gap-2 text-sm text-forest-soft"><CheckLine className="h-3.5 w-3.5 text-gold-deep" /> {feature}</li>
@@ -80,31 +77,22 @@ function TemplatePreviewPage() {
               </ul>
               <div className="mt-8 border border-gold/30 bg-secondary/40 p-5 text-sm leading-7 text-forest-soft">
                 {isDocument
-                  ? "«الوثيقة» تعتمد رابطًا خاصًا لكل مدعو واسمه مكتوبًا في الدعوة، لذا تتوفر مع باقتي مميزة وملكية. الباقة الأساسية رابط عام واحد، ويكتب الضيف اسمه وعدد مرافقيه عند تأكيد حضوره."
-                  : "تأكيد الحضور وعدد المرافقين متاحان مع كل باقة؛ روابط الضيوف المنفصلة وإدارة الضيوف وQR وألبوم الصور تتوفر ابتداءً من باقة مميزة. وهذا التصميم نفسه ما زال قيد التطوير."}
+                  ? "«الوثيقة» متاحة مع كل الباقات. مع مميزة وملكية لكل مدعو رابط خاص واسمه مكتوب في الدعوة، ومع الأساسية رابط عام واحد يكتب فيه الضيف اسمه وعدد مرافقيه ثم يوقّع."
+                  : "كل القوالب متاحة مع كل الباقات، وتأكيد الحضور وعدد المرافقين معها كلها؛ روابط الضيوف المنفصلة وإدارة الضيوف وQR وألبوم الصور تتوفر ابتداءً من باقة مميزة. وهذا التصميم نفسه ما زال قيد التطوير."}
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link to="/templates/$templateId/preview" params={{ templateId: template.id }} className="btn-qira flex-1">معاينة كاملة كما يراها الضيف <ArrowThin className="h-4 w-4" /></Link>
                 {isPreview
-                  ? <Link to="/templates/the-document" className="btn-qira flex-1">شاهدا قالبنا الأول «الوثيقة» <ArrowThin className="h-4 w-4" /></Link>
-                  : <Link to="/auth" className="btn-qira flex-1">المتابعة مع هذا القالب <ArrowThin className="h-4 w-4" /></Link>}
-                <Link to="/pricing" className="btn-qira btn-qira-outline flex-1">مقارنة الباقات</Link>
+                  ? <Link to="/templates/the-document" className="btn-qira btn-qira-outline flex-1">شاهدا قالبنا الأول «الوثيقة»</Link>
+                  : <Link to="/auth" className="btn-qira btn-qira-outline flex-1">المتابعة مع هذا القالب</Link>}
               </div>
+              <p className="mt-4 text-sm leading-6 text-muted-foreground">
+                <Link to="/pricing" className="link-qira">مقارنة الباقات</Link>
+              </p>
               <p className="mt-4 text-sm leading-6 text-muted-foreground">الطلب والنشر غير متاحين حاليًا على هذا الرابط التجريبي.</p>
             </div>
           </div>
         </section>
-        {isDocument && (
-          <section className="border-t border-border">
-            <div className="container-qira py-12 text-center sm:py-16">
-              <p className="eyebrow-qira justify-center">تجربة كاملة</p>
-              <h2 className="mt-3 text-4xl font-semibold text-forest">جرّبا «الوثيقة» كما يراها ضيفكما</h2>
-              <p className="mx-auto mt-4 max-w-xl text-base leading-8 text-muted-foreground">
-                مرّرا لتُكتب البنود بالحبر، ووقّعا في البند الأخير. هذا نموذج تجريبي ببيانات وهمية، ولا يُحفظ شيء فيه بعد.
-              </p>
-            </div>
-            <DocumentInvitation />
-          </section>
-        )}
         <section className="border-t border-border bg-secondary/25 py-16">
           <div className="container-qira">
             <div className="flex items-end justify-between gap-4">

@@ -31,13 +31,12 @@ export interface InvitationTemplate {
    * finished templates — copy must say so wherever they appear.
    */
   status: "signature" | "preview";
-  /**
-   * Packages this template is offered with. Omitted = all packages.
-   * «الوثيقة» signs the guest by name from their private link, so it is
-   * Premium/Royal only; Starter is one shared link (guest writes their
-   * name when confirming RSVP, so no pre-written name to sign).
+  /*
+   * Every template is available with every package (Ali, 2026-12-31).
+   * Package differences are link/guest features, never template access:
+   * Starter = shared link (guest writes name + companions, then signs);
+   * Premium/Royal = private link with the guest name pre-written.
    */
-  availableIn?: readonly ("starter" | "premium" | "royal")[];
 }
 
 export const templateCategories: readonly TemplateCategory[] = [
@@ -57,13 +56,12 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     artwork: "document",
     shortDescription: "دعوة تُحرَّر عقدًا بالحبر، وآخر بنودها توقيع ضيفك.",
     description:
-      "قالب قِرى الأول: الدعوة وثيقة قران فاخرة على ورق قطني، تُكتب بنودها بالحبر بندًا بندًا، ويوقّع العروسان، وينضغط ختم قِرى، وآخر بند لضيفك يوقّعه بإصبعه شاهدًا على الحكاية. اسم كل ضيف مكتوب في وثيقته من رابطه الخاص، لذا يتوفر مع باقتي مميزة وملكية.",
+      "قالب قِرى الأول: الدعوة وثيقة قران فاخرة على ورق قطني، تُكتب بنودها بالحبر بندًا بندًا، ويوقّع العروسان، وينضغط ختم قِرى، وآخر بند لضيفك يوقّعه بإصبعه شاهدًا على الحكاية. متاح مع كل الباقات: مع مميزة وملكية اسم كل ضيف مكتوب في وثيقته من رابطه الخاص، ومع الأساسية يكتب الضيف اسمه وعدد مرافقيه ثم يوقّع.",
     names: ["ليان", "عمر"],
     dateAr: "الأحد، ١٨ نيسان ٢٠٢٧",
     venueAr: "بغداد · قصر الأصالة",
     number: "01",
     status: "signature",
-    availableIn: ["premium", "royal"],
   },
   {
     id: "baghdad-night",

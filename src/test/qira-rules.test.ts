@@ -104,4 +104,10 @@ describe("QIRA template honesty", () => {
     expect(invitationTemplates[0]?.id).toBe("the-document");
     expect(invitationTemplates.slice(1).every((t) => t.status === "preview")).toBe(true);
   });
+  it("makes every template available with every package (no package restriction)", async () => {
+    const { invitationTemplates } = await import("@/data/templates");
+    for (const template of invitationTemplates) {
+      expect("availableIn" in template, template.id).toBe(false);
+    }
+  });
 });

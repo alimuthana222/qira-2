@@ -774,3 +774,7 @@ body {
 @media (max-width:380px){.qdoc-sheet{padding:24px 18px 32px}.qdoc-title{font-size:38px}.qdoc-preamble,.qdoc-clause p{font-size:16.5px}}
 @media (prefers-reduced-motion:reduce){.qdoc-ink{transition:none}.qdoc-stamp{transition:none}.qdoc-done{animation:none}.qdoc-stamp-ring{animation:none;opacity:0}}
 .artwork-document{--art-bg:#f6efe7;--art-ink:#2a1b22;--art-accent:#8c4a5b;--art-soft:#c9a3ab}
+.qdoc-guest-name-input{display:block;width:100%;text-align:center;font-family:var(--font-display);font-size:24px;font-weight:700;color:#2a1b22;background:transparent;border:0;border-bottom:1px solid rgba(42,27,34,.4);padding:4px 2px 8px;margin-top:4px;outline:none}
+.qdoc-guest-name-input::placeholder{color:#b08d99;font-weight:400;font-size:19px}
+.qdoc-guest-name-input:focus{border-bottom-color:#8c4a5b}
+.qdoc-seal-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}

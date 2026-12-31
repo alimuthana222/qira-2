@@ -9,10 +9,11 @@ import { cn } from "@/lib/utils";
  * the QIRA stamp presses in, and the final clause is the guest's own
  * decision and finger signature.
  *
- * Premium/Royal behaviour: each guest opens a private link, so the guest's
- * name is already written in the document — never typed by the guest.
- * (Starter is one shared link where the guest writes their name when
- * confirming RSVP, so this signed-by-name template is Premium/Royal only.)
+ * Available with every package (Ali, 2026-12-31), two modes:
+ * - "private" (Premium/Royal): each guest opens a private link, so the
+ *   guest's name is already written in the document — never typed.
+ * - "shared" (Starter): one public link, so the guest writes their name
+ *   and companions in the final clause, then signs.
  *
  * Sample data only, labelled نموذج تجريبي. Real guest data, RSVP saving and
  * signature storage arrive with the backend; nothing here persists.
@@ -61,7 +62,13 @@ const SIG_PATHS = [
   "M14 34 C 24 56, 44 52, 46 30 C 48 10, 64 12, 66 30 C 68 48, 86 46, 94 26 C 100 12, 116 16, 114 32 C 112 46, 130 42, 140 30 C 146 24, 150 30, 154 34 M26 56 C 60 51, 106 53, 140 46",
 ];
 
-export function DocumentInvitation({ className }: { className?: string }) {
+export function DocumentInvitation({
+  className,
+  mode = "private",
+}: {
+  className?: string;
+  mode?: "private" | "shared";
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawingRef = useRef(false);
@@ -70,6 +77,9 @@ export function DocumentInvitation({ className }: { className?: string }) {
   const [companions, setCompanions] = useState(0);
   const [hasSignature, setHasSignature] = useState(false);
   const [sealed, setSealed] = useState(false);
+  const [typedName, setTypedName] = useState("");
+  const guestName = mode === "private" ? GUEST_NAME : typedName.trim();
+  const displayName = guestName || "ضيفنا الكريم";
   const [stampPressed, setStampPressed] = useState(false);
   const [stampRing, setStampRing] = useState(0);
 
@@ -228,11 +238,22 @@ export function DocumentInvitation({ className }: { className?: string }) {
             </div>
 
             <div className="qdoc-addressee qdoc-ink">
-              <div className="qdoc-to">إلى ضيفنا الكريم</div>
-              <div className="qdoc-gname">السيد {GUEST_NAME} المحترم</div>
-              <div className="qdoc-addressee-note">
-                اسم الضيف يأتي من رابطه الخاص — نموذج تجريبي
-              </div>
+              {mode === "private" ? (
+                <>
+                  <div className="qdoc-to">إلى ضيفنا الكريم</div>
+                  <div className="qdoc-gname">السيد {GUEST_NAME} المحترم</div>
+                  <div className="qdoc-addressee-note">
+                    اسم الضيف يأتي من رابطه الخاص — نموذج تجريبي
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="qdoc-to">إلى ضيوفنا الكرام</div>
+                  <div className="qdoc-addressee-note">
+                    رابط عام — يكتب الضيف اسمه في البند الأخير — نموذج تجريبي
+                  </div>
+                </>
+              )}
             </div>
 
             <p className="qdoc-preamble qdoc-ink">
@@ -306,7 +327,7 @@ export function DocumentInvitation({ className }: { className?: string }) {
               {sealed && (
                 <>
                   {" "}
-                  و<span className="qdoc-w-name">{GUEST_NAME}</span>
+                  و<span className="qdoc-w-name">{displayName}</span>
                 </>
               )}
             </p>
@@ -335,14 +356,40 @@ export function DocumentInvitation({ className }: { className?: string }) {
 
             <section className="qdoc-clause">
               <ClauseHead no="٤" title="البند الرابع: توقيع الضيف" />
-              <p className="qdoc-ink">
-                وآخر بنود هذه الوثيقة لك أنت يا <b>{GUEST_NAME}</b>، ويُختم
-                بتوقيعك شاهدًا على أول سطرٍ في الحكاية.
-              </p>
+              {mode === "private" ? (
+                <p className="qdoc-ink">
+                  وآخر بنود هذه الوثيقة لك أنت يا <b>{GUEST_NAME}</b>، ويُختم
+                  بتوقيعك شاهدًا على أول سطرٍ في الحكاية.
+                </p>
+              ) : (
+                <p className="qdoc-ink">
+                  وآخر بنود هذه الوثيقة لك أنت، اكتب اسمك وعدد مرافقيك،
+                  ويُختم بتوقيعك شاهدًا على أول سطرٍ في الحكاية.
+                </p>
+              )}
 
               <div className="qdoc-field qdoc-ink">
-                <span className="qdoc-label">اسم الضيف — مكتوب في الوثيقة</span>
-                <div className="qdoc-guest-name-line">{GUEST_NAME}</div>
+                {mode === "private" ? (
+                  <>
+                    <span className="qdoc-label">اسم الضيف — مكتوب في الوثيقة</span>
+                    <div className="qdoc-guest-name-line">{GUEST_NAME}</div>
+                  </>
+                ) : (
+                  <>
+                    <label className="qdoc-label" htmlFor="qdoc-guest-name">
+                      اسمك الكريم
+                    </label>
+                    <input
+                      id="qdoc-guest-name"
+                      className="qdoc-guest-name-input"
+                      type="text"
+                      value={typedName}
+                      onChange={(e) => setTypedName(e.target.value)}
+                      placeholder="اكتب اسمك هنا"
+                      autoComplete="name"
+                    />
+                  </>
+                )}
               </div>
 
               <div className="qdoc-field qdoc-ink">
@@ -417,17 +464,27 @@ export function DocumentInvitation({ className }: { className?: string }) {
                 </button>
               </div>
 
-              <button type="button" className="qdoc-seal-btn" onClick={seal}>
+              <button
+                type="button"
+                className="qdoc-seal-btn"
+                onClick={seal}
+                disabled={mode === "shared" && !guestName}
+              >
                 أُوقّع وأختم الوثيقة
               </button>
+              {mode === "shared" && !guestName && (
+                <p className="qdoc-done-note" style={{ textAlign: "center" }}>
+                  اكتب اسمك أولًا لتوقّع الوثيقة
+                </p>
+              )}
 
               {sealed && (
                 <div className="qdoc-done" role="status">
                   <div className="qdoc-done-title">خُتمت الوثيقة باسمك</div>
                   <p>
                     {attending
-                      ? `شهدتَ على الفرح يا ${GUEST_NAME}${companions > 0 ? `، ومعك ${arNum(companions)} من الأحبة` : ""}. نراك في الموعد.`
-                      : `وصل اعتذارك يا ${GUEST_NAME}، وستبقى شاهدًا على الحكاية من بعيد.`}
+                      ? `شهدتَ على الفرح يا ${displayName}${companions > 0 ? `، ومعك ${arNum(companions)} من الأحبة` : ""}. نراك في الموعد.`
+                      : `وصل اعتذارك يا ${displayName}، وستبقى شاهدًا على الحكاية من بعيد.`}
                   </p>
                   <p className="qdoc-done-note">
                     نموذج تجريبي — لا يُحفظ شيء هنا بعد.
