@@ -17,10 +17,12 @@ describe("QIRA commercial rules", () => {
     expect(CUSTOM_DESIGN_PRICE_IQD).toBe(15000);
     expect(VALIDITY_EXTENSION_PRICE_IQD).toBe(5000);
   });
-  it("Starter excludes all individual guest features", () => {
+  it("Starter includes RSVP and companions on the shared link, excludes individual guest features", () => {
     const starter = getPackage("starter");
-    for (const feature of ["guestLinks", "rsvp", "guestQr", "guestManagement"] as const) expect(hasEntitlement(starter, feature)).toBe(false);
+    for (const feature of ["guestLinks", "guestQr", "guestManagement"] as const) expect(hasEntitlement(starter, feature)).toBe(false);
     expect(hasEntitlement(starter, "sharedLink")).toBe(true);
+    expect(hasEntitlement(starter, "rsvp")).toBe(true);
+    expect(hasEntitlement(starter, "companions")).toBe(true);
   });
   it("Premium includes links, RSVP, QR, companions, guest management, and photos", () => {
     for (const feature of ["guestLinks", "rsvp", "guestQr", "guestManagement", "companions", "photoGallery"] as const) expect(hasEntitlement(getPackage("premium"), feature)).toBe(true);

@@ -28,13 +28,11 @@ export interface QiraPackage {
   entitlements: readonly Entitlement[];
 }
 
-const starterEntitlements = ["sharedLink", "whatsAppSharing", "venueMap"] as const;
+const starterEntitlements = ["sharedLink", "whatsAppSharing", "venueMap", "rsvp", "companions"] as const;
 const premiumEntitlements = [
   ...starterEntitlements,
   "guestLinks",
-  "rsvp",
   "guestManagement",
-  "companions",
   "guestQr",
   "photoGallery",
 ] as const;
@@ -55,7 +53,7 @@ export const packages: readonly QiraPackage[] = [
     priceIqd: 15_000,
     includedInvitations: 0,
     eventLimit: 1,
-    description: "دعوة أنيقة واحدة، تشاركها مع جميع ضيوفك بسهولة.",
+    description: "دعوة أنيقة واحدة برابط عام، وتأكيد حضور مع عدد المرافقين من كل ضيف.",
     featured: false,
     entitlements: starterEntitlements,
   },

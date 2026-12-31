@@ -1,4 +1,11 @@
-export type ArtworkVariant = "baghdad" | "jasmine" | "arabesque" | "palm" | "mirror" | "noor";
+export type ArtworkVariant =
+  | "baghdad"
+  | "jasmine"
+  | "arabesque"
+  | "palm"
+  | "mirror"
+  | "noor"
+  | "document";
 export type TemplateCategoryId = "all" | "heritage" | "classic" | "modern" | "royal";
 
 export interface TemplateCategory {
@@ -18,6 +25,13 @@ export interface InvitationTemplate {
   dateAr: string;
   venueAr: string;
   number: string;
+  /**
+   * Packages this template is offered with. Omitted = all packages.
+   * «الوثيقة» signs the guest by name from their private link, so it is
+   * Premium/Royal only; Starter is one shared link (guest writes their
+   * name when confirming RSVP, so no pre-written name to sign).
+   */
+  availableIn?: readonly ("starter" | "premium" | "royal")[];
 }
 
 export const templateCategories: readonly TemplateCategory[] = [
@@ -112,6 +126,21 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     dateAr: "الجمعة، ١٥ تشرين الأول ٢٠٢٧",
     venueAr: "الموصل · ديوان نور",
     number: "06",
+  },
+  {
+    id: "the-document",
+    nameAr: "الوثيقة",
+    category: "classic",
+    categoryAr: "كلاسيكية",
+    artwork: "document",
+    shortDescription: "دعوة تُحرَّر عقدًا بالحبر، وآخر بنودها توقيع ضيفك.",
+    description:
+      "قالب قِرى الخاص: الدعوة وثيقة قران فاخرة على ورق قطني، تُكتب بنودها بالحبر بندًا بندًا، ويوقّع العروسان، وينضغط ختم قِرى، وآخر بند لضيفك يوقّعه بإصبعه شاهدًا على الحكاية. اسم كل ضيف مكتوب في وثيقته من رابطه الخاص، لذا يتوفر مع باقتي مميزة وملكية.",
+    names: ["ليان", "عمر"],
+    dateAr: "الأحد، ١٨ نيسان ٢٠٢٧",
+    venueAr: "بغداد · قصر الأصالة",
+    number: "07",
+    availableIn: ["premium", "royal"],
   },
 ];
 

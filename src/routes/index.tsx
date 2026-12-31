@@ -52,7 +52,7 @@ function HomePage() {
             </div>
             <div className="max-w-sm">
               <p className="text-base leading-8 text-muted-foreground">
-                ستة تصاميم رقمية، لكل منها مزاجها الخاص. تفتح على هاتف الضيف كما صُممت، دون أن
+                سبعة تصاميم رقمية، لكل منها مزاجها الخاص. تفتح على هاتف الضيف كما صُممت، دون أن
                 تفقد هدوءها.
               </p>
               <Link to="/templates" className="link-qira mt-5">
@@ -151,8 +151,8 @@ function HomePage() {
               </h2>
             </div>
             <p className="max-w-sm text-base leading-8 text-muted-foreground">
-              كل باقة لمناسبة واحدة، وجميع تصاميم المجموعة متاحة مهما كانت الباقة. روابط الضيوف
-              وتأكيد الحضور يبدآن من باقة مميزة.
+              كل باقة لمناسبة واحدة، وجميع تصاميم المجموعة متاحة مهما كانت الباقة، وتأكيد الحضور
+              والمرافقون معها كلها. روابط الضيوف الخاصة وإدارة الضيوف تبدأ من باقة مميزة.
             </p>
           </div>
           <div className="mt-16 grid gap-x-12 gap-y-14 lg:grid-cols-3">

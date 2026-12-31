@@ -11,7 +11,7 @@ export const Route = createFileRoute("/templates")({
   head: () => ({
     meta: [
       { title: "قوالب دعوات الزفاف | قِرى" },
-      { name: "description", content: "عاين قوالب دعوات قِرى الأصلية على الهاتف؛ تصاميم تراثية وكلاسيكية وعصرية متاحة مع جميع الباقات." },
+      { name: "description", content: "عاين قوالب دعوات قِرى الأصلية على الهاتف؛ تصاميم تراثية وكلاسيكية وعصرية، وقالب «الوثيقة» الخاص بباقتي مميزة وملكية." },
       { property: "og:title", content: "مجموعة قوالب الدعوات | قِرى" },
       { property: "og:description", content: "تصاميم عراقية أصلية، من نقوش الأرابيسك إلى الياسمين والنخيل." },
       { property: "og:type", content: "website" },
@@ -36,7 +36,7 @@ function TemplatesPage() {
             <h1 className="mt-4 text-5xl font-semibold text-forest sm:text-6xl">تصميمٌ يشبه فرحكما</h1>
             <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-muted-foreground">كل قالب عمل فني أصلي لقِرى، وكل معاينة تعرض الدعوة كما ستظهر على هاتف ضيوفكما.</p>
             <div className="mt-6 inline-flex items-center gap-2 border border-gold/35 bg-paper px-4 py-2 text-sm text-forest-soft">
-              <PhoneLine className="h-3.5 w-3.5 text-gold-deep" /> جميع القوالب متاحة مع جميع الباقات
+              <PhoneLine className="h-3.5 w-3.5 text-gold-deep" /> القوالب متاحة مع جميع الباقات، و«الوثيقة» مع مميزة وملكية
             </div>
           </div>
         </section>

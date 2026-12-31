@@ -208,6 +208,31 @@ export function InvitationArtwork({
         </>
       )}
 
+      {template.artwork === "document" && (
+        <div className="relative z-10 flex h-full flex-col px-[11%] py-[10%] text-center">
+          <div className="flex items-start justify-between text-[0.62rem] leading-relaxed text-[var(--art-accent)]">
+            <span>وثيقة رقم ١٤٤٧ / ٠١٨</span>
+            <span>حرّرت في بغداد</span>
+          </div>
+          <p className="artwork-kicker mt-[8%]">وثيقة دعوة</p>
+          <div className="mt-auto">
+            <Names template={template} />
+            <div className="mx-auto my-[7%] h-px w-16 bg-[var(--art-accent)] opacity-60" />
+            <Meta template={template} />
+          </div>
+          <div className="mt-[9%] flex items-end justify-between">
+            <span className="text-start text-[0.62rem] leading-relaxed text-[var(--art-accent)]">
+              البند الأول: الحكاية
+              <br />
+              البند الرابع: توقيع الضيف
+            </span>
+            <span className="grid h-12 w-12 rotate-[-7deg] place-items-center rounded-full border border-[var(--art-accent)]">
+              <SealLines className="!h-6 !w-6 min-h-0 min-w-0" />
+            </span>
+          </div>
+        </div>
+      )}
+
       {template.artwork === "noor" && (
         <>
           <svg

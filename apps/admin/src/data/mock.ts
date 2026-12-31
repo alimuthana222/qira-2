@@ -50,7 +50,7 @@ export const mockAdapter: AdminDataAdapter = {
   async packages() {
     await delay();
     return [
-      { id: 'starter', name: 'بداية', price: 15000, detail: 'رابط مشترك — بدون تأكيد حضور أو QR' },
+      { id: 'starter', name: 'بداية', price: 15000, detail: 'رابط مشترك · تأكيد حضور ومرافقون — بدون QR' },
       { id: 'premium', name: 'مميزة', price: 25000, detail: '300 دعوة — روابط خاصة · RSVP · QR' },
       { id: 'royal', name: 'ملكية', price: 40000, detail: '500 دعوة — فتحة متحركة · تحليلات · تصدير' },
     ];
