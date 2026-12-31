@@ -1,0 +1,1 @@
+import{o as e,t}from"./link-BzNVWkzO.js";var n=e(),r=()=>(0,n.jsxs)(`main`,{className:`container-qira py-24 text-center`,children:[(0,n.jsx)(`h1`,{className:`text-4xl text-forest`,children:`هذا القالب غير موجود`}),(0,n.jsx)(t,{to:`/templates`,className:`btn-qira mt-8`,children:`العودة إلى القوالب`})]});export{r as notFoundComponent};
