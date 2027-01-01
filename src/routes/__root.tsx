@@ -69,6 +69,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // HTML must revalidate so a fresh deploy is never masked by a stale
+      // cached document pointing at old hashed assets. Hashed JS/CSS stay
+      // cacheable; GitHub Pages headers still bound how far this reaches.
+      { httpEquiv: "Cache-Control", content: "no-cache, must-revalidate" },
+      { httpEquiv: "Pragma", content: "no-cache" },
+      { httpEquiv: "Expires", content: "0" },
       { title: "قِرى | QIRA — دعوات زفاف رقمية" },
       {
         name: "description",
