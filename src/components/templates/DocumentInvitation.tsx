@@ -82,96 +82,105 @@ export function DocumentInvitation({
   const displayName = guestName || "ضيفنا الكريم";
   const [stampRing, setStampRing] = useState(0);
 
-  // Ink writing is scrubbed by scroll (Ali, 2027-01-01: «التفاعل متزامن
-  // ويا السكرول»): each ink element's writing progress is a pure
-  // function of its position in the viewport journey — scroll down and
-  // the clause writes forward, scroll up and it unwrites. No one-time
-  // trigger, no glowing edge, no pen: the original subtle look
-  // (opacity / blur / clip) driven by --ink-p. Content is visible by
-  // default (SSR / no-JS / reduced-motion); only after mount do we arm.
-  // Interactive fields (.qdoc-field) carry no qdoc-ink: controls are
-  // visible and tappable on first load, never gated by the writing.
+  // Original ink writing method (Ali, 2027-01-01: same original
+  // writing, only synchronized with scroll): the exact original visual
+  // — opacity 0->1 (1.1s ease), blur 5px->0 (1.4s ease), clip-path
+  // inset(-12% 0 -12% 100%) -> inset(-12% -4% -12% -4%) (1.9s
+  // cubic-bezier(.4,0,.2,1)) — with each property's original duration
+  // ratio and easing, but progress driven by scroll position instead
+  // of time. Scroll down writes forward, scroll up reverses.
+  // Signatures and stamp keep their ORIGINAL time-based behavior:
+  // signatures draw on reveal, stamp presses on reveal / on signing.
+  // Controls (.qdoc-field) carry no qdoc-ink and are never gated.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     root.dataset.armed = "true";
 
-    type Scrub = { el: HTMLElement; prop: string; cur: number; target: number };
-    let items: Scrub[] = [];
+    // Cubic-bezier easing solver (CSS timing functions).
+    const bezier = (x1: number, y1: number, x2: number, y2: number) => (x: number) => {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 5; i++) {
+        const cx = 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t;
+        const dx = 3 * (1 - t) * (1 - t) * x1 + 6 * (1 - t) * t * (x2 - x1) + 3 * t * t * (1 - x2);
+        if (Math.abs(cx - x) < 0.001 || dx === 0) break;
+        t -= (cx - x) / dx;
+      }
+      return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
+    };
+    const ease = bezier(0.25, 0.1, 0.25, 1); // CSS "ease"
+    const clipEase = bezier(0.4, 0, 0.2, 1); // original clip easing
+
+    let items: { el: HTMLElement; cur: number }[] = [];
     const collect = () => {
       const prev = new Map(items.map((i) => [i.el, i.cur]));
-      items = [
-        ...Array.from(root.querySelectorAll<HTMLElement>(".qdoc-ink")).map(
-          (el) => ({ el, prop: "--ink-p", cur: prev.get(el) ?? -1, target: 0 }),
-        ),
-        ...Array.from(root.querySelectorAll<HTMLElement>(".qdoc-sig")).map(
-          (el) => ({ el, prop: "--sig-p", cur: prev.get(el) ?? -1, target: 0 }),
-        ),
-        ...Array.from(root.querySelectorAll<HTMLElement>(".qdoc-stamp")).map(
-          (el) => ({ el, prop: "--stamp-p", cur: prev.get(el) ?? -1, target: 0 }),
-        ),
-      ];
+      items = Array.from(root.querySelectorAll<HTMLElement>(".qdoc-ink")).map(
+        (el) => ({ el, cur: prev.get(el) ?? -1 }),
+      );
     };
     collect();
 
-    // Progress of an element through its writing journey: 0 when its
-    // top reaches 94% of the viewport height, 1 when its top reaches
-    // 42% (tall blocks finish by their bottom reaching 78%). Pure
-    // function of scroll position, so it reverses exactly.
     const progressOf = (el: HTMLElement, vh: number) => {
       const r = el.getBoundingClientRect();
       const start = vh * 0.94;
       const end = Math.min(vh * 0.42, start - Math.max(120, r.height * 0.9));
-      const p = (start - r.top) / (start - end);
-      return Math.min(1, Math.max(0, p));
+      return Math.min(1, Math.max(0, (start - r.top) / (start - end)));
     };
 
     let raf = 0;
-    let stampArmed = true;
     const tick = () => {
       raf = 0;
       const vh = window.innerHeight || 1;
       let settling = false;
       for (const item of items) {
-        item.target = progressOf(item.el, vh);
-        if (item.cur < 0) item.cur = item.target;
-        const diff = item.target - item.cur;
+        const target = progressOf(item.el, vh);
+        if (item.cur < 0) item.cur = target;
+        const diff = target - item.cur;
         if (Math.abs(diff) > 0.0015) {
-          // Light smoothing only; the writing stays locked to scroll.
           item.cur += diff * 0.42;
           settling = true;
-        } else {
-          item.cur = item.target;
-        }
-        item.el.style.setProperty(item.prop, item.cur.toFixed(3));
-        if (item.prop === "--stamp-p") {
-          if (item.cur >= 0.999 && stampArmed) {
-            stampArmed = false;
-            setStampRing((n) => n + 1);
-            navigator.vibrate?.(18);
-          } else if (item.cur < 0.85) {
-            stampArmed = true;
-          }
-        }
+        } else item.cur = target;
+        const p = item.cur;
+        // Original duration ratios over the 1.9s clip timeline.
+        item.el.style.setProperty("--ink-o", ease(Math.min(1, (p * 1.9) / 1.1)).toFixed(3));
+        item.el.style.setProperty("--ink-b", (5 * (1 - ease(Math.min(1, (p * 1.9) / 1.4)))).toFixed(2));
+        const c = clipEase(p);
+        item.el.style.setProperty("--ink-cl", (100 - c * 104).toFixed(2));
+        item.el.style.setProperty("--ink-cr", (-4 * c).toFixed(2));
+        item.el.dataset.inkP = p.toFixed(3);
       }
       if (settling) raf = requestAnimationFrame(tick);
     };
-    const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(tick); };
     schedule();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
-    // Late ink (mode switch swaps clause text, sealed name joins the
-    // witnesses line) joins the scrub on the next frame.
-    const mo = new MutationObserver(() => {
-      collect();
-      schedule();
-    });
+    const mo = new MutationObserver(() => { collect(); schedule(); });
     mo.observe(root, { childList: true, subtree: true });
+
+    // Original signature/stamp behavior: time-based on reveal.
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const el = e.target as HTMLElement;
+          if (el.classList.contains("qdoc-sig")) el.classList.add("qdoc-drawn");
+          if (el.classList.contains("qdoc-stamp-zone")) {
+            window.setTimeout(() => pressStampRef.current(), 450);
+          }
+          io.unobserve(el);
+        }
+      },
+      { threshold: 0.35 },
+    );
+    root.querySelectorAll(".qdoc-sig, .qdoc-stamp-zone").forEach((el) => io.observe(el));
+
     return () => {
       mo.disconnect();
+      io.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       if (raf) cancelAnimationFrame(raf);
@@ -179,20 +188,19 @@ export function DocumentInvitation({
     };
   }, []);
 
-  // Sealing re-presses the stamp: a short WAAPI press over the
-  // scroll-scrubbed resting state, then it settles back.
+  // Original stamp press: scale 2.6/opacity 0 -> scale 1/.92 via CSS
+  // transition, ring + vibration. Re-pressable on signing.
   const pressStamp = () => {
     const stamp = rootRef.current?.querySelector<HTMLElement>(".qdoc-stamp");
-    stamp?.animate(
-      [
-        { transform: "translate(-50%,-50%) rotate(-7deg) scale(2.6)", opacity: 0 },
-        { transform: "translate(-50%,-50%) rotate(-7deg) scale(1)", opacity: 0.92 },
-      ],
-      { duration: 340, easing: "cubic-bezier(.6,0,.9,.4)" },
-    );
+    if (!stamp) return;
+    stamp.classList.remove("qdoc-pressed");
+    void stamp.offsetWidth;
+    stamp.classList.add("qdoc-pressed");
     setStampRing((n) => n + 1);
     navigator.vibrate?.(18);
   };
+  const pressStampRef = useRef(pressStamp);
+  pressStampRef.current = pressStamp;
 
   const canvasPoint = (e: React.PointerEvent) => {
     const canvas = canvasRef.current!;

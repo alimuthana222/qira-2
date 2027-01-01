@@ -729,23 +729,26 @@ body {
 .qdoc-countdown{text-align:center;font-family:var(--font-display);font-size:17px;color:#8c4a5b;margin-top:6px}
 .qdoc-margin-note{margin-top:14px;padding:12px 16px;text-align:center;border-top:.5px solid rgba(140,74,91,.35);border-bottom:.5px solid rgba(140,74,91,.35);font-size:13px;color:#6d4c58;line-height:2}
 .qdoc-margin-note a{color:#8c4a5b;text-decoration:none;border-bottom:1px dotted #8c4a5b;padding-bottom:1px}
-/* Ink writing scrubbed by scroll: --ink-p (0..1) is set per element
-   from its viewport journey; no time-based transition, so the writing
-   is locked to the scroll and reverses when scrolling back up. */
-.qdoc[data-armed="true"] .qdoc-ink{opacity:var(--ink-p,1);filter:blur(calc((1 - var(--ink-p,1)) * 4px));clip-path:inset(-12% 0 -12% calc((1 - var(--ink-p,1)) * 100%))}
+/* Original ink writing, scroll-synchronized: exact original endpoints
+   opacity 0->1, blur 5px->0, clip inset(-12% 0 -12% 100%) ->
+   inset(-12% -4% -12% -4%); JS sets --ink-o/--ink-b/--ink-cl/--ink-cr
+   from scroll progress using original duration ratios/easings. */
+.qdoc[data-armed="true"] .qdoc-ink{opacity:var(--ink-o,1);filter:blur(calc(var(--ink-b,0) * 1px));clip-path:inset(-12% calc(var(--ink-cr,-4) * 1%) -12% calc(var(--ink-cl,-4) * 1%))}
 .qdoc-signatures{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin-top:40px}
 .qdoc-sig{text-align:center}
 .qdoc-sig-role{font-size:11px;letter-spacing:.25em;text-indent:.25em;color:#8a6a74}
 .qdoc-sig svg{width:100%;height:64px;display:block;margin:2px auto 0;overflow:visible}
 .qdoc-sig-path{fill:none;stroke:#33202b;stroke-width:2.1;stroke-linecap:round;filter:drop-shadow(0 0 .6px rgba(51,32,43,.55))}
-.qdoc[data-armed="true"] .qdoc-sig .qdoc-sig-path{stroke-dasharray:100;stroke-dashoffset:calc((1 - var(--sig-p,1)) * 100)}
+.qdoc[data-armed="true"] .qdoc-sig:not(.qdoc-drawn) .qdoc-sig-path{stroke-dasharray:100;stroke-dashoffset:100}
+.qdoc[data-armed="true"] .qdoc-sig.qdoc-drawn .qdoc-sig-path{stroke-dasharray:100;stroke-dashoffset:0;transition:stroke-dashoffset 2.2s ease .15s}
 .qdoc-sig-line{border-bottom:1px solid rgba(42,27,34,.45);margin:0 8px}
 .qdoc-sig-name{font-family:var(--font-display);font-size:17px;margin-top:6px;color:#2a1b22}
 .qdoc-witnesses{margin-top:30px;font-family:var(--font-display);font-size:16.5px;line-height:2.1;color:#4a3340;text-align:center}
 .qdoc-w-name{font-weight:700;color:#2a1b22}
 .qdoc-stamp-zone{position:relative;height:150px;margin-top:8px}
 .qdoc-stamp{pointer-events:none;position:absolute;left:50%;top:50%;width:132px;height:132px;transform:translate(-50%,-50%) rotate(-7deg) scale(1);opacity:.92;mix-blend-mode:multiply}
-.qdoc[data-armed="true"] .qdoc-stamp{transform:translate(-50%,-50%) rotate(-7deg) scale(calc(2.6 - var(--stamp-p,1) * 1.6));opacity:calc(var(--stamp-p,1) * .92)}
+.qdoc[data-armed="true"] .qdoc-stamp{transform:translate(-50%,-50%) rotate(-7deg) scale(2.6);opacity:0;transition:transform .32s cubic-bezier(.6,0,.9,.4),opacity .18s ease}
+.qdoc[data-armed="true"] .qdoc-stamp.qdoc-pressed{transform:translate(-50%,-50%) rotate(-7deg) scale(1);opacity:.92}
 .qdoc-stamp svg{width:100%;height:100%}
 .qdoc-stamp-ring{position:absolute;left:50%;top:50%;width:132px;height:132px;border-radius:50%;border:1px solid rgba(140,74,91,.5);pointer-events:none;animation:qdoc-ring .7s ease-out forwards}
 @keyframes qdoc-ring{0%{opacity:.7;transform:translate(-50%,-50%) scale(.72)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}}
