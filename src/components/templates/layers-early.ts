@@ -56,6 +56,19 @@ function layersEarly() {
       var shade = s.querySelector(".qlay-shade");
       if (shade) shade.style.opacity = String(Math.sin(Math.min(Math.abs(a), 180) * Math.PI / 180) * 0.85);
       s.style.zIndex = a > 90 ? String(cur + 1) : String(N - sheets.indexOf(s));
+      // A fully flipped sheet sits to the right of the book; hide it
+      // once the flip lands so no adjacent-page edge peeks (Ali
+      // screenshot). Show again immediately when flipping back.
+      if (s.__qlayHideT) { clearTimeout(s.__qlayHideT); s.__qlayHideT = null; }
+      if (a >= 180) {
+        if (anim && !reduced) {
+          s.__qlayHideT = setTimeout(function () { s.style.visibility = "hidden"; }, 1160);
+        } else {
+          s.style.visibility = "hidden";
+        }
+      } else {
+        s.style.visibility = "visible";
+      }
     }
     function syncNav() {
       if (prevBtn) prevBtn.disabled = cur === 0;
