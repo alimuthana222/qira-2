@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { cn } from "@/lib/utils";
+import { initDocumentEarly, readDocumentIntent } from "./document-early";
 
 /**
  * «الوثيقة» — QIRA's signature invitation template (approved by Ali 2026-12-31).
@@ -82,56 +83,27 @@ export function DocumentInvitation({
   const displayName = guestName || "ضيفنا الكريم";
   const [stampRing, setStampRing] = useState(0);
 
-  // ORIGINAL behavior restored fully (Ali, 2027-01-01): ink writes
-  // time-based when a clause enters view, couple signatures draw on
-  // entry, stamp presses on entry and again on guest signing. No
-  // scroll-sync, no glowing edge, no pen. Controls (.qdoc-field)
-  // carry no qdoc-ink and are never gated.
+  // Ink/signature/stamp + pre-hydration controls live in
+  // document-early.ts: the same script is inlined into the preview
+  // page head so interaction works on first open, before the bundle
+  // hydrates (Ali, 2027-01-01). Parameters are the approved
+  // prototype's literally; see that file for documented deviations.
+  // Here we only ensure it ran (client-side navigation) and sync any
+  // choices the guest made before hydration into React state.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!("IntersectionObserver" in window)) return;
-    root.dataset.armed = "true";
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          const el = e.target as HTMLElement;
-          if (el.classList.contains("qdoc-ink")) el.classList.add("qdoc-in");
-          if (el.classList.contains("qdoc-sig")) el.classList.add("qdoc-drawn");
-          if (el.classList.contains("qdoc-stamp-zone") && !el.dataset.stampDone) {
-            el.dataset.stampDone = "true";
-            window.setTimeout(() => pressStampRef.current(), 450);
-          }
-          io.unobserve(el);
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
-    );
-    const observe = () =>
-      root.querySelectorAll(".qdoc-ink:not(.qdoc-in), .qdoc-sig:not(.qdoc-drawn), .qdoc-stamp-zone")
-        .forEach((el) => io.observe(el));
-    observe();
-    // Late-mounted ink (mode switch / attending toggle) gets observed too.
-    const mo = new MutationObserver(observe);
-    mo.observe(root, { childList: true, subtree: true });
-    return () => { mo.disconnect(); io.disconnect(); delete root.dataset.armed; };
+    initDocumentEarly(root);
+    const intent = readDocumentIntent(root);
+    if (intent?.touched) {
+      setAttending(intent.attending);
+      setCompanions(intent.companions);
+      setTypedName(intent.typedName);
+      setHasSignature(intent.hasSignature);
+      setSealed(intent.sealed);
+      if (intent.sealed) window.setTimeout(() => pressStampRef.current(), 60);
+    }
   }, []);
-
-  // Original stamp press: scale 2.6/opacity 0 -> scale 1/.92 via CSS
-  // transition, ring + vibration. Re-pressable on signing.
-  const pressStamp = () => {
-    const stamp = rootRef.current?.querySelector<HTMLElement>(".qdoc-stamp");
-    if (!stamp) return;
-    stamp.classList.remove("qdoc-pressed");
-    void stamp.offsetWidth;
-    stamp.classList.add("qdoc-pressed");
-    setStampRing((n) => n + 1);
-    navigator.vibrate?.(18);
-  };
-  const pressStampRef = useRef(pressStamp);
-  pressStampRef.current = pressStamp;
 
   const canvasPoint = (e: React.PointerEvent) => {
     const canvas = canvasRef.current!;
@@ -185,7 +157,13 @@ export function DocumentInvitation({
   const base = import.meta.env.BASE_URL;
 
   return (
-    <div ref={rootRef} className={cn("qdoc", className)}>
+    <div
+      ref={(el) => {
+        rootRef.current = el;
+        if (el) el.dataset["qdocHydrated"] = "1";
+      }}
+      className={cn("qdoc", className)}
+    >
       <div
         className="qdoc-desk"
         aria-hidden="true"
@@ -380,6 +358,7 @@ export function DocumentInvitation({
                 <div className="qdoc-choices" role="group" aria-label="تأكيد الحضور">
                   <button
                     type="button"
+                    data-qdoc-choice="yes"
                     aria-pressed={attending}
                     className={cn("qdoc-choice", attending && "qdoc-on")}
                     onClick={() => setAttending(true)}
@@ -388,6 +367,7 @@ export function DocumentInvitation({
                   </button>
                   <button
                     type="button"
+                    data-qdoc-choice="no"
                     aria-pressed={!attending}
                     className={cn("qdoc-choice", !attending && "qdoc-on")}
                     onClick={() => setAttending(false)}
@@ -411,6 +391,7 @@ export function DocumentInvitation({
                 <div className="qdoc-stepper">
                   <button
                     type="button"
+                    data-qdoc-step="-1"
                     aria-label="إنقاص المرافقين"
                     disabled={!attending}
                     onClick={() => setCompanions((n) => Math.max(0, n - 1))}
@@ -420,6 +401,7 @@ export function DocumentInvitation({
                   <span className="qdoc-comp-n">{arNum(companions)}</span>
                   <button
                     type="button"
+                    data-qdoc-step="1"
                     aria-label="زيادة المرافقين"
                     disabled={!attending}
                     onClick={() => setCompanions((n) => Math.min(10, n + 1))}
@@ -449,13 +431,14 @@ export function DocumentInvitation({
                     </div>
                   )}
                 </div>
-                <button type="button" className="qdoc-clear-sig" onClick={clearSignature}>
+                <button type="button" data-qdoc-clear="" className="qdoc-clear-sig" onClick={clearSignature}>
                   مسح التوقيع
                 </button>
               </div>
 
               <button
                 type="button"
+                data-qdoc-seal=""
                 className="qdoc-seal-btn"
                 onClick={seal}
                 disabled={mode === "shared" && !guestName}
