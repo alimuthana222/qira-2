@@ -99,11 +99,7 @@ export function DocumentInvitation({
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            e.target.classList.add("qdoc-written", "qdoc-writing");
-            window.setTimeout(
-              () => e.target.classList.remove("qdoc-writing"),
-              2100,
-            );
+            e.target.classList.add("qdoc-written");
             io.unobserve(e.target);
           }
         }
