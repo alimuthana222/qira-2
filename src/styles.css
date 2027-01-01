@@ -701,8 +701,8 @@ body {
 .qdoc-main{position:relative;z-index:1;padding:18px 12px 46px;max-width:560px;margin:0 auto}
 .qdoc-sample{text-align:center;color:#c9a3ab;font-size:11px;letter-spacing:.35em;text-indent:.35em;margin:2px 0 12px}
 .qdoc-sheet{position:relative;background-position:center;background-size:cover;border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.55),0 24px 54px rgba(0,0,0,.6),0 60px 110px rgba(0,0,0,.55),inset 0 0 60px rgba(140,74,91,.10);padding:30px 26px 38px;transform:rotate(-.35deg)}
-.qdoc-sheet::before{content:"";position:absolute;inset:11px;pointer-events:none;border:1px solid rgba(140,74,91,.5)}
-.qdoc-sheet::after{content:"";position:absolute;inset:15px;pointer-events:none;border:.5px solid rgba(140,74,91,.32)}
+.qdoc-sheet::before{content:"";position:absolute;inset:11px;z-index:0;pointer-events:none;border:1px solid rgba(140,74,91,.5)}
+.qdoc-sheet::after{content:"";position:absolute;inset:15px;z-index:0;pointer-events:none;border:.5px solid rgba(140,74,91,.32)}
 .qdoc-inner{position:relative;z-index:1}
 .qdoc-docmeta{display:flex;justify-content:space-between;align-items:flex-start;font-size:10.5px;color:#7a5c66;letter-spacing:.08em;line-height:1.9}
 .qdoc-docmeta b{font-weight:400;color:#8c4a5b}
@@ -729,7 +729,14 @@ body {
 .qdoc-countdown{text-align:center;font-family:var(--font-display);font-size:17px;color:#8c4a5b;margin-top:6px}
 .qdoc-margin-note{margin-top:14px;padding:12px 16px;text-align:center;border-top:.5px solid rgba(140,74,91,.35);border-bottom:.5px solid rgba(140,74,91,.35);font-size:13px;color:#6d4c58;line-height:2}
 .qdoc-margin-note a{color:#8c4a5b;text-decoration:none;border-bottom:1px dotted #8c4a5b;padding-bottom:1px}
-.qdoc-ink{transition:opacity 1.1s ease,filter 1.4s ease,clip-path 1.9s cubic-bezier(.4,0,.2,1)}
+.qdoc-ink{position:relative;transition:opacity 1.1s ease,filter 1.4s ease,clip-path 1.9s cubic-bezier(.4,0,.2,1),color 2.2s ease,text-shadow 2.2s ease}
+/* Wet-ink edge only (no pen graphic, per Ali): a glowing ink front
+   travels right-to-left as the clause writes, then dries. */
+.qdoc[data-armed="true"] .qdoc-ink.qdoc-writing{color:#1d1016;text-shadow:0 0 1px rgba(140,74,91,.85),0 1px 10px rgba(140,74,91,.35)}
+.qdoc[data-armed="true"] .qdoc-ink.qdoc-writing::after{content:"";position:absolute;top:-4px;bottom:-4px;width:22px;z-index:3;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(140,74,91,.28) 55%,rgba(140,74,91,.75) 88%,rgba(243,234,230,.9));filter:blur(.4px);animation:qdoc-ink-edge 1.9s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes qdoc-ink-edge{0%{right:-14px;opacity:0}8%{opacity:1}82%{opacity:1}100%{right:calc(100% - 16px);opacity:0}}
+.qdoc-clause-head.qdoc-writing .qdoc-clause-no{animation:qdoc-ink-pop 1s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes qdoc-ink-pop{0%{transform:scale(.4) rotate(-14deg);opacity:.2}60%{transform:scale(1.18) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
 .qdoc[data-armed="true"] .qdoc-ink:not(.qdoc-written){opacity:0;filter:blur(5px);clip-path:inset(-12% 0 -12% 100%)}
 .qdoc-signatures{display:grid;grid-template-columns:1fr 1fr;gap:10px 26px;margin-top:40px}
 .qdoc-sig{text-align:center}
@@ -743,13 +750,14 @@ body {
 .qdoc-witnesses{margin-top:30px;font-family:var(--font-display);font-size:16.5px;line-height:2.1;color:#4a3340;text-align:center}
 .qdoc-w-name{font-weight:700;color:#2a1b22}
 .qdoc-stamp-zone{position:relative;height:150px;margin-top:8px}
-.qdoc-stamp{position:absolute;left:50%;top:50%;width:132px;height:132px;transform:translate(-50%,-50%) rotate(-7deg) scale(1);opacity:.92;mix-blend-mode:multiply;transition:transform .32s cubic-bezier(.6,0,.9,.4),opacity .18s ease}
+.qdoc-stamp{pointer-events:none;position:absolute;left:50%;top:50%;width:132px;height:132px;transform:translate(-50%,-50%) rotate(-7deg) scale(1);opacity:.92;mix-blend-mode:multiply;transition:transform .32s cubic-bezier(.6,0,.9,.4),opacity .18s ease}
 .qdoc[data-armed="true"] .qdoc-stamp:not(.qdoc-pressed){transform:translate(-50%,-50%) rotate(-7deg) scale(2.6);opacity:0}
 .qdoc-stamp svg{width:100%;height:100%}
 .qdoc-stamp-ring{position:absolute;left:50%;top:50%;width:132px;height:132px;border-radius:50%;border:1px solid rgba(140,74,91,.5);pointer-events:none;animation:qdoc-ring .7s ease-out forwards}
 @keyframes qdoc-ring{0%{opacity:.7;transform:translate(-50%,-50%) scale(.72)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}}
 .qdoc-stamp-caption{text-align:center;font-size:11px;letter-spacing:.3em;text-indent:.3em;color:#8a6a74;margin-top:-16px}
-.qdoc-field{margin-top:18px}
+.qdoc-field{margin-top:18px;position:relative;z-index:2;pointer-events:auto;opacity:1;visibility:visible;clip-path:none;filter:none}
+.qdoc-field[hidden]{display:none!important}
 .qdoc-label{display:block;font-size:12px;letter-spacing:.18em;color:#7a5c66;margin-bottom:6px}
 .qdoc-label-center{text-align:center}
 .qdoc-guest-name-line{text-align:center;font-family:var(--font-display);font-size:24px;font-weight:700;color:#2a1b22;border-bottom:1px solid rgba(42,27,34,.4);padding:4px 2px 8px;margin-top:4px}
@@ -775,7 +783,7 @@ body {
 @keyframes qdoc-fade-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .qdoc-footnote{margin-top:34px;text-align:center;font-size:10.5px;letter-spacing:.22em;color:#97707e;line-height:2.1}
 @media (max-width:380px){.qdoc-sheet{padding:24px 18px 32px}.qdoc-title{font-size:38px}.qdoc-preamble,.qdoc-clause p{font-size:16.5px}}
-@media (prefers-reduced-motion:reduce){.qdoc-ink{transition:none}.qdoc-stamp{transition:none}.qdoc-done{animation:none}.qdoc-stamp-ring{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.qdoc-ink{transition:none}.qdoc-ink.qdoc-writing::after{display:none}.qdoc-clause-head.qdoc-writing .qdoc-clause-no{animation:none}.qdoc-stamp{transition:none}.qdoc-done{animation:none}.qdoc-stamp-ring{animation:none;opacity:0}}
 .artwork-document{--art-bg:#f6efe7;--art-ink:#2a1b22;--art-accent:#8c4a5b;--art-soft:#c9a3ab}
 .qdoc-guest-name-input{display:block;width:100%;text-align:center;font-family:var(--font-display);font-size:24px;font-weight:700;color:#2a1b22;background:transparent;border:0;border-bottom:1px solid rgba(42,27,34,.4);padding:4px 2px 8px;margin-top:4px;outline:none}
 .qdoc-guest-name-input::placeholder{color:#b08d99;font-weight:400;font-size:19px}

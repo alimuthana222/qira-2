@@ -99,7 +99,11 @@ export function DocumentInvitation({
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            e.target.classList.add("qdoc-written");
+            e.target.classList.add("qdoc-written", "qdoc-writing");
+            window.setTimeout(
+              () => e.target.classList.remove("qdoc-writing"),
+              2100,
+            );
             io.unobserve(e.target);
           }
         }
@@ -450,30 +454,37 @@ export function DocumentInvitation({
                 </div>
               </div>
 
-              {attending && (
-                <div className="qdoc-field">
-                  <span className="qdoc-label qdoc-label-center">
-                    ومن يرافقك من الأحبة
-                  </span>
-                  <div className="qdoc-stepper">
-                    <button
-                      type="button"
-                      aria-label="إنقاص المرافقين"
-                      onClick={() => setCompanions((n) => Math.max(0, n - 1))}
-                    >
-                      −
-                    </button>
-                    <span className="qdoc-comp-n">{arNum(companions)}</span>
-                    <button
-                      type="button"
-                      aria-label="زيادة المرافقين"
-                      onClick={() => setCompanions((n) => Math.min(10, n + 1))}
-                    >
-                      +
-                    </button>
-                  </div>
+              {/* Always rendered, hidden with [hidden] only: unmounting on
+                  decline and remounting on attend left it blank/covered on
+                  real devices. Never gate controls on reveal/animation. */}
+              <div
+                className="qdoc-field qdoc-companions"
+                hidden={!attending}
+                aria-hidden={!attending}
+              >
+                <span className="qdoc-label qdoc-label-center">
+                  ومن يرافقك من الأحبة
+                </span>
+                <div className="qdoc-stepper">
+                  <button
+                    type="button"
+                    aria-label="إنقاص المرافقين"
+                    disabled={!attending}
+                    onClick={() => setCompanions((n) => Math.max(0, n - 1))}
+                  >
+                    −
+                  </button>
+                  <span className="qdoc-comp-n">{arNum(companions)}</span>
+                  <button
+                    type="button"
+                    aria-label="زيادة المرافقين"
+                    disabled={!attending}
+                    onClick={() => setCompanions((n) => Math.min(10, n + 1))}
+                  >
+                    +
+                  </button>
                 </div>
-              )}
+              </div>
 
               <div className="qdoc-field">
                 <span className="qdoc-label">توقيعك بإصبعك</span>
