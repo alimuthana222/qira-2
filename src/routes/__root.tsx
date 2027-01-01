@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { CHEST_EARLY_SCRIPT } from "../components/templates/chest-early";
 import { DOCUMENT_EARLY_SCRIPT } from "../components/templates/document-early";
+import { LAYERS_EARLY_SCRIPT } from "../components/templates/layers-early";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CONCEALED_ASSETS_SCRIPT } from "../lib/concealed-assets";
 
@@ -130,6 +131,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: CONCEALED_ASSETS_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: DOCUMENT_EARLY_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: CHEST_EARLY_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: LAYERS_EARLY_SCRIPT }} />
         <HeadContent />
         <noscript>
           <link

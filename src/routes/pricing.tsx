@@ -19,7 +19,7 @@ export const Route = createFileRoute("/pricing")({
 });
 
 const comparisonRows = [
-  { label: "كل القوالب، ومنها «الوثيقة» و«صندوق الجهاز»", values: [true, true, true] },
+  { label: "كل القوالب، ومنها «الوثيقة» و«صندوق الجهاز» و«دفتر الحكاية»", values: [true, true, true] },
   { label: "رابط دعوة عام ومشاركة واتساب", values: [true, true, true] },
   { label: "خريطة موقع المناسبة", values: [true, true, true] },
   { label: "دعوات الضيوف المشمولة", values: ["—", "300", "500"] },
@@ -117,7 +117,7 @@ function PricingPage() {
 
         <section className="container-qira py-16 text-center sm:py-20">
           <h2 className="text-4xl font-semibold text-forest">جاهزان لاختيار التصميم؟</h2>
-          <p className="mt-3 text-base text-muted-foreground">عاينا قالبينا «الوثيقة» و«صندوق الجهاز» والمعاينات القادمة، ثم عودا لاختيار الباقة الأنسب.</p>
+          <p className="mt-3 text-base text-muted-foreground">عاينا قوالبنا «الوثيقة» و«صندوق الجهاز» و«دفتر الحكاية» والمعاينات القادمة، ثم عودا لاختيار الباقة الأنسب.</p>
           <Link to="/templates" className="btn-qira mt-7">استكشاف القوالب <ArrowThin className="h-4 w-4" /></Link>
         </section>
       </main>

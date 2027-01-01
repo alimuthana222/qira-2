@@ -97,14 +97,15 @@ describe("QIRA sample template dates", () => {
 });
 
 describe("QIRA template honesty", () => {
-  it("has exactly two finished signature templates, «الوثيقة» then «صندوق الجهاز»; the rest are previews", async () => {
+  it("has exactly three finished signature templates, «الوثيقة» then «صندوق الجهاز» then «دفتر الحكاية»; the rest are previews", async () => {
     const { invitationTemplates } = await import("@/data/templates");
     const signature = invitationTemplates.filter((t) => t.status === "signature");
-    expect(signature.map((t) => t.id)).toEqual(["the-document", "the-chest"]);
+    expect(signature.map((t) => t.id)).toEqual(["the-document", "the-chest", "the-story-book"]);
     expect(invitationTemplates[0]?.id).toBe("the-document");
     expect(invitationTemplates[1]?.id).toBe("the-chest");
-    expect(invitationTemplates.slice(2).every((t) => t.status === "preview")).toBe(true);
-    expect(invitationTemplates).toHaveLength(8);
+    expect(invitationTemplates[2]?.id).toBe("the-story-book");
+    expect(invitationTemplates.slice(3).every((t) => t.status === "preview")).toBe(true);
+    expect(invitationTemplates).toHaveLength(9);
   });
   it("makes every template available with every package (no package restriction)", async () => {
     const { invitationTemplates } = await import("@/data/templates");

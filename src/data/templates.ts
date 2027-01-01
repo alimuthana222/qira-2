@@ -6,7 +6,8 @@ export type ArtworkVariant =
   | "mirror"
   | "noor"
   | "document"
-  | "chest";
+  | "chest"
+  | "layers";
 export type TemplateCategoryId = "all" | "heritage" | "classic" | "modern" | "royal";
 
 export interface TemplateCategory {
@@ -27,8 +28,9 @@ export interface InvitationTemplate {
   venueAr: string;
   number: string;
   /**
-   * «الوثيقة» and «صندوق الجهاز» are QIRA's finished signature
-   * templates (first and second). The other six are early previews
+   * «الوثيقة», «صندوق الجهاز» and «دفتر الحكاية» are QIRA's finished
+   * signature templates (first, second, third). The other six are
+   * early previews
    * still in development, not finished templates — copy must say so
    * wherever they appear.
    */
@@ -81,6 +83,21 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     status: "signature",
   },
   {
+    id: "the-story-book",
+    nameAr: "دفتر الحكاية",
+    category: "classic",
+    categoryAr: "كلاسيكية",
+    artwork: "layers",
+    shortDescription: "دفتر قطني يقلّب ضيفك صفحاته بيده، وآخر صفحة حضوره.",
+    description:
+      "قالب قِرى الثالث: الدعوة دفتر حكاية ببطاقة قطنية سميكة، يقلّب الضيف صفحاته بيده بهدوء — صفحة الحكاية، وصفحة الموعد، وصفحة المكان — وآخر صفحة لحضوره ومرافقيه يختمها بنفسه. فخامة هادئة بلا صخب. متاح مع كل الباقات: مع مميزة وملكية اسم كل ضيف مكتوب من رابطه الخاص، ومع الأساسية يكتب الضيف اسمه وعدد مرافقيه. ونص الدعوة جاهز من قِرى، ويستطيع الزبون تعديله من لوحته إن أحب.",
+    names: ["ليان", "عمر"],
+    dateAr: "الأحد، ١٨ نيسان ٢٠٢٧",
+    venueAr: "بغداد · قصر الأصالة",
+    number: "03",
+    status: "signature",
+  },
+  {
     id: "baghdad-night",
     nameAr: "ظل الشناشيل",
     category: "heritage",
@@ -92,7 +109,7 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     names: ["ليان", "عمر"],
     dateAr: "الأحد، ٢٠ كانون الأول ٢٠٢٦",
     venueAr: "بغداد · قصر الأصالة",
-    number: "03",
+    number: "04",
     status: "preview",
   },
   {
@@ -107,7 +124,7 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     names: ["زينب", "علي"],
     dateAr: "الجمعة، ١٢ آذار ٢٠٢٧",
     venueAr: "أربيل · حدائق الياسمين",
-    number: "04",
+    number: "05",
     status: "preview",
   },
   {
@@ -122,7 +139,7 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     names: ["مريم", "حسن"],
     dateAr: "السبت، ٨ أيار ٢٠٢٧",
     venueAr: "البصرة · دار المرجان",
-    number: "05",
+    number: "06",
     status: "preview",
   },
   {
@@ -137,7 +154,7 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     names: ["نور", "مصطفى"],
     dateAr: "الجمعة، ٢٥ حزيران ٢٠٢٧",
     venueAr: "كربلاء · بيت النخيل",
-    number: "06",
+    number: "07",
     status: "preview",
   },
   {
@@ -152,7 +169,7 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     names: ["سارة", "يوسف"],
     dateAr: "الخميس، ٢ أيلول ٢٠٢٧",
     venueAr: "النجف · قاعة مرايا",
-    number: "07",
+    number: "08",
     status: "preview",
   },
   {
@@ -167,7 +184,7 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     names: ["رنا", "أحمد"],
     dateAr: "الجمعة، ١٥ تشرين الأول ٢٠٢٧",
     venueAr: "الموصل · ديوان نور",
-    number: "08",
+    number: "09",
     status: "preview",
   },
 ];

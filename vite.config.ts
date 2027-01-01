@@ -43,6 +43,8 @@ export default defineConfig({
             { path: "/templates/the-document/preview" },
             { path: "/templates/the-chest" },
             { path: "/templates/the-chest/preview" },
+            { path: "/templates/the-story-book" },
+            { path: "/templates/the-story-book/preview" },
             { path: "/templates/baghdad-night" },
             { path: "/templates/jasmine-court" },
             { path: "/templates/arabesque-legacy" },

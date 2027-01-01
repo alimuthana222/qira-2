@@ -30,7 +30,7 @@ function scan(root){
 new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(scan)})})
   .observe(document.documentElement,{childList:true,subtree:true});
 document.addEventListener("DOMContentLoaded",function(){scan(document.documentElement)});
-var guard="[data-q9],[data-q9bg],[data-q9guard],.qchest-front,.qchest-tray,.qchest-box,.qchest-photo,.qchest-keyphoto,.qdoc-desk,.qdoc-sheet";
+var guard="[data-q9],[data-q9bg],[data-q9guard],.qchest-front,.qchest-tray,.qchest-box,.qchest-photo,.qchest-keyphoto,.qdoc-desk,.qdoc-sheet,.qlay-desk,.qlay-face";
 document.addEventListener("contextmenu",function(e){if(e.target.closest&&e.target.closest(guard))e.preventDefault()});
 document.addEventListener("dragstart",function(e){if(e.target.closest&&e.target.closest(guard))e.preventDefault()});
 }catch(_){}})();`;

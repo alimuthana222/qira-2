@@ -11,9 +11,9 @@ export const Route = createFileRoute("/templates")({
   head: () => ({
     meta: [
       { title: "قوالب دعوات الزفاف | قِرى" },
-      { name: "description", content: "«الوثيقة» و«صندوق الجهاز» قالبا قِرى الجاهزان ومتاحان مع كل الباقات، وبجانبهما معاينات أولية لتصاميم قيد التطوير." },
+      { name: "description", content: "«الوثيقة» و«صندوق الجهاز» و«دفتر الحكاية» قوالب قِرى الجاهزة ومتاحة مع كل الباقات، وبجانبها معاينات أولية لتصاميم قيد التطوير." },
       { property: "og:title", content: "قوالب الدعوات | قِرى" },
-      { property: "og:description", content: "«الوثيقة» و«صندوق الجهاز» قالبا قِرى الجاهزان، ومعاينات أولية لتصاميم قادمة قيد التطوير." },
+      { property: "og:description", content: "«الوثيقة» و«صندوق الجهاز» و«دفتر الحكاية» قوالب قِرى الجاهزة، ومعاينات أولية لتصاميم قادمة قيد التطوير." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -34,7 +34,7 @@ function TemplatesPage() {
           <div className="container-qira py-14 text-center sm:py-20">
             <p className="eyebrow-qira justify-center">قوالب قِرى</p>
             <h1 className="mt-4 text-5xl font-semibold text-forest sm:text-6xl">تصميمٌ يشبه فرحكما</h1>
-            <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-muted-foreground">«الوثيقة» و«صندوق الجهاز» قالبا قِرى الجاهزان، تجربة كاملة كما يراها ضيفكما. وبقية التصاميم هنا معاينات أولية قيد التطوير، لم تُطلق بعد.</p>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-8 text-muted-foreground">«الوثيقة» و«صندوق الجهاز» و«دفتر الحكاية» قوالب قِرى الجاهزة، تجربة كاملة كما يراها ضيفكما. وبقية التصاميم هنا معاينات أولية قيد التطوير، لم تُطلق بعد.</p>
             <div className="mt-6 inline-flex items-center gap-2 border border-gold/35 bg-paper px-4 py-2 text-sm text-forest-soft">
               <PhoneLine className="h-3.5 w-3.5 text-gold-deep" /> كل القوالب متاحة مع كل الباقات، والمعاينات الأولية قيد التطوير
             </div>
@@ -55,7 +55,7 @@ function TemplatesPage() {
             ))}
           </div>
           <div className="mt-7 flex items-center justify-between border-b border-border pb-4 text-sm text-muted-foreground">
-            <span>{category === "all" ? "قالبانا الجاهزان، ثم معاينات قيد التطوير" : `${visibleTemplates.length} معروض`}</span>
+            <span>{category === "all" ? "قوالبنا الجاهزة، ثم معاينات قيد التطوير" : `${visibleTemplates.length} معروض`}</span>
             <span>معاينة واقعية على الهاتف</span>
           </div>
           <div className="mt-10 grid gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

@@ -255,6 +255,26 @@ export function InvitationArtwork({
         </div>
       )}
 
+      {template.artwork === "layers" && (
+        <div className="relative z-10 flex h-full flex-col px-[11%] py-[10%] text-center">
+          <p className="artwork-kicker">دفتر الحكاية</p>
+          <div className="relative mx-auto mt-[10%] w-full max-w-[10rem]" aria-hidden="true">
+            <div className="absolute inset-x-3 top-2 h-full border border-[var(--art-accent)]/30 bg-white/20" />
+            <div className="absolute inset-x-1.5 top-1 h-full border border-[var(--art-accent)]/40 bg-white/30" />
+            <div className="relative border border-[var(--art-accent)]/60 bg-[var(--art-bg)] px-3 py-4 text-[0.62rem] leading-relaxed text-[var(--art-accent)]">
+              الصفحة الأولى: الحكاية
+              <br />
+              الصفحة الأخيرة: حضورك
+            </div>
+          </div>
+          <div className="mt-auto">
+            <Names template={template} />
+            <div className="mx-auto my-[7%] h-px w-16 bg-[var(--art-accent)] opacity-60" />
+            <Meta template={template} />
+          </div>
+        </div>
+      )}
+
       {template.artwork === "noor" && (
         <>
           <svg
