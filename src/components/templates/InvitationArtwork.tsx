@@ -233,6 +233,28 @@ export function InvitationArtwork({
         </div>
       )}
 
+      {template.artwork === "chest" && (
+        <div className="relative z-10 flex h-full flex-col px-[11%] py-[10%] text-center">
+          <p className="artwork-kicker">صندوق الجهاز</p>
+          <div className="mx-auto mt-[8%] w-full max-w-[11rem] space-y-2" aria-hidden="true">
+            {["درج الرسائل", "درج الموعد", "درج مفتاحك"].map((plate) => (
+              <div
+                key={plate}
+                className="flex items-center justify-between border border-[var(--art-accent)]/50 px-3 py-1.5 text-[0.62rem] text-[var(--art-accent)]"
+              >
+                <span>{plate}</span>
+                <span className="h-2.5 w-2.5 rounded-full border border-[var(--art-accent)]" />
+              </div>
+            ))}
+          </div>
+          <div className="mt-auto">
+            <Names template={template} />
+            <div className="mx-auto my-[7%] h-px w-16 bg-[var(--art-accent)] opacity-60" />
+            <Meta template={template} />
+          </div>
+        </div>
+      )}
+
       {template.artwork === "noor" && (
         <>
           <svg

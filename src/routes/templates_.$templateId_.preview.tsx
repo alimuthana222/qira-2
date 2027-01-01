@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowBackLine } from "@/components/brand/icons";
+import { ChestInvitation } from "@/components/templates/ChestInvitation";
 import { DocumentInvitation } from "@/components/templates/DocumentInvitation";
 import { PhoneInvitation } from "@/components/templates/PhoneInvitation";
 import { getTemplate } from "@/data/templates";
@@ -51,6 +52,8 @@ function TemplateFullPreview() {
   const template = Route.useLoaderData();
   const { package: pkg } = Route.useSearch();
   const isDocument = template.artwork === "document";
+  const isChest = template.artwork === "chest";
+  const isSignature = template.status === "signature";
   const shared = pkg === "starter";
 
   return (
@@ -68,7 +71,7 @@ function TemplateFullPreview() {
           <p className="text-sm text-ivory/70">
             معاينة كاملة كما يراها الضيف · نموذج تجريبي
           </p>
-          {isDocument && (
+          {isSignature && (
             <div
               className="flex overflow-hidden rounded-full border border-ivory/25 text-sm"
               role="group"
@@ -103,6 +106,8 @@ function TemplateFullPreview() {
 
       {isDocument ? (
         <DocumentInvitation key={pkg} mode={shared ? "shared" : "private"} />
+      ) : isChest ? (
+        <ChestInvitation key={pkg} mode={shared ? "shared" : "private"} />
       ) : (
         <section className="container-qira py-12 text-center sm:py-16">
           <p className="eyebrow-qira justify-center !text-gold-light">
@@ -123,11 +128,16 @@ function TemplateFullPreview() {
           </p>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-ivory/60">
             هذا التصميم قيد التطوير ولم يُطلق بعد. وحين يُطلق سيكون متاحًا مع
-            كل الباقات، مثل قالبنا الأول «الوثيقة».
+            كل الباقات، مثل قالبينا «الوثيقة» و«صندوق الجهاز».
           </p>
-          <a href={`${import.meta.env.BASE_URL}templates/the-document/preview/`} className="btn-qira mt-8">
-            عاينا «الوثيقة» كاملة
-          </a>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <a href={`${import.meta.env.BASE_URL}templates/the-document/preview/`} className="btn-qira">
+              عاينا «الوثيقة» كاملة
+            </a>
+            <a href={`${import.meta.env.BASE_URL}templates/the-chest/preview/`} className="btn-qira">
+              عاينا «صندوق الجهاز» كاملًا
+            </a>
+          </div>
         </section>
       )}
     </main>

@@ -25,7 +25,11 @@ export function TemplateCard({
           <span className={template.status === "signature"
             ? "mb-3 inline-block border border-gold/50 bg-paper px-3 py-1 text-sm text-gold-deep"
             : "mb-3 inline-block border border-border px-3 py-1 text-sm text-muted-foreground"}>
-            {template.status === "signature" ? "قالب قِرى الأول" : "معاينة أولية · قيد التطوير"}
+            {template.status === "signature"
+              ? template.id === "the-chest"
+                ? "قالب قِرى الثاني"
+                : "قالب قِرى الأول"
+              : "معاينة أولية · قيد التطوير"}
           </span>
           <h3 className="flex items-center gap-3 font-display text-[1.75rem] font-bold leading-tight text-forest">
             {template.nameAr}

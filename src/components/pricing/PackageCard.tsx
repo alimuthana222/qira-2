@@ -6,7 +6,7 @@ import { ArrowThin } from "@/components/brand/icons";
 
 const featureCopy: Record<QiraPackage["id"], string[]> = {
   starter: [
-    "كل القوالب، ومنها «الوثيقة» الأول",
+    "كل القوالب، ومنها «الوثيقة» و«صندوق الجهاز»",
     "تخصيص الأسماء وتفاصيل المناسبة",
     "رابط دعوة عام واحد",
     "مشاركة عبر واتساب وخريطة للموقع",

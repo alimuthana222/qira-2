@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { CHEST_EARLY_SCRIPT } from "../components/templates/chest-early";
 import { DOCUMENT_EARLY_SCRIPT } from "../components/templates/document-early";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -126,6 +127,7 @@ function RootShell({ children }: { children: ReactNode }) {
             root shell it always runs first and watches for the
             template mounting. See document-early.ts. */}
         <script dangerouslySetInnerHTML={{ __html: DOCUMENT_EARLY_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: CHEST_EARLY_SCRIPT }} />
         <HeadContent />
         <noscript>
           <link

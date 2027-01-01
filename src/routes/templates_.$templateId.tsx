@@ -35,6 +35,7 @@ function TemplatePreviewPage() {
   const template = Route.useLoaderData();
   const related = invitationTemplates.filter((item) => item.id !== template.id).slice(0, 3); // document is first in data, so previews surface it first
   const isDocument = template.artwork === "document";
+  const isChest = template.artwork === "chest";
   const isPreview = template.status === "preview";
   const firstPackage = packages[0];
   if (!firstPackage) return null;
@@ -51,14 +52,14 @@ function TemplatePreviewPage() {
               <PhoneInvitation template={template} className="max-w-[18rem] sm:max-w-[20rem]" />
             </div>
             <div>
-              <p className="eyebrow-qira">{isPreview ? "معاينة أولية · قيد التطوير" : `قالب قِرى الأول · ${template.categoryAr}`}</p>
+              <p className="eyebrow-qira">{isPreview ? "معاينة أولية · قيد التطوير" : `${isChest ? "قالب قِرى الثاني" : "قالب قِرى الأول"} · ${template.categoryAr}`}</p>
               <h1 className="mt-4 text-6xl font-semibold text-forest">{template.nameAr}</h1>
               <p className="mt-5 text-base leading-9 text-muted-foreground">{template.description}</p>
               <div className="mt-8 border-y border-border py-6">
                 {isPreview ? (
                   <p className="text-base leading-8 text-forest-soft">
                     هذه معاينة أولية لتصميم قيد التطوير، لم يُطلق بعد وليس قالبًا جاهزًا للطلب.
-                    قالب قِرى الأول الجاهز هو «الوثيقة».
+                    قالبا قِرى الجاهزان هما «الوثيقة» و«صندوق الجهاز».
                   </p>
                 ) : (
                   <>
@@ -70,7 +71,9 @@ function TemplatePreviewPage() {
               <ul className="mt-7 grid gap-3 sm:grid-cols-2">
                 {(isDocument
                 ? ["متاح مع كل الباقات", "توقيع الضيف بإصبعه", "اسم الضيف مكتوب برابطه الخاص في مميزة وملكية", "متوافق مع شاشات الهاتف"]
-                : ["تخصيص أسماء العروسين", "تعديل الموعد والموقع", "مشاركة عبر واتساب", "متوافق مع شاشات الهاتف"]
+                : isChest
+                  ? ["متاح مع كل الباقات", "أدراج يفتحها الضيف بيده", "اسم الضيف مكتوب برابطه الخاص في مميزة وملكية", "نص جاهز تستطيعان تعديله من لوحتكما"]
+                  : ["تخصيص أسماء العروسين", "تعديل الموعد والموقع", "مشاركة عبر واتساب", "متوافق مع شاشات الهاتف"]
               ).map((feature) => (
                   <li key={feature} className="flex items-center gap-2 text-sm text-forest-soft"><CheckLine className="h-3.5 w-3.5 text-gold-deep" /> {feature}</li>
                 ))}
@@ -78,7 +81,9 @@ function TemplatePreviewPage() {
               <div className="mt-8 border border-gold/30 bg-secondary/40 p-5 text-sm leading-7 text-forest-soft">
                 {isDocument
                   ? "«الوثيقة» متاحة مع كل الباقات. مع مميزة وملكية لكل مدعو رابط خاص واسمه مكتوب في الدعوة، ومع الأساسية رابط عام واحد يكتب فيه الضيف اسمه وعدد مرافقيه ثم يوقّع."
-                  : "كل القوالب متاحة مع كل الباقات، وتأكيد الحضور وعدد المرافقين معها كلها؛ روابط الضيوف المنفصلة وإدارة الضيوف وQR وألبوم الصور تتوفر ابتداءً من باقة مميزة. وهذا التصميم نفسه ما زال قيد التطوير."}
+                  : isChest
+                    ? "«صندوق الجهاز» متاح مع كل الباقات. مع مميزة وملكية لكل مدعو رابط خاص واسمه مكتوب في الدعوة، ومع الأساسية رابط عام واحد يكتب فيه الضيف اسمه وعدد مرافقيه. ونص الدعوة جاهز من قِرى، وتستطيعان تعديله من لوحتكما إن أحببتما — بيتًا كان المكان أو قاعة."
+                    : "كل القوالب متاحة مع كل الباقات، وتأكيد الحضور وعدد المرافقين معها كلها؛ روابط الضيوف المنفصلة وإدارة الضيوف وQR وألبوم الصور تتوفر ابتداءً من باقة مميزة. وهذا التصميم نفسه ما زال قيد التطوير."}
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href={`${import.meta.env.BASE_URL}templates/${template.id}/preview/`} className="btn-qira flex-1">معاينة كاملة كما يراها الضيف <ArrowThin className="h-4 w-4" /></a>

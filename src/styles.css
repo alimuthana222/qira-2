@@ -786,3 +786,72 @@ body {
 .qdoc-guest-name-input::placeholder{color:#b08d99;font-weight:400;font-size:19px}
 .qdoc-guest-name-input:focus{border-bottom-color:#8c4a5b}
 .qdoc-seal-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+/* «صندوق الجهاز» template — trousseau chest drawers (ChestInvitation.tsx).
+   Mechanic ported from the approved prototype
+   (qira-template-chest/qira-chest.html): drag/tap spring drawers,
+   ordered unlocking, brass ring pull tilts with the drag. */
+.qchest{background:radial-gradient(120% 70% at 50% 0%,#3d2731 0%,#2a1b22 55%,#1c1116 100%);color:#f3eae6;-webkit-tap-highlight-color:transparent}
+.qchest-wrap{max-width:480px;margin:0 auto;padding:26px 16px 40px}
+.qchest-head{text-align:center}
+.qchest-logo{display:flex;justify-content:center}
+.qchest-to{margin-top:14px;font-size:15px;color:#c9a3ab}
+.qchest-to b{font-family:var(--font-display);font-size:24px;color:#f3eae6;font-weight:700}
+.qchest-names{font-family:var(--font-display);font-weight:700;font-size:38px;margin:10px 0 4px;line-height:1.5}
+.qchest-sub{font-family:var(--font-display);font-size:19px;color:#c9a3ab;margin:0 0 6px;line-height:1.9}
+.qchest-hint{font-size:13px;color:#a79fa3;margin:10px 0 18px;transition:opacity .5s;min-height:20px}
+.qchest-arr{display:inline-block;animation:qchest-bob 1.8s ease-in-out infinite}
+@keyframes qchest-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.qchest-box{position:relative;border-radius:10px;padding:14px 12px 16px;background-size:cover;background-position:center;box-shadow:0 30px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(243,234,230,.14),inset 0 0 0 1px rgba(0,0,0,.6)}
+.qchest-lid{display:flex;align-items:center;justify-content:center;gap:14px;padding:2px 0 14px}
+.qchest-rule{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,163,171,.55),transparent)}
+.qchest-lid span{font-family:var(--font-display);font-size:17px;color:#c9a3ab}
+.qchest-drawer{margin-bottom:12px}
+.qchest-drawer:last-child{margin-bottom:2px}
+.qchest-tray{overflow:hidden;border-radius:6px 6px 0 0;background-size:cover;background-position:center;box-shadow:inset 0 14px 24px rgba(0,0,0,.75),inset 0 0 0 1px rgba(0,0,0,.55)}
+.qchest-tray-in{padding:20px 20px 22px;text-align:center}
+.qchest-front{position:relative;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:6px;padding:16px 18px 14px;background-size:cover;box-shadow:0 10px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(243,234,230,.22),inset 0 -2px 6px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.55);text-align:center;will-change:transform;outline:none}
+.qchest-front:focus-visible{box-shadow:0 0 0 2px #c9a3ab,0 10px 22px rgba(0,0,0,.55)}
+.qchest-front:active{cursor:grabbing}
+.qchest-front::before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,163,171,.28);border-radius:4px;pointer-events:none}
+.qchest-plate{display:inline-block;font-family:var(--font-display);font-size:19px;color:#f3eae6;background:rgba(28,17,22,.55);border:1px solid rgba(201,163,171,.4);border-radius:999px;padding:2px 18px 5px}
+.qchest-plate small{display:block;font-family:var(--font-sans);font-size:11px;color:#c9a3ab;letter-spacing:.14em}
+.qchest-pull{margin:12px auto 2px;width:54px;height:26px;position:relative}
+.qchest-pull::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8d9c8,#a98a6d 55%,#6e5540);box-shadow:0 2px 5px rgba(0,0,0,.6)}
+.qchest-ring{position:absolute;left:50%;top:8px;width:34px;height:34px;margin-left:-17px;border-radius:50%;border:4px solid #b08d6a;border-top-color:#d9bd97;box-shadow:0 6px 10px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,255,255,.35);transform-origin:50% 0}
+.qchest-drawer.qchest-locked .qchest-front{filter:saturate(.55) brightness(.82)}
+.qchest-drawer.qchest-locked .qchest-plate{color:#a79fa3}
+.qchest-drawer.qchest-open .qchest-front{cursor:default}
+.qchest-shake{animation:qchest-shake .45s ease}
+@keyframes qchest-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.qchest-tray-in h4{font-family:var(--font-display);font-size:27px;margin:0 0 8px;font-weight:700}
+.qchest-tray-in p{font-family:var(--font-display);font-size:19px;line-height:2;margin:0;color:#efe2dc}
+.qchest-photo{filter:brightness(.82) saturate(.85);width:100%;height:150px;object-fit:cover;border-radius:5px;margin-bottom:14px;box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.qchest-date-big{font-size:26px!important;font-weight:700;line-height:1.7}
+.qchest-count{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.qchest-count div{background:rgba(28,17,22,.6);border:1px solid rgba(201,163,171,.35);border-radius:8px;min-width:62px;padding:8px 4px 6px}
+.qchest-count b{display:block;font-family:var(--font-display);font-size:25px;color:#f3eae6}
+.qchest-count span{font-size:11px;color:#c9a3ab}
+.qchest-maplink{display:inline-block;margin-top:14px;color:#f3eae6;text-decoration:none;border:1px solid #8c4a5b;background:rgba(140,74,91,.35);border-radius:999px;padding:9px 22px;font-size:15px}
+.qchest-keyphoto{width:118px;height:150px;object-fit:cover;border-radius:5px;box-shadow:0 12px 26px rgba(0,0,0,.6);margin:0 auto 12px;transition:transform 1s cubic-bezier(.3,1.4,.4,1)}
+.qchest-sealed .qchest-keyphoto{transform:rotate(-8deg) scale(1.04)}
+.qchest-name-field{margin-top:16px;text-align:center}
+.qchest-name-field label{display:block;font-size:13px;color:#c9a3ab;margin-bottom:6px}
+.qchest-name-input{display:block;width:100%;text-align:center;font-family:var(--font-display);font-size:23px;font-weight:700;color:#f3eae6;background:transparent;border:0;border-bottom:1px solid rgba(201,163,171,.5);padding:4px 2px 8px;outline:none}
+.qchest-name-input::placeholder{color:#a5838f;font-weight:400;font-size:18px}
+.qchest-name-input:focus{border-bottom-color:#c9a3ab}
+.qchest-choice{display:flex;gap:10px;justify-content:center;margin:16px 0 4px}
+.qchest-choice button{flex:1;max-width:160px;font-family:var(--font-display);font-size:19px;padding:11px 0 13px;border-radius:999px;border:1px solid rgba(201,163,171,.55);background:transparent;color:#f3eae6;cursor:pointer;touch-action:manipulation}
+.qchest-choice button.qchest-on{background:#8c4a5b;border-color:#8c4a5b}
+.qchest-comp{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 4px}
+.qchest-comp[hidden]{display:none}
+.qchest-comp button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,163,171,.55);background:rgba(28,17,22,.5);color:#f3eae6;font-size:22px;cursor:pointer;touch-action:manipulation}
+.qchest-comp b{font-family:var(--font-display);font-size:27px;min-width:34px}
+.qchest-comp span{font-size:13px;color:#c9a3ab}
+.qchest-sealbtn{margin-top:16px;font-family:var(--font-display);font-size:20px;padding:12px 34px 15px;border-radius:999px;border:none;background:linear-gradient(180deg,#a05a6e,#8c4a5b);color:#f3eae6;cursor:pointer;box-shadow:0 12px 26px rgba(0,0,0,.5);touch-action:manipulation}
+.qchest-sealbtn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.qchest-sealmsg{font-family:var(--font-display);font-size:20px;color:#c9a3ab;margin-top:16px;line-height:1.9}
+.qchest-note{font-size:12px!important;color:#a79fa3!important;font-family:var(--font-sans)!important;margin-top:10px!important}
+.qchest-foot{text-align:center;margin-top:26px;font-size:11px;color:#a79fa3;line-height:1.9}
+.artwork-chest{--art-bg:#2a1b22;--art-ink:#f3eae6;--art-accent:#c9a3ab;--art-soft:#8c4a5b}
+@media (prefers-reduced-motion:reduce){.qchest-arr{animation:none}.qchest-shake{animation:none}.qchest-keyphoto{transition:none}}

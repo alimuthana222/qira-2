@@ -42,7 +42,7 @@ function HomePage() {
         <section className="container-qira py-20 sm:py-28">
           <div className="flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="eyebrow-qira">قالبنا الأول</p>
+              <p className="eyebrow-qira">قالبانا الجاهزان</p>
               <h2 className="mt-5 font-display text-5xl font-bold leading-tight text-forest sm:text-6xl">
                 لكل حكاية
                 <br />
@@ -51,11 +51,11 @@ function HomePage() {
             </div>
             <div className="max-w-sm">
               <p className="text-base leading-8 text-muted-foreground">
-                «الوثيقة» قالب قِرى الأول، دعوة تُحرَّر عقدًا ويوقّعها ضيفكما. وبجانبها معاينات
+                «الوثيقة» و«صندوق الجهاز» قالبا قِرى الجاهزان: دعوة تُحرَّر عقدًا يوقّعها ضيفكما، وصندوق يفتح أدراجه بيده. وبجانبهما معاينات
                 أولية لتصاميم قيد التطوير.
               </p>
               <Link to="/templates" className="link-qira mt-5">
-                عرض القالب والمعاينات
+                عرض القالبين والمعاينات
                 <ArrowThin className="h-5 w-5" />
               </Link>
             </div>
