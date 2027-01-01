@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { BrandMark } from "@/components/brand/BrandMark";
 import { cn } from "@/lib/utils";
-import { CHEST_KEY, CHEST_LETTERS, CHEST_SILK, CHEST_WOOD } from "./chest-images";
+import "./chest-images.css";
 import { initChestEarly, readChestIntent } from "./chest-early";
 
 /**
@@ -21,7 +21,7 @@ import { initChestEarly, readChestIntent } from "./chest-early";
  * data now); the customer dashboard will let the customer optionally
  * edit it per template — e.g. venue is a house or a hall (Ali,
  * 2027-01-01). RSVP is not saved until the backend exists.
- * Imagery: Pexels License, see chest-images.ts.
+ * Imagery: see chest-images.css header (docs only, not guest-visible).
  */
 
 const GUEST_NAME = "أحمد حسن";
@@ -112,10 +112,10 @@ export function ChestInvitation({
     : `وصل اعتذارك يا ${displayName}، وسيبقى مكانك محفوظًا في الصندوق.`;
 
   const trayStyle = {
-    backgroundImage: `linear-gradient(180deg, rgba(42,27,34,.88), rgba(42,27,34,.78)), url(${CHEST_SILK})`,
+    backgroundImage: `linear-gradient(180deg, rgba(42,27,34,.88), rgba(42,27,34,.78)), var(--qchest-silk)`,
   };
   const frontStyle = (pos: string) => ({
-    backgroundImage: `linear-gradient(180deg, rgba(243,234,230,.10), rgba(0,0,0,.08) 30%, rgba(0,0,0,.42)), url(${CHEST_WOOD})`,
+    backgroundImage: `linear-gradient(180deg, rgba(243,234,230,.10), rgba(0,0,0,.08) 30%, rgba(0,0,0,.42)), var(--qchest-wood)`,
     backgroundPosition: pos,
   });
   const frontPositions = ["center", "20% 30%", "80% 65%", "45% 90%"];
@@ -183,7 +183,7 @@ export function ChestInvitation({
         <div
           className="qchest-box"
           style={{
-            backgroundImage: `linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.25)), url(${CHEST_WOOD})`,
+            backgroundImage: `linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.25)), var(--qchest-wood)`,
           }}
         >
           <div className="qchest-lid" aria-hidden="true">
@@ -195,7 +195,7 @@ export function ChestInvitation({
           {drawerShell(
             0,
             <>
-              <img className="qchest-photo" src={CHEST_LETTERS} alt="رسائل قديمة محفوظة" />
+              <div className="qchest-photo" role="img" aria-label="رسائل قديمة محفوظة" />
               <h4>{w.storyTitle}</h4>
               <p>{w.story}</p>
             </>,
@@ -235,7 +235,7 @@ export function ChestInvitation({
           {drawerShell(
             3,
             <>
-              <img className="qchest-keyphoto" src={CHEST_KEY} alt="مفتاح الصندوق" />
+              <div className="qchest-keyphoto" role="img" aria-label="مفتاح الصندوق" />
               <h4>{w.keyTitle}</h4>
               <p>
                 {mode === "private"
@@ -327,7 +327,7 @@ export function ChestInvitation({
         </div>
 
         <footer className="qchest-foot">
-          نموذج تجريبي · الصور: Pexels License
+          نموذج تجريبي
           <br />
           قِرى — دعوة تليق بحكايتكما
         </footer>

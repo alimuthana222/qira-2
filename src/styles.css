@@ -826,14 +826,14 @@ body {
 @keyframes qchest-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
 .qchest-tray-in h4{font-family:var(--font-display);font-size:27px;margin:0 0 8px;font-weight:700}
 .qchest-tray-in p{font-family:var(--font-display);font-size:19px;line-height:2;margin:0;color:#efe2dc}
-.qchest-photo{filter:brightness(.82) saturate(.85);width:100%;height:150px;object-fit:cover;border-radius:5px;margin-bottom:14px;box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.qchest-photo{background-image:var(--qchest-letters);background-size:cover;background-position:center;filter:brightness(.82) saturate(.85);width:100%;height:150px;object-fit:cover;border-radius:5px;margin-bottom:14px;box-shadow:0 10px 24px rgba(0,0,0,.55)}
 .qchest-date-big{font-size:26px!important;font-weight:700;line-height:1.7}
 .qchest-count{display:flex;justify-content:center;gap:10px;margin-top:14px}
 .qchest-count div{background:rgba(28,17,22,.6);border:1px solid rgba(201,163,171,.35);border-radius:8px;min-width:62px;padding:8px 4px 6px}
 .qchest-count b{display:block;font-family:var(--font-display);font-size:25px;color:#f3eae6}
 .qchest-count span{font-size:11px;color:#c9a3ab}
 .qchest-maplink{display:inline-block;margin-top:14px;color:#f3eae6;text-decoration:none;border:1px solid #8c4a5b;background:rgba(140,74,91,.35);border-radius:999px;padding:9px 22px;font-size:15px}
-.qchest-keyphoto{width:118px;height:150px;object-fit:cover;border-radius:5px;box-shadow:0 12px 26px rgba(0,0,0,.6);margin:0 auto 12px;transition:transform 1s cubic-bezier(.3,1.4,.4,1)}
+.qchest-keyphoto{background-image:var(--qchest-key);background-size:cover;background-position:center;width:118px;height:150px;object-fit:cover;border-radius:5px;box-shadow:0 12px 26px rgba(0,0,0,.6);margin:0 auto 12px;transition:transform 1s cubic-bezier(.3,1.4,.4,1)}
 .qchest-sealed .qchest-keyphoto{transform:rotate(-8deg) scale(1.04)}
 .qchest-name-field{margin-top:16px;text-align:center}
 .qchest-name-field label{display:block;font-size:13px;color:#c9a3ab;margin-bottom:6px}
