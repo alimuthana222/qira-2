@@ -10,14 +10,15 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 // GitHub Pages is a separate static build (`bun run build:pages`): it prerenders
-// every public route under the /qira-2/ project subpath and skips Nitro, since
-// Pages has no server runtime. The default build (Lovable/SSR) is unchanged.
+// every public route at the root path (custom domain qira-iq.me) and skips
+// Nitro, since Pages has no server runtime. The default build (Lovable/SSR)
+// is unchanged.
 const isGitHubPagesBuild = process.env.GITHUB_PAGES === "true";
 
 export default defineConfig({
   ...(isGitHubPagesBuild
     ? {
-        vite: { base: "/qira-2/" },
+        vite: { base: "/" },
         nitro: false as const,
       }
     : {}),
