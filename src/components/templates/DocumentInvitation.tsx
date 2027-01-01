@@ -85,7 +85,10 @@ export function DocumentInvitation({
 
   // Ink reveal: content is visible by default (SSR / no-JS). Only after
   // mount do we arm the hidden state, then reveal as clauses enter view,
-  // with a failsafe so nothing can stay invisible.
+  // with a failsafe so nothing can stay invisible. Interactive fields
+  // (.qdoc-field) deliberately carry no qdoc-ink: controls must be
+  // visible and tappable on first load, never gated by the reveal —
+  // Ali found the preview dead until a package switch forced a remount.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -104,8 +107,37 @@ export function DocumentInvitation({
       { threshold: 0, rootMargin: "0px 0px -8% 0px" },
     );
     els.forEach((el) => io.observe(el));
+    // Conditionally rendered ink (e.g. the companions stepper, which
+    // unmounts on «أعتذر بأسف» and remounts on «أحضر وأشهد») mounts after
+    // this effect ran, so the armed CSS would hide it forever — invisible
+    // and unclickable under the clip-path. Watch for late ink and reveal
+    // it: interactive fields immediately (controls must never wait on an
+    // animation), plain text through the same observer.
+    const revealLate = (el: HTMLElement) => {
+      if (el.classList.contains("qdoc-written")) return;
+      if (el.querySelector("button, input, canvas, a")) {
+        el.classList.add("qdoc-written");
+      } else {
+        io.observe(el);
+      }
+    };
+    const mo = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        m.addedNodes.forEach((node) => {
+          if (!(node instanceof HTMLElement)) return;
+          if (node.classList.contains("qdoc-ink")) revealLate(node);
+          node
+            .querySelectorAll<HTMLElement>(".qdoc-ink")
+            .forEach(revealLate);
+        });
+      }
+    });
+    mo.observe(root, { childList: true, subtree: true });
     const failsafe = setTimeout(
-      () => els.forEach((el) => el.classList.add("qdoc-written")),
+      () =>
+        root
+          .querySelectorAll<HTMLElement>(".qdoc-ink")
+          .forEach((el) => el.classList.add("qdoc-written")),
       4000,
     );
     // Signature strokes draw when they enter view.
@@ -134,6 +166,7 @@ export function DocumentInvitation({
     );
     if (stampEl) stampIo.observe(stampEl);
     return () => {
+      mo.disconnect();
       io.disconnect();
       sigIo.disconnect();
       stampIo.disconnect();
@@ -192,6 +225,9 @@ export function DocumentInvitation({
     if (!canvas) return;
     canvas.getContext("2d")!.clearRect(0, 0, canvas.width, canvas.height);
     setHasSignature(false);
+    // Clearing the signature unseals the document: the success message
+    // and the guest's name in the witnesses line must not outlive it.
+    setSealed(false);
   };
 
   const seal = () => {
@@ -368,7 +404,7 @@ export function DocumentInvitation({
                 </p>
               )}
 
-              <div className="qdoc-field qdoc-ink">
+              <div className="qdoc-field">
                 {mode === "private" ? (
                   <>
                     <span className="qdoc-label">اسم الضيف — مكتوب في الوثيقة</span>
@@ -392,7 +428,7 @@ export function DocumentInvitation({
                 )}
               </div>
 
-              <div className="qdoc-field qdoc-ink">
+              <div className="qdoc-field">
                 <span className="qdoc-label">شهادتك على الفرح</span>
                 <div className="qdoc-choices" role="group" aria-label="تأكيد الحضور">
                   <button
@@ -415,7 +451,7 @@ export function DocumentInvitation({
               </div>
 
               {attending && (
-                <div className="qdoc-field qdoc-ink">
+                <div className="qdoc-field">
                   <span className="qdoc-label qdoc-label-center">
                     ومن يرافقك من الأحبة
                   </span>
@@ -439,7 +475,7 @@ export function DocumentInvitation({
                 </div>
               )}
 
-              <div className="qdoc-field qdoc-ink">
+              <div className="qdoc-field">
                 <span className="qdoc-label">توقيعك بإصبعك</span>
                 <div className="qdoc-sigpad-wrap">
                   <canvas
