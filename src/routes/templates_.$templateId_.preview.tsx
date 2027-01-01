@@ -61,21 +61,21 @@ function TemplateFullPreview() {
   return (
     <main className="min-h-screen bg-forest">
       <header className="sticky top-0 z-40 border-b border-ivory/10 bg-forest/95 backdrop-blur">
-        <div className="container-qira flex flex-wrap items-center justify-between gap-3 py-3">
+        <div className="container-qira flex flex-wrap items-center justify-between gap-2 py-2">
           <Link
             to="/templates/$templateId"
             params={{ templateId: template.id }}
-            className="inline-flex items-center gap-2 text-sm text-ivory/85 hover:text-ivory"
+            className="inline-flex items-center gap-2 text-[13px] text-ivory/85 hover:text-ivory"
           >
             <ArrowBackLine className="h-3.5 w-3.5" />
             عودة إلى «{template.nameAr}»
           </Link>
-          <p className="text-sm text-ivory/70">
+          <p className="text-[13px] text-ivory/70">
             معاينة كاملة كما يراها الضيف · نموذج تجريبي
           </p>
           {isSignature && (
             <div
-              className="flex overflow-hidden rounded-full border border-ivory/25 text-sm"
+              className="flex overflow-hidden rounded-full border border-ivory/25 text-[13px]"
               role="group"
               aria-label="تجربة المعاينة حسب الباقة"
             >
@@ -84,8 +84,8 @@ function TemplateFullPreview() {
                 aria-current={shared || undefined}
                 className={
                   shared
-                    ? "bg-ivory px-4 py-2 font-semibold text-forest"
-                    : "px-4 py-2 text-ivory/85 hover:text-ivory"
+                    ? "bg-ivory px-3 py-1.5 font-semibold text-forest"
+                    : "px-3 py-1.5 text-ivory/85 hover:text-ivory"
                 }
               >
                 الأساسية · رابط عام
@@ -95,8 +95,8 @@ function TemplateFullPreview() {
                 aria-current={!shared || undefined}
                 className={
                   !shared
-                    ? "bg-ivory px-4 py-2 font-semibold text-forest"
-                    : "px-4 py-2 text-ivory/85 hover:text-ivory"
+                    ? "bg-ivory px-3 py-1.5 font-semibold text-forest"
+                    : "px-3 py-1.5 text-ivory/85 hover:text-ivory"
                 }
               >
                 مميزة وملكية · رابط خاص
