@@ -82,110 +82,41 @@ export function DocumentInvitation({
   const displayName = guestName || "ضيفنا الكريم";
   const [stampRing, setStampRing] = useState(0);
 
-  // Original ink writing method (Ali, 2027-01-01: same original
-  // writing, only synchronized with scroll): the exact original visual
-  // — opacity 0->1 (1.1s ease), blur 5px->0 (1.4s ease), clip-path
-  // inset(-12% 0 -12% 100%) -> inset(-12% -4% -12% -4%) (1.9s
-  // cubic-bezier(.4,0,.2,1)) — with each property's original duration
-  // ratio and easing, but progress driven by scroll position instead
-  // of time. Scroll down writes forward, scroll up reverses.
-  // Signatures and stamp keep their ORIGINAL time-based behavior:
-  // signatures draw on reveal, stamp presses on reveal / on signing.
-  // Controls (.qdoc-field) carry no qdoc-ink and are never gated.
+  // ORIGINAL behavior restored fully (Ali, 2027-01-01): ink writes
+  // time-based when a clause enters view, couple signatures draw on
+  // entry, stamp presses on entry and again on guest signing. No
+  // scroll-sync, no glowing edge, no pen. Controls (.qdoc-field)
+  // carry no qdoc-ink and are never gated.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
     root.dataset.armed = "true";
-
-    // Cubic-bezier easing solver (CSS timing functions).
-    const bezier = (x1: number, y1: number, x2: number, y2: number) => (x: number) => {
-      if (x <= 0) return 0;
-      if (x >= 1) return 1;
-      let t = x;
-      for (let i = 0; i < 5; i++) {
-        const cx = 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t;
-        const dx = 3 * (1 - t) * (1 - t) * x1 + 6 * (1 - t) * t * (x2 - x1) + 3 * t * t * (1 - x2);
-        if (Math.abs(cx - x) < 0.001 || dx === 0) break;
-        t -= (cx - x) / dx;
-      }
-      return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
-    };
-    const ease = bezier(0.25, 0.1, 0.25, 1); // CSS "ease"
-    const clipEase = bezier(0.4, 0, 0.2, 1); // original clip easing
-
-    let items: { el: HTMLElement; cur: number }[] = [];
-    const collect = () => {
-      const prev = new Map(items.map((i) => [i.el, i.cur]));
-      items = Array.from(root.querySelectorAll<HTMLElement>(".qdoc-ink")).map(
-        (el) => ({ el, cur: prev.get(el) ?? -1 }),
-      );
-    };
-    collect();
-
-    const progressOf = (el: HTMLElement, vh: number) => {
-      const r = el.getBoundingClientRect();
-      const start = vh * 0.94;
-      const end = Math.min(vh * 0.42, start - Math.max(120, r.height * 0.9));
-      return Math.min(1, Math.max(0, (start - r.top) / (start - end)));
-    };
-
-    let raf = 0;
-    const tick = () => {
-      raf = 0;
-      const vh = window.innerHeight || 1;
-      let settling = false;
-      for (const item of items) {
-        const target = progressOf(item.el, vh);
-        if (item.cur < 0) item.cur = target;
-        const diff = target - item.cur;
-        if (Math.abs(diff) > 0.0015) {
-          item.cur += diff * 0.42;
-          settling = true;
-        } else item.cur = target;
-        const p = item.cur;
-        // Original duration ratios over the 1.9s clip timeline.
-        item.el.style.setProperty("--ink-o", ease(Math.min(1, (p * 1.9) / 1.1)).toFixed(3));
-        item.el.style.setProperty("--ink-b", (5 * (1 - ease(Math.min(1, (p * 1.9) / 1.4)))).toFixed(2));
-        const c = clipEase(p);
-        item.el.style.setProperty("--ink-cl", (100 - c * 104).toFixed(2));
-        item.el.style.setProperty("--ink-cr", (-4 * c).toFixed(2));
-        item.el.dataset.inkP = p.toFixed(3);
-      }
-      if (settling) raf = requestAnimationFrame(tick);
-    };
-    const schedule = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    schedule();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule, { passive: true });
-    const mo = new MutationObserver(() => { collect(); schedule(); });
-    mo.observe(root, { childList: true, subtree: true });
-
-    // Original signature/stamp behavior: time-based on reveal.
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
           const el = e.target as HTMLElement;
+          if (el.classList.contains("qdoc-ink")) el.classList.add("qdoc-in");
           if (el.classList.contains("qdoc-sig")) el.classList.add("qdoc-drawn");
-          if (el.classList.contains("qdoc-stamp-zone")) {
+          if (el.classList.contains("qdoc-stamp-zone") && !el.dataset.stampDone) {
+            el.dataset.stampDone = "true";
             window.setTimeout(() => pressStampRef.current(), 450);
           }
           io.unobserve(el);
         }
       },
-      { threshold: 0.35 },
+      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
     );
-    root.querySelectorAll(".qdoc-sig, .qdoc-stamp-zone").forEach((el) => io.observe(el));
-
-    return () => {
-      mo.disconnect();
-      io.disconnect();
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      if (raf) cancelAnimationFrame(raf);
-      delete root.dataset.armed;
-    };
+    const observe = () =>
+      root.querySelectorAll(".qdoc-ink:not(.qdoc-in), .qdoc-sig:not(.qdoc-drawn), .qdoc-stamp-zone")
+        .forEach((el) => io.observe(el));
+    observe();
+    // Late-mounted ink (mode switch / attending toggle) gets observed too.
+    const mo = new MutationObserver(observe);
+    mo.observe(root, { childList: true, subtree: true });
+    return () => { mo.disconnect(); io.disconnect(); delete root.dataset.armed; };
   }, []);
 
   // Original stamp press: scale 2.6/opacity 0 -> scale 1/.92 via CSS
