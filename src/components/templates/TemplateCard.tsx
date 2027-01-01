@@ -37,14 +37,16 @@ export function TemplateCard({
             {template.shortDescription}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <Link
-              to="/templates/$templateId/preview"
-              params={{ templateId: template.id }}
+            {/* Full-page navigation into preview: SPA entry left the
+                document interaction dead on real devices; a direct load
+                (as guests get) always initializes it. */}
+            <a
+              href={`${import.meta.env.BASE_URL}templates/${template.id}/preview/`}
               className="btn-qira px-5 py-2.5 text-sm"
               aria-label={`معاينة كاملة لقالب ${template.nameAr}`}
             >
               معاينة
-            </Link>
+            </a>
             <Link
               to="/templates/$templateId"
               params={{ templateId: template.id }}

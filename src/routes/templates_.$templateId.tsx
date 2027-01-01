@@ -81,7 +81,7 @@ function TemplatePreviewPage() {
                   : "كل القوالب متاحة مع كل الباقات، وتأكيد الحضور وعدد المرافقين معها كلها؛ روابط الضيوف المنفصلة وإدارة الضيوف وQR وألبوم الصور تتوفر ابتداءً من باقة مميزة. وهذا التصميم نفسه ما زال قيد التطوير."}
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link to="/templates/$templateId/preview" params={{ templateId: template.id }} className="btn-qira flex-1">معاينة كاملة كما يراها الضيف <ArrowThin className="h-4 w-4" /></Link>
+                <a href={`${import.meta.env.BASE_URL}templates/${template.id}/preview/`} className="btn-qira flex-1">معاينة كاملة كما يراها الضيف <ArrowThin className="h-4 w-4" /></a>
                 {isPreview
                   ? <Link to="/templates/the-document" className="btn-qira btn-qira-outline flex-1">شاهدا قالبنا الأول «الوثيقة»</Link>
                   : <Link to="/auth" className="btn-qira btn-qira-outline flex-1">المتابعة مع هذا القالب</Link>}

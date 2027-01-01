@@ -74,10 +74,8 @@ function TemplateFullPreview() {
               role="group"
               aria-label="تجربة المعاينة حسب الباقة"
             >
-              <Link
-                to="/templates/$templateId/preview"
-                params={{ templateId: template.id }}
-                search={{ package: "starter" }}
+              <a
+                href={`${import.meta.env.BASE_URL}templates/${template.id}/preview/?package=starter`}
                 aria-current={shared || undefined}
                 className={
                   shared
@@ -86,11 +84,9 @@ function TemplateFullPreview() {
                 }
               >
                 الأساسية · رابط عام
-              </Link>
-              <Link
-                to="/templates/$templateId/preview"
-                params={{ templateId: template.id }}
-                search={{ package: "premium" }}
+              </a>
+              <a
+                href={`${import.meta.env.BASE_URL}templates/${template.id}/preview/?package=premium`}
                 aria-current={!shared || undefined}
                 className={
                   !shared
@@ -99,7 +95,7 @@ function TemplateFullPreview() {
                 }
               >
                 مميزة وملكية · رابط خاص
-              </Link>
+              </a>
             </div>
           )}
         </div>
@@ -129,9 +125,9 @@ function TemplateFullPreview() {
             هذا التصميم قيد التطوير ولم يُطلق بعد. وحين يُطلق سيكون متاحًا مع
             كل الباقات، مثل قالبنا الأول «الوثيقة».
           </p>
-          <Link to="/templates/the-document/preview" className="btn-qira mt-8">
+          <a href={`${import.meta.env.BASE_URL}templates/the-document/preview/`} className="btn-qira mt-8">
             عاينا «الوثيقة» كاملة
-          </Link>
+          </a>
         </section>
       )}
     </main>
