@@ -80,110 +80,118 @@ export function DocumentInvitation({
   const [typedName, setTypedName] = useState("");
   const guestName = mode === "private" ? GUEST_NAME : typedName.trim();
   const displayName = guestName || "ضيفنا الكريم";
-  const [stampPressed, setStampPressed] = useState(false);
   const [stampRing, setStampRing] = useState(0);
 
-  // Ink reveal: content is visible by default (SSR / no-JS). Only after
-  // mount do we arm the hidden state, then reveal as clauses enter view,
-  // with a failsafe so nothing can stay invisible. Interactive fields
-  // (.qdoc-field) deliberately carry no qdoc-ink: controls must be
-  // visible and tappable on first load, never gated by the reveal —
-  // Ali found the preview dead until a package switch forced a remount.
+  // Ink writing is scrubbed by scroll (Ali, 2027-01-01: «التفاعل متزامن
+  // ويا السكرول»): each ink element's writing progress is a pure
+  // function of its position in the viewport journey — scroll down and
+  // the clause writes forward, scroll up and it unwrites. No one-time
+  // trigger, no glowing edge, no pen: the original subtle look
+  // (opacity / blur / clip) driven by --ink-p. Content is visible by
+  // default (SSR / no-JS / reduced-motion); only after mount do we arm.
+  // Interactive fields (.qdoc-field) carry no qdoc-ink: controls are
+  // visible and tappable on first load, never gated by the writing.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     root.dataset.armed = "true";
-    const els = Array.from(root.querySelectorAll<HTMLElement>(".qdoc-ink"));
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add("qdoc-written");
-            io.unobserve(e.target);
+
+    type Scrub = { el: HTMLElement; prop: string; cur: number; target: number };
+    let items: Scrub[] = [];
+    const collect = () => {
+      const prev = new Map(items.map((i) => [i.el, i.cur]));
+      items = [
+        ...Array.from(root.querySelectorAll<HTMLElement>(".qdoc-ink")).map(
+          (el) => ({ el, prop: "--ink-p", cur: prev.get(el) ?? -1, target: 0 }),
+        ),
+        ...Array.from(root.querySelectorAll<HTMLElement>(".qdoc-sig")).map(
+          (el) => ({ el, prop: "--sig-p", cur: prev.get(el) ?? -1, target: 0 }),
+        ),
+        ...Array.from(root.querySelectorAll<HTMLElement>(".qdoc-stamp")).map(
+          (el) => ({ el, prop: "--stamp-p", cur: prev.get(el) ?? -1, target: 0 }),
+        ),
+      ];
+    };
+    collect();
+
+    // Progress of an element through its writing journey: 0 when its
+    // top reaches 94% of the viewport height, 1 when its top reaches
+    // 42% (tall blocks finish by their bottom reaching 78%). Pure
+    // function of scroll position, so it reverses exactly.
+    const progressOf = (el: HTMLElement, vh: number) => {
+      const r = el.getBoundingClientRect();
+      const start = vh * 0.94;
+      const end = Math.min(vh * 0.42, start - Math.max(120, r.height * 0.9));
+      const p = (start - r.top) / (start - end);
+      return Math.min(1, Math.max(0, p));
+    };
+
+    let raf = 0;
+    let stampArmed = true;
+    const tick = () => {
+      raf = 0;
+      const vh = window.innerHeight || 1;
+      let settling = false;
+      for (const item of items) {
+        item.target = progressOf(item.el, vh);
+        if (item.cur < 0) item.cur = item.target;
+        const diff = item.target - item.cur;
+        if (Math.abs(diff) > 0.0015) {
+          // Light smoothing only; the writing stays locked to scroll.
+          item.cur += diff * 0.42;
+          settling = true;
+        } else {
+          item.cur = item.target;
+        }
+        item.el.style.setProperty(item.prop, item.cur.toFixed(3));
+        if (item.prop === "--stamp-p") {
+          if (item.cur >= 0.999 && stampArmed) {
+            stampArmed = false;
+            setStampRing((n) => n + 1);
+            navigator.vibrate?.(18);
+          } else if (item.cur < 0.85) {
+            stampArmed = true;
           }
         }
-      },
-      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    // Conditionally rendered ink (e.g. the companions stepper, which
-    // unmounts on «أعتذر بأسف» and remounts on «أحضر وأشهد») mounts after
-    // this effect ran, so the armed CSS would hide it forever — invisible
-    // and unclickable under the clip-path. Watch for late ink and reveal
-    // it: interactive fields immediately (controls must never wait on an
-    // animation), plain text through the same observer.
-    const revealLate = (el: HTMLElement) => {
-      if (el.classList.contains("qdoc-written")) return;
-      if (el.querySelector("button, input, canvas, a")) {
-        el.classList.add("qdoc-written");
-      } else {
-        io.observe(el);
       }
+      if (settling) raf = requestAnimationFrame(tick);
     };
-    const mo = new MutationObserver((mutations) => {
-      for (const m of mutations) {
-        m.addedNodes.forEach((node) => {
-          if (!(node instanceof HTMLElement)) return;
-          if (node.classList.contains("qdoc-ink")) revealLate(node);
-          node
-            .querySelectorAll<HTMLElement>(".qdoc-ink")
-            .forEach(revealLate);
-        });
-      }
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    // Late ink (mode switch swaps clause text, sealed name joins the
+    // witnesses line) joins the scrub on the next frame.
+    const mo = new MutationObserver(() => {
+      collect();
+      schedule();
     });
     mo.observe(root, { childList: true, subtree: true });
-    const failsafe = setTimeout(
-      () =>
-        root
-          .querySelectorAll<HTMLElement>(".qdoc-ink")
-          .forEach((el) => el.classList.add("qdoc-written")),
-      4000,
-    );
-    // Signature strokes draw when they enter view.
-    const sigIo = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add("qdoc-drawn");
-            sigIo.unobserve(e.target);
-          }
-        }
-      },
-      { threshold: 0.3 },
-    );
-    root.querySelectorAll(".qdoc-sig").forEach((el) => sigIo.observe(el));
-    // Stamp presses when its zone enters view.
-    const stampEl = root.querySelector(".qdoc-stamp-zone");
-    const stampIo = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          pressStamp();
-          stampIo.disconnect();
-        }
-      },
-      { threshold: 0.4 },
-    );
-    if (stampEl) stampIo.observe(stampEl);
     return () => {
       mo.disconnect();
-      io.disconnect();
-      sigIo.disconnect();
-      stampIo.disconnect();
-      clearTimeout(failsafe);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (raf) cancelAnimationFrame(raf);
+      delete root.dataset.armed;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Sealing re-presses the stamp: a short WAAPI press over the
+  // scroll-scrubbed resting state, then it settles back.
   const pressStamp = () => {
-    setStampPressed(false);
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        setStampPressed(true);
-        setStampRing((n) => n + 1);
-        navigator.vibrate?.(18);
-      }),
+    const stamp = rootRef.current?.querySelector<HTMLElement>(".qdoc-stamp");
+    stamp?.animate(
+      [
+        { transform: "translate(-50%,-50%) rotate(-7deg) scale(2.6)", opacity: 0 },
+        { transform: "translate(-50%,-50%) rotate(-7deg) scale(1)", opacity: 0.92 },
+      ],
+      { duration: 340, easing: "cubic-bezier(.6,0,.9,.4)" },
     );
+    setStampRing((n) => n + 1);
+    navigator.vibrate?.(18);
   };
 
   const canvasPoint = (e: React.PointerEvent) => {
@@ -373,7 +381,7 @@ export function DocumentInvitation({
                 <div key={stampRing} className="qdoc-stamp-ring" aria-hidden="true" />
               )}
               <div
-                className={cn("qdoc-stamp", stampPressed && "qdoc-pressed")}
+                className="qdoc-stamp"
                 aria-hidden="true"
               >
                 <svg viewBox="0 0 132 132">
