@@ -90,6 +90,16 @@ export function DocumentInvitation({
   // prototype's literally; see that file for documented deviations.
   // Here we only ensure it ran (client-side navigation) and sync any
   // choices the guest made before hydration into React state.
+  const pressStamp = () => {
+    const root = rootRef.current as
+      | (HTMLDivElement & { __qdocPressStamp?: () => void })
+      | null;
+    root?.__qdocPressStamp?.();
+    setStampRing((n) => n + 1);
+  };
+  const pressStampRef = useRef(pressStamp);
+  pressStampRef.current = pressStamp;
+
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -103,6 +113,11 @@ export function DocumentInvitation({
       setSealed(intent.sealed);
       if (intent.sealed) window.setTimeout(() => pressStampRef.current(), 60);
     }
+    // Only now do the early script's handlers stand down. Setting this
+    // in the ref callback (previous code) disabled them during
+    // hydration commit — if hydration then stalled or failed on the
+    // guest's device, every control was dead with no fallback.
+    root.dataset["qdocHydrated"] = "1";
   }, []);
 
   const canvasPoint = (e: React.PointerEvent) => {
@@ -160,7 +175,6 @@ export function DocumentInvitation({
     <div
       ref={(el) => {
         rootRef.current = el;
-        if (el) el.dataset["qdocHydrated"] = "1";
       }}
       className={cn("qdoc", className)}
     >

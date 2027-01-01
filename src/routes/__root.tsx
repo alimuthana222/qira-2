@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { DOCUMENT_EARLY_SCRIPT } from "../components/templates/document-early";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -96,9 +97,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
+        // Non-blocking font CSS: a pending stylesheet blocks every
+        // classic script after it (incl. «الوثيقة» early interactivity)
+        // and first paint. On a slow/blocked fonts.googleapis.com that
+        // left the preview visible-but-dead on Ali's device. Fonts swap
+        // in when they arrive (display=swap already set).
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap",
-      },
+        media: "print",
+        onLoad: "this.media='all'",
+      } as never,
     ],
   }),
   shellComponent: RootShell,
@@ -111,7 +119,20 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
       <head>
+        {/* «الوثيقة» early interactivity, before any stylesheet: a
+            classic script after CSS links waits for those stylesheets
+            (incl. Google Fonts) before executing, and a preview-page
+            head script never runs on client-side navigation. In the
+            root shell it always runs first and watches for the
+            template mounting. See document-early.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: DOCUMENT_EARLY_SCRIPT }} />
         <HeadContent />
+        <noscript>
+          <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap"
+          />
+        </noscript>
       </head>
       <body>
         {children}

@@ -42,6 +42,18 @@
 // is inlined into the page head, and the same function is called from
 // React for client-side navigation.
 function documentEarly() {
+  var w0 = window as any;
+  if (w0.__qdocEarlyBooted) return;
+  w0.__qdocEarlyBooted = true;
+  // Google Fonts CSS ships media="print" so it cannot block this
+  // script or first paint on a slow/blocked fonts host; swap it to
+  // screen media the moment it actually arrives.
+  document.querySelectorAll('link[rel="stylesheet"][media="print"]').forEach(function (l: any) {
+    if (String(l.href).indexOf("fonts.googleapis.com") === -1) return;
+    var swap = function () { l.media = "all"; };
+    if (l.sheet) swap();
+    else l.addEventListener("load", swap);
+  });
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Hide ink before first paint, like the prototype's html.js class in
@@ -87,6 +99,8 @@ function documentEarly() {
 
     function revealInk(el: any) { el.classList.add("qdoc-in"); }
     function drawSigs(container: any) {
+      if (container.dataset.qdocDrawn) return;
+      container.dataset.qdocDrawn = "1";
       container.querySelectorAll(".qdoc-sig-path").forEach(function (p: any, i: number) {
         p.style.transition = "stroke-dashoffset " + (reduced ? 0 : 2.2) + "s ease " + i * 0.7 + "s";
         p.style.strokeDashoffset = "0";
@@ -120,6 +134,28 @@ function documentEarly() {
           if (el.getBoundingClientRect().top < window.innerHeight * 1.25) revealInk(el);
         });
       }, 1100);
+      // Structural failsafes (Ali, other browser, 2027-01-01): ink must
+      // never stay hidden because an observer missed. Scroll/resize
+      // re-checks anything near the viewport, and a late timeout
+      // reveals whatever is on screen regardless of observer state.
+      var scrollCheck = function () {
+        root.querySelectorAll(".qdoc-ink:not(.qdoc-in)").forEach(function (el: any) {
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.92) revealInk(el);
+        });
+        var sb = root.querySelector(".qdoc-signatures");
+        if (sb && sb.getBoundingClientRect().top < window.innerHeight * 0.85) drawSigs(sb);
+        var sz = root.querySelector(".qdoc-stamp-zone");
+        if (sz && sz.getBoundingClientRect().top < window.innerHeight * 0.85) pressStamp();
+      };
+      var ticking = false;
+      var onScroll = function () {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () { ticking = false; scrollCheck(); });
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      window.setTimeout(scrollCheck, 4000);
 
       // Prototype signatures, literally.
       root.querySelectorAll(".qdoc-sig-path").forEach(function (p: any) {
@@ -259,6 +295,16 @@ function documentEarly() {
   } else {
     boot();
   }
+  window.addEventListener("load", boot);
+  // The script now ships in the root shell head (before stylesheets, so
+  // a slow font CSS can never block it) on every page. Watch for the
+  // template mounting later — client-side navigation from the homepage
+  // never executes a preview-page head script, which is exactly how
+  // Ali reached a dead preview from another browser.
+  var docMo = new MutationObserver(function () {
+    if (document.querySelector(".qdoc:not([data-qdoc-init])")) boot();
+  });
+  docMo.observe(document.documentElement, { childList: true, subtree: true });
   // Exposed for React client-side navigation mounts.
   (window as any).__qdocEarlyInit = init;
 }

@@ -1,7 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowBackLine } from "@/components/brand/icons";
 import { DocumentInvitation } from "@/components/templates/DocumentInvitation";
-import { DOCUMENT_EARLY_SCRIPT } from "@/components/templates/document-early";
 import { PhoneInvitation } from "@/components/templates/PhoneInvitation";
 import { getTemplate } from "@/data/templates";
 
@@ -26,9 +25,8 @@ export const Route = createFileRoute("/templates_/$templateId_/preview")({
     return template;
   },
   head: ({ loaderData }) => ({
-    // Inline, bundle-independent: ink + guest controls work on first
-    // open, before hydration (see document-early.ts).
-    scripts: [{ children: DOCUMENT_EARLY_SCRIPT }],
+    // Early interactivity script lives in the root shell head, before
+    // stylesheets (see document-early.ts / __root.tsx).
     meta: [
       { title: `معاينة ${loaderData?.nameAr ?? "قالب"} | قِرى` },
       {
