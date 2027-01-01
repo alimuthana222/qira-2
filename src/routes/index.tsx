@@ -74,7 +74,7 @@ function HomePage() {
         {/* Craft — real window light, words kept plain. */}
         <section className="relative overflow-hidden bg-forest text-ivory">
           <img
-            src={`${import.meta.env.BASE_URL}images/identity/baghdad-shanashil.svg?v=3`}
+            data-q9="a" draggable={false} suppressHydrationWarning
             alt=""
             aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover opacity-40 [filter:saturate(0.55)]"

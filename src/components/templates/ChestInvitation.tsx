@@ -112,10 +112,10 @@ export function ChestInvitation({
     : `وصل اعتذارك يا ${displayName}، وسيبقى مكانك محفوظًا في الصندوق.`;
 
   const trayStyle = {
-    backgroundImage: `linear-gradient(180deg, rgba(42,27,34,.88), rgba(42,27,34,.78)), var(--qchest-silk)`,
+    backgroundImage: `linear-gradient(180deg, rgba(42,27,34,.88), rgba(42,27,34,.78)), var(--q9s)`,
   };
   const frontStyle = (pos: string) => ({
-    backgroundImage: `linear-gradient(180deg, rgba(243,234,230,.10), rgba(0,0,0,.08) 30%, rgba(0,0,0,.42)), var(--qchest-wood)`,
+    backgroundImage: `linear-gradient(180deg, rgba(243,234,230,.10), rgba(0,0,0,.08) 30%, rgba(0,0,0,.42)), var(--q9w)`,
     backgroundPosition: pos,
   });
   const frontPositions = ["center", "20% 30%", "80% 65%", "45% 90%"];
@@ -183,7 +183,7 @@ export function ChestInvitation({
         <div
           className="qchest-box"
           style={{
-            backgroundImage: `linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.25)), var(--qchest-wood)`,
+            backgroundImage: `linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.25)), var(--q9w)`,
           }}
         >
           <div className="qchest-lid" aria-hidden="true">

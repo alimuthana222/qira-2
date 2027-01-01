@@ -20,7 +20,7 @@ const CHAPTERS = [
       </>
     ),
     body: "تابعا النزول، ودَعا سرب الضوء يروي لكما الرحلة من الختم حتى باب الفرح.",
-    image: "baghdad-shanashil",
+    image: "a",
   },
   {
     no: "الفصل الثاني",
@@ -32,7 +32,7 @@ const CHAPTERS = [
       </>
     ),
     body: "يفتح ضيفكما الرابط، فيستقبله باب شناشيل ينفتح على دعوتكما.",
-    image: "shanashil-shadow",
+    image: "b",
   },
   {
     no: "الفصل الثالث",
@@ -44,7 +44,7 @@ const CHAPTERS = [
       </>
     ),
     body: "كما تجتمع تفاصيل فرحكما في دعوةٍ واحدة: الأسماء، الموعد، والمكان.",
-    image: "invitation-still-life",
+    image: "c",
   },
   {
     no: "الخاتمة",
@@ -56,7 +56,7 @@ const CHAPTERS = [
       </>
     ),
     body: "اختارا تصميمكما، ودَعا أسماءكما وموعدكما يبدآن الحكاية.",
-    image: "baghdad-shanashil",
+    image: "a",
   },
 ] as const;
 
@@ -314,7 +314,7 @@ export function SealJourney() {
             aria-hidden="true"
           >
             <img
-              src={`${import.meta.env.BASE_URL}images/identity/${ch.image}.svg?v=4`}
+              data-q9={ch.image} draggable={false} suppressHydrationWarning
               alt=""
               loading={i === 0 ? "eager" : "lazy"}
               fetchPriority={i === 0 ? "high" : "auto"}

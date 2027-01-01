@@ -169,7 +169,6 @@ export function DocumentInvitation({
     pressStamp();
   };
 
-  const base = import.meta.env.BASE_URL;
 
   return (
     <div
@@ -178,17 +177,10 @@ export function DocumentInvitation({
       }}
       className={cn("qdoc", className)}
     >
-      <div
-        className="qdoc-desk"
-        aria-hidden="true"
-        style={{ backgroundImage: `url(${base}images/document/desk.jpg)` }}
-      />
+      <div className="qdoc-desk" aria-hidden="true" data-q9bg="e" suppressHydrationWarning />
       <div className="qdoc-main">
         <p className="qdoc-sample">نموذج تجريبي</p>
-        <article
-          className="qdoc-sheet"
-          style={{ backgroundImage: `linear-gradient(180deg, rgba(248,241,233,.9), rgba(243,234,230,.93)), url(${base}images/document/paper.jpg)` }}
-        >
+        <article className="qdoc-sheet" data-q9bg="f" data-q9fx="paper" suppressHydrationWarning>
           <div className="qdoc-inner">
             <div className="qdoc-docmeta">
               <div>
