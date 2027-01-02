@@ -107,7 +107,7 @@ export const invitationTemplates: readonly InvitationTemplate[] = [
     description:
       "تصميم مستوحى من ضوء الشناشيل في بيوت بغداد القديمة: ختم اللوجو يفتح الدعوة، وخطوط ورد الشناشيل الرفيعة تترك أسماؤكما في القلب.",
     names: ["ليان", "عمر"],
-    dateAr: "الأحد، ٢٠ كانون الأول ٢٠٢٦",
+    dateAr: "الأحد، ١٩ كانون الأول ٢٠٢٧",
     venueAr: "بغداد · قصر الأصالة",
     number: "04",
     status: "preview",

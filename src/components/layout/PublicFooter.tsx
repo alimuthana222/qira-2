@@ -43,7 +43,7 @@ export function PublicFooter() {
       </div>
       <div className="relative border-t border-ivory/12">
         <div className="container-qira flex flex-col gap-2 py-6 text-[0.9375rem] text-ivory/75 sm:flex-row sm:items-center sm:justify-between">
-          <p>© ٢٠٢٦ قِرى</p>
+          <p>© ٢٠٢٧ قِرى</p>
           <p className="font-latin tracking-[0.28em]">QIRA</p>
         </div>
       </div>
